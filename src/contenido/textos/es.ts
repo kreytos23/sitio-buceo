@@ -46,6 +46,7 @@ export const es = {
   },
   campanas: {
     'ballenas-zihuatanejo': {
+      ficha: 'Ballenas: {rango}',
       titulo: 'Ven a ver ballenas en Zihuatanejo',
       texto:
         'Cada invierno, las jorobadas llegan a la costa de Guerrero. Sal a buscarlas con el instructor PADI David Hernández.',
@@ -86,7 +87,6 @@ export const es = {
     titulo: '¿A dónde quieres ir?',
     leyenda: 'Elige un destino',
     nota: 'Mapa ilustrativo. No sirve para navegar.',
-    ballenas: 'Ballenas: {rango}',
     fechas: 'Fechas por confirmar',
     porConfirmar: 'Destino por confirmar',
     ubicacion: 'Ver en Google Maps',

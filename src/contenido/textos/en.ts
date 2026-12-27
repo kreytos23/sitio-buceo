@@ -46,6 +46,7 @@ export const en: Textos = {
   },
   campanas: {
     'ballenas-zihuatanejo': {
+      ficha: 'Whales: {rango}',
       titulo: 'Come see whales in Zihuatanejo',
       texto:
         'Every winter, humpback whales arrive off the coast of Guerrero. Go out to look for them with PADI instructor David Hernández.',
@@ -90,7 +91,6 @@ export const en: Textos = {
     titulo: 'Where do you want to go?',
     leyenda: 'Choose a destination',
     nota: 'Illustrated map. Not for navigation.',
-    ballenas: 'Whales: {rango}',
     fechas: 'Dates to be confirmed',
     porConfirmar: 'Destination to be confirmed',
     ubicacion: 'See on Google Maps',
