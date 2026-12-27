@@ -1,0 +1,6 @@
+.next
+docs
+pnpm-lock.yaml
+playwright-report
+test-results
+reports
