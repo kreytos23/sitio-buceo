@@ -98,9 +98,9 @@ for (const idioma of ['es', 'en'] as const) {
       else await expect(mapas).toHaveCount(0);
 
       // El lector de pantalla oye la ficha junto con el destino.
-      await expect(page.getByRole('radio', { name: titulo })).toHaveAccessibleDescription(
-        new RegExp(temporada),
-      );
+      await expect(
+        page.locator('#destinos').getByRole('radio', { name: titulo }),
+      ).toHaveAccessibleDescription(new RegExp(temporada));
     }
   });
 }

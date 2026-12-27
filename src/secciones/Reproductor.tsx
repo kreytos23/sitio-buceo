@@ -37,7 +37,8 @@ export function Reproductor({ reel, pie, origen, textos, children }: Props) {
     const aviso = setTimeout(() => setEstado((e) => (e === 'cargando' ? 'lento' : e)), ESPERA_MS);
     // Oculto por el filtro seguiría sonando: se quita.
     const alFiltrar = () => {
-      if (video.current?.checkVisibility()) return;
+      // Sin cajas es que está oculto.
+      if (video.current?.getClientRects().length) return;
       setPidio(false);
       setEstado('cargando');
     };

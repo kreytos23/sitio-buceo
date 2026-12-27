@@ -831,33 +831,38 @@
     padding: 0.5rem var(--sangria) 1rem;
   }
 
-  /* Anchos distintos con la misma proporción dan las alturas distintas. El tope en svh: que quepa acostado. */
+  /* Anchos distintos con la misma proporción dan las alturas distintas. El tope en svh: que la ficha quepa. */
   .carril li {
-    width: min(var(--ancho), var(--tope), 44svh);
+    width: min(var(--ancho), var(--tope), var(--corto));
     min-width: 13rem;
     scroll-snap-align: center;
     --ancho: 22rem;
     --tope: 80vw;
+    --corto: 40svh;
   }
 
   .carril li:nth-child(5n + 2) {
     --ancho: 18rem;
     --tope: 66vw;
+    --corto: 33svh;
   }
 
   .carril li:nth-child(5n + 3) {
     --ancho: 20.5rem;
     --tope: 74vw;
+    --corto: 37svh;
   }
 
   .carril li:nth-child(5n + 4) {
     --ancho: 17rem;
     --tope: 62vw;
+    --corto: 31svh;
   }
 
   .carril li:nth-child(5n) {
     --ancho: 19.5rem;
     --tope: 70vw;
+    --corto: 35svh;
   }
 
   .marco {
@@ -959,7 +964,9 @@
   .marco iframe {
     width: 100%;
     height: 100%;
-    border: 0;
+    /* Mientras Instagram no pinta nada, el hueco se sigue viendo. */
+    border: 1px solid rgb(242 251 250 / 0.35);
+    border-radius: 0.5rem;
     /* Por dentro: el marco recorta lo que salga. */
     outline-offset: -3px;
   }

@@ -101,11 +101,16 @@ for (const idioma of ['es', 'en'] as const) {
   });
 }
 
-for (const ancho of [375, 768, 1280, 1920]) {
+for (const [ancho, alto] of [
+  [375, 812],
+  [768, 1024],
+  [1280, 800],
+  [1920, 1080],
+] as const) {
   test(`a ${ancho} px el carril llega al borde, asoma que sigue y la página no se desborda`, async ({
     page,
   }) => {
-    await page.setViewportSize({ width: ancho, height: 800 });
+    await page.setViewportSize({ width: ancho, height: alto });
     await page.goto('/es');
     const carril = page.getByRole('region', { name: 'Videos de las salidas' });
     const medidas = await carril.evaluate((el) => {
@@ -127,6 +132,8 @@ for (const ancho of [375, 768, 1280, 1920]) {
     // Alturas distintas, alineadas por abajo.
     expect(medidas.bajos).toBe(1);
     expect(medidas.pagina).toBe(0);
+    for (const ficha of await fichas(page).all())
+      expect((await ficha.boundingBox())!.height).toBeLessThanOrEqual(alto);
   });
 }
 
