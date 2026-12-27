@@ -51,7 +51,7 @@ En local van en `.env.local`, que no se sube al repositorio. En producción, en 
 | `SITIO_FECHA_PRUEBA`           | fija la fecha para las pruebas. Nunca en producción                   |
 | `ENABLE_EXPERIMENTAL_COREPACK` | en Vercel, para que use la versión de pnpm del proyecto               |
 
-`VERCEL_PROJECT_PRODUCTION_URL` la pone Vercel y de ella salen las direcciones absolutas; `PORT` hace lo mismo en local. Sin las dos primeras, el formulario avisa que no pudo enviar y ofrece WhatsApp.
+`VERCEL_PROJECT_PRODUCTION_URL` la pone Vercel y de ella salen las direcciones absolutas; `PORT` hace lo mismo en local. Sin `RESEND_API_KEY` o `CONTACTO_DESTINO`, el formulario avisa que no pudo enviar y ofrece WhatsApp.
 
 ## Candado de lanzamiento
 
