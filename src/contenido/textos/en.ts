@@ -23,6 +23,7 @@ export const en: Textos = {
     experiencias: 'Experiences',
     destinos: 'Destinations',
     cursos: 'PADI courses',
+    seguridad: 'David and safety',
   },
   portada: {
     activa: 'In season now',

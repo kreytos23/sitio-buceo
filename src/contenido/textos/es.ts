@@ -22,6 +22,7 @@ export const es = {
     experiencias: 'Experiencias',
     destinos: 'Destinos',
     cursos: 'Cursos PADI',
+    seguridad: 'David y seguridad',
   },
   portada: {
     activa: 'Temporada abierta',

@@ -175,3 +175,37 @@ test('con menos movimiento las líneas se ven completas', async ({ page }) => {
   await page.goto('/es');
   expect((await cabos(page)).map((c) => c.animacion)).toEqual(['none', 'none', 'none']);
 });
+
+for (const [idioma, caso] of [
+  [
+    'es',
+    {
+      titulo: 'Baja con un instructor PADI',
+      pasos: ['Primero, tu salud', 'Después, aguas tranquilas', 'Siempre, un límite'],
+      pendientes:
+        'Por confirmar: número de instructor, seguro, primeros auxilios y oxígeno a bordo, tamaño de los grupos.',
+      instagram: 'Conoce a David en Instagram',
+    },
+  ],
+  [
+    'en',
+    {
+      titulo: 'Dive with a PADI instructor',
+      pasos: ['Your health comes first', 'Then, calm water', 'Always, a limit'],
+      pendientes: 'To be confirmed: instructor number, insurance, first aid and oxygen on board, group size.',
+      instagram: 'Meet David on Instagram',
+    },
+  ],
+] as const) {
+  test(`/${idioma}: seguridad explica los tres pasos y dice lo que falta confirmar`, async ({ page }) => {
+    await page.goto(`/${idioma}`);
+    const seccion = page.locator('#seguridad');
+    await expect(seccion.getByRole('heading', { level: 2 })).toHaveText(caso.titulo);
+    await expect(seccion.getByRole('listitem').getByRole('heading')).toHaveText([...caso.pasos]);
+    await expect(seccion.getByText(caso.pendientes, { exact: true })).toBeVisible();
+    await expect(seccion.getByRole('link', { name: caso.instagram })).toHaveAttribute(
+      'href',
+      marca.instagram.valor,
+    );
+  });
+}

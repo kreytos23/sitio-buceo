@@ -350,6 +350,41 @@
     font-size: 0.9375rem;
   }
 
+  /* Se lee como carta: texto grande y, debajo, los pasos en renglones. */
+  .lectura {
+    max-width: 52rem;
+  }
+
+  .grande {
+    max-width: 30ch;
+    margin-top: clamp(2rem, 5vw, 3rem);
+    font-size: clamp(min(1.5rem, 7vw), 3vw, 2rem);
+    line-height: 1.3;
+    text-wrap: pretty;
+  }
+
+  .pasos {
+    margin-top: clamp(3rem, 7vw, 5rem);
+  }
+
+  .pasos li {
+    display: grid;
+    gap: 0.5rem 2rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid rgb(242 251 250 / 0.3);
+  }
+
+  .pasos h3 {
+    font-stretch: var(--ancho-titulo);
+    font-size: clamp(min(1.375rem, 7vw), 2.2vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  .pasos p {
+    max-width: 48ch;
+  }
+
   /* En celular, las fotos pares se corren: el ritmo baja en zigzag sin partir la columna. */
   @media (max-width: 47.99rem) {
     .salidas li:nth-child(even) {
@@ -439,6 +474,17 @@
 
     .curso-cuerpo::before {
       content: none;
+    }
+
+    /* A la derecha: el título anterior y este no empiezan en el mismo eje. */
+    .lectura {
+      margin-inline-start: auto;
+      margin-inline-end: max(4vw, (100% - 80rem) / 2);
+    }
+
+    .pasos li {
+      grid-template-columns: 2fr 3fr;
+      align-items: baseline;
     }
 
     .rutas li:nth-child(3n + 2) {

@@ -12,6 +12,7 @@ import { Tramo } from '@/secciones/Estrato';
 import { Experiencias } from '@/secciones/Experiencias';
 import { SECCIONES, type Seccion } from '@/secciones/estratos';
 import { LineaDeAgua, Portada } from '@/secciones/Portada';
+import { Seguridad } from '@/secciones/Seguridad';
 
 // La campaña depende de la fecha: se regenera cada hora.
 export const revalidate = 3600;
@@ -33,6 +34,8 @@ export default async function Pagina({ params }: { params: Promise<{ idioma: str
         <Destinos t={t} />
         <Tramo desde="destinos" hasta="cursos" />
         <Cursos t={t} idioma={idioma} />
+        <Tramo desde="cursos" hasta="seguridad" />
+        <Seguridad t={t} />
       </main>
       <Profundimetro
         etiqueta={t.comun.profundimetro}

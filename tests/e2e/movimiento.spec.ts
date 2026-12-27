@@ -6,7 +6,7 @@ const centrar = (page: Page, selector: string) =>
 const profundimetro = (page: Page) => page.getByRole('navigation', { name: 'Profundidad y secciones' });
 
 /** Lo que marca el final de la página. */
-const FONDO = { metros: '18 m', nombre: 'Cursos PADI' };
+const FONDO = { metros: '25 m', nombre: 'David y seguridad' };
 
 const abrirMenu = (page: Page) => profundimetro(page).locator('summary').click();
 
