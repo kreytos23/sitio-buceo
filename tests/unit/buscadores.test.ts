@@ -22,6 +22,7 @@ describe('dirección pública', () => {
 });
 
 it('cada página apunta a sí misma y a sus dos idiomas, con el español por omisión', () => {
+  expect(alternativas('es').canonical).toBe('/es');
   expect(alternativas('en', '/privacidad')).toEqual({
     canonical: '/en/privacidad',
     languages: { es: '/es/privacidad', en: '/en/privacidad', 'x-default': '/es/privacidad' },
