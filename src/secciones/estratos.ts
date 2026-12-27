@@ -68,6 +68,7 @@ export const SECCIONES = {
   destinos: 12,
   cursos: 18,
   seguridad: 25,
+  resenas: 40,
 } as const satisfies Record<string, keyof typeof ESTRATOS>;
 
 export type Seccion = keyof typeof SECCIONES;

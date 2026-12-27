@@ -209,3 +209,27 @@ for (const [idioma, caso] of [
     );
   });
 }
+
+for (const [idioma, titulo, texto, nombre] of [
+  [
+    'es',
+    'Lo que cuentan quienes ya salieron con David',
+    'Las opiniones completas están en Google Maps, tal como las escribió cada persona.',
+    'Leer las reseñas en Google',
+  ],
+  [
+    'en',
+    'What people say after a trip with David',
+    'The full reviews are on Google Maps, just as each person wrote them.',
+    'Read the reviews on Google',
+  ],
+] as const) {
+  test(`/${idioma}: sin reseñas no quedan huecos y se enlaza a Google`, async ({ page }) => {
+    await page.goto(`/${idioma}`);
+    const seccion = page.locator('#resenas');
+    await expect(seccion.getByRole('heading')).toHaveText(titulo);
+    await expect(seccion.getByText(texto)).toBeVisible();
+    await expect(seccion.getByRole('link', { name: nombre })).toHaveAttribute('href', marca.google.valor);
+    await expect(seccion.locator('ul, blockquote')).toHaveCount(0);
+  });
+}

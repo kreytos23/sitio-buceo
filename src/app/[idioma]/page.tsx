@@ -12,6 +12,7 @@ import { Tramo } from '@/secciones/Estrato';
 import { Experiencias } from '@/secciones/Experiencias';
 import { SECCIONES, type Seccion } from '@/secciones/estratos';
 import { LineaDeAgua, Portada } from '@/secciones/Portada';
+import { Resenas } from '@/secciones/Resenas';
 import { Seguridad } from '@/secciones/Seguridad';
 
 // La campaña depende de la fecha: se regenera cada hora.
@@ -36,6 +37,8 @@ export default async function Pagina({ params }: { params: Promise<{ idioma: str
         <Cursos t={t} idioma={idioma} />
         <Tramo desde="cursos" hasta="seguridad" />
         <Seguridad t={t} />
+        <Tramo desde="seguridad" hasta="resenas" />
+        <Resenas t={t} />
       </main>
       <Profundimetro
         etiqueta={t.comun.profundimetro}

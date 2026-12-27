@@ -385,6 +385,44 @@
     max-width: 48ch;
   }
 
+  /* A 40 m casi no hay luz: el vacío es la composición. */
+  .fondo {
+    padding-block: clamp(8rem, 22vw, 18rem);
+  }
+
+  .fondo .titulo-seccion {
+    max-width: 18ch;
+    font-size: clamp(min(3rem, 13vw), 11vw, 9rem);
+  }
+
+  .fondo .entrada {
+    margin-top: 2rem;
+  }
+
+  .citas {
+    display: grid;
+    gap: 3rem;
+    margin-block: 4rem 2rem;
+  }
+
+  .citas blockquote p {
+    display: -webkit-box;
+    max-width: 40ch;
+    overflow: hidden;
+    font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  /* Sangrías distintas: voces sueltas, no una lista de fichas. */
+  .citas li:nth-child(3n + 2) {
+    margin-inline-start: 12%;
+  }
+
+  .citas li:nth-child(3n) {
+    margin-inline-start: 6%;
+  }
+
   /* En celular, las fotos pares se corren: el ritmo baja en zigzag sin partir la columna. */
   @media (max-width: 47.99rem) {
     .salidas li:nth-child(even) {
