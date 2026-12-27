@@ -12,7 +12,7 @@ export function Resenas({ t }: { t: Textos }) {
         <Titulo className="titulo titulo-seccion">{t.resenas.titulo}</Titulo>
         <p className="entrada">{t.resenas.texto}</p>
         {citas.length > 0 && (
-          <ul className="citas">
+          <ul className="citas" role="list">
             {citas.map(({ autor, texto, idioma, enlace }) => (
               <li key={enlace}>
                 <blockquote lang={idioma} cite={enlace}>

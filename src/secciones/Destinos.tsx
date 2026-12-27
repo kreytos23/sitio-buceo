@@ -17,7 +17,7 @@ export function Destinos({ t, idioma }: { t: Textos; idioma: Idioma }) {
             <Mapa t={t} />
             <p className="carta-nota">{t.destinos.nota}</p>
           </div>
-          <ul className="rutas">
+          <ul className="rutas" role="list">
             {destinos.map(({ id, estado }) => {
               const { nombre, texto, hacia } = t.destinos.lista[id];
               const confirmado = estado === 'confirmado';

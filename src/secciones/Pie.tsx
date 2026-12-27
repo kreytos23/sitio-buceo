@@ -7,7 +7,7 @@ export function Pie({ t, idioma }: { t: Textos; idioma: Idioma }) {
   return (
     <footer className="contenedor pie-sitio">
       <p className="firma">{marca.persona}</p>
-      <ul>
+      <ul role="list">
         {(
           [
             ['Instagram', marca.instagram.valor],

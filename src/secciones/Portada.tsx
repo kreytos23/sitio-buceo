@@ -33,7 +33,7 @@ export function Portada({ t, idioma, campana }: Props) {
         <a className="boton" href={enlaceWhatsApp(marca.telefono.valor, copia.mensaje)}>
           {t.comun.whatsapp}
         </a>
-        <ul className="pruebas">
+        <ul className="pruebas" role="list">
           <li>
             <a className="enlace" href={marca.tiktok.valor}>
               {t.portada.videos}

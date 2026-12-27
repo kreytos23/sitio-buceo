@@ -43,7 +43,7 @@ export function Galeria({ t }: { t: Textos }) {
       </div>
       {/* Con foco propio, las flechas lo desplazan. */}
       <div id="carril" className="carril" role="region" aria-label={g.carril} tabIndex={0}>
-        <ul>
+        <ul role="list">
           {videos.map(({ id, lugar, reel }) => {
             const foto = fotos[id];
             const pie = g.pies[id];
