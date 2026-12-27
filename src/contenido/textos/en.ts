@@ -36,6 +36,7 @@ export const en: Textos = {
     videos: 'Videos on TikTok',
     resenas: 'Google reviews',
     foto: 'Humpback whale in Baja California Sur',
+    pausa: 'Pause motion',
   },
   general: {
     titulo: 'Dive the Mexican Pacific',

@@ -36,6 +36,7 @@ export const es = {
     videos: 'Videos en TikTok',
     resenas: 'Reseñas en Google',
     foto: 'Ballena jorobada en Baja California Sur',
+    pausa: 'Pausar movimiento',
   },
   general: {
     titulo: 'Bucea en el Pacífico mexicano',

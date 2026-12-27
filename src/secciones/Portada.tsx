@@ -6,6 +6,7 @@ import type { Idioma } from '@/dominio/idioma';
 import { formatearRango, type Campana } from '@/dominio/temporadas';
 import { enlaceWhatsApp } from '@/dominio/whatsapp';
 import { Particulas } from '@/movimiento/Particulas';
+import { Pausa } from '@/movimiento/Pausa';
 import { Titulo } from '@/movimiento/Titulo';
 import { Estrato } from './Estrato';
 import { ESTRATOS, SECCIONES } from './estratos';
@@ -76,6 +77,7 @@ export function LineaDeAgua({ t }: { t: Textos }) {
         />
         <div className="rayos" aria-hidden="true" />
         <Particulas />
+        <Pausa nombre={t.portada.pausa} />
       </div>
       <figcaption className="pie-foto">
         <div className="contenedor">
