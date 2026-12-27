@@ -1,6 +1,6 @@
-import Image from 'next/image';
 import { fotos, videos } from '@/contenido';
 import type { Textos } from '@/contenido/textos';
+import { Linterna } from '@/movimiento/Linterna';
 import { Titulo } from '@/movimiento/Titulo';
 import { Estrato } from './Estrato';
 import { Reproductor } from './Reproductor';
@@ -46,12 +46,12 @@ export function Galeria({ t }: { t: Textos }) {
             return (
               <li key={id} data-lugar={lugar}>
                 <Reproductor reel={reel} pie={pie} origen={foto.origen} textos={textos}>
-                  <Image
+                  <Linterna
                     src={foto.src}
-                    width={foto.ancho}
-                    height={foto.alto}
+                    ancho={foto.ancho}
+                    alto={foto.alto}
                     alt={t.fotos[id]}
-                    sizes={MEDIDAS}
+                    medidas={MEDIDAS}
                   />
                 </Reproductor>
               </li>

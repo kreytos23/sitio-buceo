@@ -869,10 +869,83 @@
     background: var(--hondura);
   }
 
-  .marco img {
+  /* Con medidas de contenedor, el haz y su imagen se dimensionan contra la foto. */
+  .linterna {
+    position: relative;
     width: 100%;
     height: 100%;
+    container-type: size;
+  }
+
+  .linterna img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100cqw;
+    height: 100cqh;
+    max-width: none;
     object-fit: cover;
+  }
+
+  /* A 30 m: sin rojos, todo azul, y con el contraste justo para reconocer al animal. */
+  .apagada {
+    filter: sepia(1) hue-rotate(168deg) saturate(2.4) brightness(0.65) contrast(1.1);
+  }
+
+  .luz {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  /* El haz: un círculo de borde suave. Se mueve con `transform`; la máscara no cambia. */
+  .linterna[data-luz='haz'] .luz {
+    inset: 0 auto auto 0;
+    width: 80cqw;
+    height: 80cqw;
+    mask-image: radial-gradient(closest-side, #000 55%, transparent);
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+
+  .linterna[data-luz='haz'][data-encendida] .luz {
+    opacity: 1;
+  }
+
+  /* Al pasar por el centro del carril recupera el color. Sin soporte, se queda a color. */
+  @supports (animation-timeline: view(inline)) {
+    .linterna[data-luz='toque'] .luz {
+      animation: revelar linear both;
+      animation-timeline: view(inline);
+      animation-range: cover;
+    }
+  }
+
+  /* Con teclado o con un toque, la foto entera. Gana a lo que el haz dejó escrito en el nodo. */
+  .carril li:focus-within .linterna[data-luz] .luz {
+    width: 100cqw;
+    height: 100cqh;
+    mask-image: none;
+    opacity: 1;
+    transform: none !important;
+    animation: none;
+    transition: opacity 200ms ease;
+  }
+
+  .carril li:focus-within .linterna[data-luz] .luz img {
+    transform: none !important;
+  }
+
+  @keyframes revelar {
+    0%,
+    100% {
+      opacity: 0;
+    }
+
+    30%,
+    70% {
+      opacity: 1;
+    }
   }
 
   .pie {

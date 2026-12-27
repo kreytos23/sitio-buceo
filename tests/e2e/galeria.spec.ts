@@ -205,6 +205,131 @@ test('al filtrar fuera la foto que se reproduce, su video se detiene', async ({ 
   await expect(page.locator('iframe')).toHaveCount(0);
 });
 
+/** Cuánto color se ve en cada foto y si la capa de color la cubre entera. */
+const luces = (page: Page) =>
+  page.locator('#galeria .linterna').evaluateAll((lista) =>
+    lista.map((foto) => {
+      const capa = foto.querySelector<HTMLElement>('.luz')!;
+      const a = foto.getBoundingClientRect();
+      const b = capa.getBoundingClientRect();
+      return {
+        opacidad: Number(getComputedStyle(capa).opacity),
+        entera: Math.abs(a.width - b.width) < 1 && Math.abs(a.height - b.height) < 1,
+      };
+    }),
+  );
+const TODO_COLOR = Array.from({ length: 5 }, () => ({ opacidad: 1, entera: true }));
+const acercarCarril = (page: Page) =>
+  page
+    .locator('#galeria .carril')
+    .evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+
+test.describe('con cursor', () => {
+  test.beforeEach(({}, { project }) => test.skip(project.name !== 'escritorio', 'necesita cursor'));
+
+  test('el haz sigue al puntero y se apaga al salir', async ({ page }) => {
+    await page.goto('/es');
+    await acercarCarril(page);
+    const foto = page.locator('#galeria .linterna').first();
+    await expect(foto).toHaveAttribute('data-luz', 'haz');
+    const haz = foto.locator('.luz');
+    await expect(haz).toHaveCSS('opacity', '0');
+    const marco = (await foto.boundingBox())!;
+    for (const [x, y] of [
+      [0.3, 0.4],
+      [0.7, 0.6],
+    ] as const) {
+      const punto = { x: marco.x + marco.width * x, y: marco.y + marco.height * y };
+      await page.mouse.move(punto.x, punto.y);
+      await expect(haz).toHaveCSS('opacity', '1');
+      await expect
+        .poll(async () => {
+          const c = (await haz.boundingBox())!;
+          return Math.hypot(c.x + c.width / 2 - punto.x, c.y + c.height / 2 - punto.y);
+        })
+        .toBeLessThan(2);
+      const caja = (await haz.boundingBox())!;
+      expect(caja.width).toBeLessThan(marco.width);
+      // La imagen de dentro se contrarresta: coincide con la de abajo.
+      const imagen = (await haz.locator('img').boundingBox())!;
+      expect(imagen.x).toBeCloseTo(marco.x, 0);
+      expect(imagen.y).toBeCloseTo(marco.y, 0);
+    }
+    await page.mouse.move(5, 5);
+    await expect(haz).toHaveCSS('opacity', '0');
+  });
+
+  test('con el foco en la ficha, toda la foto recupera su color', async ({ page }) => {
+    await page.goto('/es');
+    await acercarCarril(page);
+    const foto = page.locator('#galeria .linterna').first();
+    await expect(foto).toHaveAttribute('data-luz', 'haz');
+    // Primero con el haz movido: el foco manda sobre donde quedó.
+    await foto.hover();
+    await page.mouse.move(5, 5);
+    await fichas(page).first().getByRole('link').focus();
+    await expect.poll(async () => (await luces(page))[0]).toEqual({ opacidad: 1, entera: true });
+    const marco = (await foto.boundingBox())!;
+    const imagen = (await foto.locator('.luz img').boundingBox())!;
+    expect(imagen.x).toBeCloseTo(marco.x, 0);
+    expect(imagen.y).toBeCloseTo(marco.y, 0);
+    expect((await luces(page))[1]!.opacidad).toBe(0);
+  });
+});
+
+test.describe('con el dedo', () => {
+  test.use({ viewport: { width: 375, height: 800 } });
+  test.beforeEach(({}, { project }) => test.skip(project.name !== 'movil', 'necesita pantalla táctil'));
+
+  test('la foto centrada recupera el color y al tocar otra, también', async ({ page }) => {
+    await page.goto('/es');
+    await acercarCarril(page);
+    const opacidades = async () => (await luces(page)).map((l) => l.opacidad);
+    await expect(page.locator('#galeria .linterna').first()).toHaveAttribute('data-luz', 'toque');
+    await expect.poll(async () => (await opacidades())[0]).toBe(1);
+    expect((await opacidades())[1]).toBeLessThan(0.5);
+    await fichas(page)
+      .nth(1)
+      .evaluate((li) => li.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'instant' }));
+    await expect.poll(async () => (await opacidades())[1]).toBe(1);
+    expect((await opacidades())[0]).toBeLessThan(0.5);
+    await page
+      .locator('#galeria .linterna')
+      .first()
+      .tap({ position: { x: 10, y: 10 }, force: true });
+    await expect.poll(async () => (await opacidades())[0]).toBe(1);
+  });
+});
+
+test('con menos movimiento las fotos están a color', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/es');
+  await acercarCarril(page);
+  await page.locator('#galeria .linterna').first().hover();
+  expect(await luces(page)).toEqual(TODO_COLOR);
+});
+
+test('cada imagen se descarga una sola vez', async ({ page }) => {
+  const imagenes: string[] = [];
+  page.on('request', (p) => p.url().includes('/_next/image') && imagenes.push(p.url()));
+  await page.goto('/es');
+  await acercarCarril(page);
+  for (const ficha of await fichas(page).all()) await ficha.scrollIntoViewIfNeeded();
+  await page.waitForLoadState('networkidle');
+  const capas = await page
+    .locator('#galeria .linterna')
+    .evaluateAll((lista) =>
+      lista.map((foto) => Array.from(foto.querySelectorAll('img'), (img) => img.currentSrc)),
+    );
+  expect(capas).toHaveLength(5);
+  for (const [abajo, arriba, ...otras] of capas) {
+    expect(abajo).toContain('/_next/image');
+    expect(arriba).toBe(abajo);
+    expect(otras).toEqual([]);
+  }
+  expect(imagenes).toEqual([...new Set(imagenes)]);
+});
+
 test.describe('galería sin JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
@@ -212,6 +337,7 @@ test.describe('galería sin JavaScript', () => {
     await page.goto('/es');
     await expect(page.locator('#galeria').getByRole('button')).toHaveCount(0);
     await expect(page.locator('#galeria').getByRole('link', { name: /^Abrir en Instagram/ })).toHaveCount(5);
+    expect(await luces(page)).toEqual(TODO_COLOR);
     await page.locator('label[for="lugar-zihuatanejo"]').click();
     await expect(fichas(page).filter({ visible: true })).toHaveCount(2);
   });
