@@ -106,7 +106,8 @@ export const en: Textos = {
     titulo: 'Learn to dive in Zihuatanejo',
     texto: 'Each PADI certification lets you go a little deeper.',
     hasta: { antes: 'Up to', despues: 'm' },
-    edad: { antes: 'Ages', despues: 'and up' },
+    edad: { antes: 'Ages', despues: 'and up.' },
+    menores: 'Through age {edad}, {metros} m max.',
     notaProfundidad: 'PADI maximum depth for ages 15 and up.',
     notaEjemplo: 'Sample courses and prices: David will confirm the list.',
     lista: {
@@ -133,7 +134,7 @@ export const en: Textos = {
   seguridad: {
     titulo: 'Dive with a PADI instructor',
     texto:
-      'David Hernández teaches in Zihuatanejo and runs ocean safaris in Bahía Magdalena. In a PADI course, care starts before you touch the water.',
+      'David Hernández teaches in Zihuatanejo and runs ocean safaris in Magdalena Bay. In a PADI course, care starts before you touch the water.',
     pasos: {
       salud: {
         titulo: 'Your health comes first',

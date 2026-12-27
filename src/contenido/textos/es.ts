@@ -101,7 +101,8 @@ export const es = {
     titulo: 'Aprende a bucear en Zihuatanejo',
     texto: 'Cada certificación PADI te permite bajar un poco más.',
     hasta: { antes: 'Hasta', despues: 'm' },
-    edad: { antes: 'Desde los', despues: 'años' },
+    edad: { antes: 'Desde los', despues: 'años.' },
+    menores: 'Hasta los {edad}, máximo {metros} m.',
     notaProfundidad: 'Profundidad máxima de PADI para mayores de 15 años.',
     notaEjemplo: 'Cursos y precios de ejemplo: David confirma la lista.',
     lista: {

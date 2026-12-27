@@ -15,14 +15,18 @@ export function Cursos({ t, idioma }: { t: Textos; idioma: Idioma }) {
         <Titulo className="titulo titulo-seccion">{t.cursos.titulo}</Titulo>
         <p className="entrada bajo-titulo">{t.cursos.texto}</p>
         <ul className="cursos">
-          {cursos.map(({ id, metros, edad: anos, precio, estado }) => {
+          {cursos.map(({ id, metros, edad: anos, menores, precio, estado }) => {
             const { nombre, texto, mensaje } = t.cursos.lista[id];
             return (
               <li key={id} style={{ '--metros': metros } as CSSProperties}>
                 <div className="curso-cuerpo">
                   <h3>{nombre}</h3>
                   <p>{texto}</p>
-                  <p>{`${edad.antes} ${anos} ${edad.despues}`}</p>
+                  <p>
+                    {`${edad.antes} ${anos} ${edad.despues}`}
+                    {menores &&
+                      ` ${t.cursos.menores.replace('{edad}', `${menores.edad}`).replace('{metros}', `${menores.metros}`)}`}
+                  </p>
                   <Precio pesos={precio} estado={estado} t={t} idioma={idioma} />
                   <Preguntar nombre={nombre} mensaje={mensaje} t={t} />
                 </div>

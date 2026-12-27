@@ -85,13 +85,19 @@ for (const [idioma, etiqueta, nombres, mensaje] of [
 const cursosEsperados = {
   es: {
     cursos: [
-      ['Bautizo de buceo', 'del bautizo de buceo', 'Hasta 12 m', 'Desde los 10 años', '$1,900 MXN'],
-      ['Open Water Diver', 'del curso Open Water Diver', 'Hasta 18 m', 'Desde los 10 años', '$8,500 MXN'],
+      ['Bautizo de buceo', 'del bautizo de buceo', 'Hasta 12 m', 'Desde los 10 años.', '$1,900 MXN'],
+      [
+        'Open Water Diver',
+        'del curso Open Water Diver',
+        'Hasta 18 m',
+        'Desde los 10 años. Hasta los 11, máximo 12 m.',
+        '$8,500 MXN',
+      ],
       [
         'Advanced Open Water',
         'del curso Advanced Open Water',
         'Hasta 30 m',
-        'Desde los 12 años',
+        'Desde los 12 años. Hasta los 14, máximo 21 m.',
         '$7,500 MXN',
       ],
     ],
@@ -105,11 +111,23 @@ const cursosEsperados = {
         'Discover Scuba Diving',
         'the Discover Scuba Diving experience',
         'Up to 12 m',
-        'Ages 10 and up',
+        'Ages 10 and up.',
         '$1,900 MXN',
       ],
-      ['Open Water Diver', 'the Open Water Diver course', 'Up to 18 m', 'Ages 10 and up', '$8,500 MXN'],
-      ['Advanced Open Water', 'the Advanced Open Water course', 'Up to 30 m', 'Ages 12 and up', '$7,500 MXN'],
+      [
+        'Open Water Diver',
+        'the Open Water Diver course',
+        'Up to 18 m',
+        'Ages 10 and up. Through age 11, 12 m max.',
+        '$8,500 MXN',
+      ],
+      [
+        'Advanced Open Water',
+        'the Advanced Open Water course',
+        'Up to 30 m',
+        'Ages 12 and up. Through age 14, 21 m max.',
+        '$7,500 MXN',
+      ],
     ],
     mensaje: (curso: string) =>
       `Hi David, I saw your website and I'd like details about ${curso} in Zihuatanejo. What dates are available?`,
