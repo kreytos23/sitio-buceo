@@ -391,8 +391,6 @@
     align-items: center;
     min-width: 44px;
     min-height: 44px;
-    /* Aire para que el anillo de foco no cruce las letras. */
-    padding-inline: 0.375rem;
     white-space: nowrap;
     border-radius: 0.5rem;
     font-size: 0.8125rem;
@@ -425,7 +423,6 @@
   .lado-abajo-derecha {
     top: -11px;
     left: -11px;
-    padding-inline-start: 0;
     flex-direction: column;
     align-items: flex-start;
   }
@@ -438,7 +435,6 @@
   .lado-derecha {
     top: -11px;
     left: -11px;
-    padding-inline-start: 0;
     align-items: flex-start;
   }
 
@@ -461,8 +457,6 @@
   .lado-izquierda {
     top: 0;
     right: -11px;
-    /* Con la fila invertida, el punto está al final. */
-    padding-inline-end: 0;
     flex-direction: row-reverse;
     transform: translateY(-50%);
   }
@@ -521,8 +515,9 @@
     }
 
     .marcas input:focus-visible + label {
+      /* Por fuera: hacia dentro cruzaría las letras. */
       outline: 3px solid var(--texto);
-      outline-offset: -2px;
+      outline-offset: 2px;
     }
 
     /* Por confirmar: punto hueco. */
