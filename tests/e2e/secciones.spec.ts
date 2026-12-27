@@ -320,6 +320,7 @@ test('la lectura baja sección por sección y vuelve a 5 m en el ascenso', async
   for (const [id, metros, nombre] of [
     ['cursos', '18 m', 'Cursos PADI'],
     ['seguridad', '25 m', 'David y seguridad'],
+    ['galeria', '30 m', 'Galería'],
     ['resenas', '40 m', 'Reseñas'],
     ['preguntas', '5 m', 'Preguntas'],
   ] as const) {
@@ -337,7 +338,7 @@ test('el tramo del ascenso mide el doble: la luz regresa despacio', async ({ pag
   const altos = await page
     .locator('.tramo')
     .evaluateAll((tramos) => tramos.map((t) => t.getBoundingClientRect().height));
-  expect(altos).toHaveLength(5);
+  expect(altos).toHaveLength(6);
   expect(altos.at(-1)! / altos[0]!).toBeCloseTo(2, 2);
 });
 
@@ -350,10 +351,17 @@ for (const ancho of [320, 375, 768, 1280]) {
     const fuera = await page.evaluate(() => {
       const ancho = document.documentElement.clientWidth;
       // Texto por texto: una caja puede caber y su palabra más larga, no.
-      return [...document.querySelectorAll('main :is(h2, h3, p, a, summary, .precio)')]
-        .filter((el) => el.scrollWidth > el.clientWidth + 1 || el.getBoundingClientRect().right > ancho + 1)
-        .filter((el) => getComputedStyle(el).display !== 'inline')
-        .map((el) => el.textContent);
+      return (
+        [...document.querySelectorAll('main :is(h2, h3, p, a, summary, .precio)')]
+          // En el carril, salirse por la derecha es desplazarse: ahí solo cuenta que cada caja contenga su texto.
+          .filter(
+            (el) =>
+              el.scrollWidth > el.clientWidth + 1 ||
+              (!el.closest('.carril') && el.getBoundingClientRect().right > ancho + 1),
+          )
+          .filter((el) => getComputedStyle(el).display !== 'inline')
+          .map((el) => el.textContent)
+      );
     });
     expect(fuera).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(ancho);

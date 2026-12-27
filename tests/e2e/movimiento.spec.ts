@@ -308,7 +308,9 @@ for (const [idioma, width, height, letra] of [
     await page.addStyleTag({ content: `html { font-size: ${letra}px }` });
     // No se enfoca lo oculto (preguntas cerradas, fichas sin elegir). El grupo de destinos es una parada.
     const paradas = await page
-      .locator('header a, main a:not(details a), main summary, main input:checked')
+      .locator(
+        'header a, main a:not(details a), main button, main summary, main input:checked, main [tabindex="0"]',
+      )
       .filter({ visible: true })
       .count();
     const tapados: string[] = [];
@@ -324,7 +326,11 @@ for (const [idioma, width, height, letra] of [
         const seCruzan = a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
         return {
           fin: foco.closest('.profundimetro') !== null,
-          tapado: seCruzan ? (foco.getAttribute('aria-label') ?? foco.textContent) : null,
+          // El carril ocupa todo el ancho: el aparato cubre una esquina, no lo tapa. Sus enlaces sí cuentan.
+          tapado:
+            seCruzan && !foco.matches('[role="region"]')
+              ? (foco.getAttribute('aria-label') ?? foco.textContent)
+              : null,
         };
       });
       if (fin) break;
@@ -359,7 +365,8 @@ test('con la letra al doble se alcanza todo el menú en un celular', async ({ pa
   await expect(aparato.locator('ul')).toBeInViewport({ ratio: 1 });
   for (const enlace of await aparato.getByRole('link').all()) {
     await enlace.scrollIntoViewIfNeeded();
-    await expect(enlace).toBeInViewport({ ratio: 1 });
+    // 0.99: al desplazar por fracciones de píxel, el navegador deja décimas fuera.
+    await expect(enlace).toBeInViewport({ ratio: 0.99 });
   }
 });
 

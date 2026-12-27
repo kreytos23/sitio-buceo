@@ -24,6 +24,7 @@ export const en: Textos = {
     destinos: 'Destinations',
     cursos: 'PADI courses',
     seguridad: 'David and safety',
+    galeria: 'Gallery',
     resenas: 'Reviews',
     preguntas: 'Questions',
   },
@@ -168,6 +169,23 @@ export const en: Textos = {
       seguro: 'insurance',
       auxilios: 'first aid and oxygen on board',
       grupos: 'group size',
+    },
+  },
+  galeria: {
+    titulo: 'This is what it looks like underwater',
+    texto:
+      'At 30 meters (100 feet) almost everything looks blue. Bring a light closer and the color comes back.',
+    leyenda: 'Choose a place',
+    lugares: { todos: 'All', baja: 'Baja California Sur', zihuatanejo: 'Zihuatanejo' },
+    carril: 'Videos from the trips',
+    abrir: 'Open on Instagram',
+    aviso: 'When you play a video, Instagram receives data about your visit.',
+    pies: {
+      portada: 'Humpback whale, Baja California Sur',
+      safari: 'Dolphins hunting, Magdalena Bay',
+      buceo: 'Eagle ray, Zihuatanejo',
+      apnea: 'Sea lion, Magdalena Bay',
+      nocturno: 'Night dive, Zihuatanejo',
     },
   },
   resenas: {

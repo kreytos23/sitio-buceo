@@ -114,7 +114,8 @@ test('«Ir al contenido» pasa del encabezado al botón de contacto, con foco vi
 test('cada foto carga y tiene texto alternativo', async ({ page }) => {
   await page.goto('/es');
   const fotos = page.locator('main img');
-  await expect(fotos).toHaveCount(5);
+  // La portada, las cuatro experiencias y las cinco de la galería.
+  await expect(fotos).toHaveCount(10);
   for (const foto of await fotos.all()) {
     await foto.scrollIntoViewIfNeeded();
     await expect(foto).toHaveAttribute('alt', /.{10,}/);
