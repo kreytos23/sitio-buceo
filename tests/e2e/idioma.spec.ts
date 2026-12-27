@@ -19,3 +19,12 @@ for (const idioma of ['es', 'en']) {
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
   });
 }
+
+test('"/" conserva los parámetros al redirigir', async ({ request }) => {
+  const respuesta = await request.get('/?utm_source=tiktok', {
+    headers: { 'accept-language': 'es-MX' },
+    maxRedirects: 0,
+  });
+  expect(respuesta.status()).toBe(307);
+  expect(respuesta.headers().location).toMatch(/\/es\?utm_source=tiktok$/);
+});

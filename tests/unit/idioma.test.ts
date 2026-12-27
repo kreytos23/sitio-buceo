@@ -9,6 +9,7 @@ describe('elegirIdioma', () => {
     ['es-MX,es;q=0.9,en;q=0.8', 'es'],
     ['en;q=0.4,es;q=0.7', 'es'],
     ['fr-FR,en;q=0.6', 'en'],
+    ['fr-FR, en; q=0.6', 'en'],
     ['fr-FR,de;q=0.8', 'es'],
     ['en;q=0', 'es'],
     ['en;q=basura', 'es'],
