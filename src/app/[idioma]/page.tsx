@@ -28,7 +28,7 @@ export default async function Pagina({ params }: { params: Promise<{ idioma: str
       <main id="contenido">
         <Portada t={t} idioma={idioma} campana={elegirCampana(temporadas, hoy)} />
         <LineaDeAgua t={t} />
-        <Experiencias t={t} />
+        <Experiencias t={t} idioma={idioma} />
         <Tramo desde="experiencias" hasta="destinos" />
         <Destinos t={t} />
       </main>
