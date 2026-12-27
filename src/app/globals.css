@@ -391,6 +391,8 @@
     align-items: center;
     min-width: 44px;
     min-height: 44px;
+    /* Aire para que el anillo de foco no cruce las letras. */
+    padding-inline: 0.375rem;
     white-space: nowrap;
     border-radius: 0.5rem;
     font-size: 0.8125rem;
@@ -423,6 +425,7 @@
   .lado-abajo-derecha {
     top: -11px;
     left: -11px;
+    padding-inline-start: 0;
     flex-direction: column;
     align-items: flex-start;
   }
@@ -435,6 +438,7 @@
   .lado-derecha {
     top: -11px;
     left: -11px;
+    padding-inline-start: 0;
     align-items: flex-start;
   }
 
@@ -457,6 +461,8 @@
   .lado-izquierda {
     top: 0;
     right: -11px;
+    /* Con la fila invertida, el punto está al final. */
+    padding-inline-end: 0;
     flex-direction: row-reverse;
     transform: translateY(-50%);
   }
@@ -1017,7 +1023,30 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
+    .carta-zoom {
+      transition: transform 600ms var(--frenar);
+    }
+
     @supports (animation-timeline: view()) {
+      /* La línea de tiempo es la de la carta entera: un trazo suelto no tiene caja que medir. */
+      .carta-mar {
+        view-timeline-name: --carta;
+      }
+
+      /* La excepción a «solo transform y opacity»: un trazo pequeño que se dibuja. */
+      .ruta-firme {
+        stroke-dasharray: 1;
+        animation: trazar linear both;
+        animation-timeline: --carta;
+        animation-range: entry 20% cover 45%;
+      }
+
+      .ruta-punteada {
+        animation: aparecer linear both;
+        animation-timeline: --carta;
+        animation-range: entry 20% cover 45%;
+      }
+
       .curso-cuerpo::before,
       .cursos li::before {
         animation: cabo linear both;
@@ -1064,6 +1093,18 @@
     to {
       opacity: 1;
       transform: translateX(3%) skewX(3deg);
+    }
+  }
+
+  @keyframes trazar {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+
+  @keyframes aparecer {
+    from {
+      opacity: 0;
     }
   }
 

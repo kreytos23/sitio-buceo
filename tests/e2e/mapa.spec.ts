@@ -212,6 +212,34 @@ test.describe('mapa sin JavaScript', () => {
   });
 });
 
+const movimiento = (page: Page) =>
+  page.evaluate(() => ({
+    rutas: [...document.querySelectorAll('#destinos .ruta')].map((r) => getComputedStyle(r).animationName),
+    zoom: getComputedStyle(document.querySelector('#destinos .carta-zoom')!).transitionDuration,
+  }));
+
+test('las rutas se dibujan al entrar y la carta se acerca con transición', async ({ page }) => {
+  await escritorio(page);
+  await page.goto('/es');
+  expect(await movimiento(page)).toEqual({
+    rutas: ['trazar', 'trazar', 'aparecer', 'aparecer', 'aparecer'],
+    zoom: '0.6s',
+  });
+  // Ya dentro de la pantalla quedan completas.
+  await page
+    .locator('#destinos .carta')
+    .evaluate((el) => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
+  await expect(page.locator('#ruta-cabo-pulmo')).toHaveCSS('stroke-dashoffset', '0px');
+});
+
+test('con menos movimiento las rutas están completas y no hay transición', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await escritorio(page);
+  await page.goto('/es');
+  expect(await movimiento(page)).toEqual({ rutas: Array(5).fill('none'), zoom: '0s' });
+  await expect(page.locator('#ruta-cabo-pulmo')).toHaveCSS('stroke-dasharray', 'none');
+});
+
 for (const ancho of [320, 768, 1024, 1280, 1920, 2560]) {
   test(`destinos no se desborda a ${ancho} px, ni con la letra al doble`, async ({ page }) => {
     await page.setViewportSize({ width: ancho, height: 800 });
