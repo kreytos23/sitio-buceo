@@ -17,8 +17,13 @@ export const en: Textos = {
     fuente: 'Source',
     profundimetro: 'Depth and sections',
   },
+  /** Nombres cortos del profundímetro. */
+  menu: {
+    superficie: 'Surface',
+    experiencias: 'Experiences',
+    destinos: 'Destinations',
+  },
   portada: {
-    seccion: 'Surface',
     activa: 'In season now',
     proxima: 'Next season',
     videos: 'Videos on TikTok',

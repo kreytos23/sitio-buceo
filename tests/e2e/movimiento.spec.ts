@@ -62,7 +62,7 @@ for (const [width, height] of [
     const irA = (y: number) => page.evaluate((top) => scrollTo({ top, behavior: 'instant' }), y);
     await irA(1e6);
     await expect(lectura).toHaveText('12 m');
-    await expect(profundimetro(page).locator('[aria-current="true"]')).toContainText('¿A dónde quieres ir?');
+    await expect(profundimetro(page).locator('[aria-current="true"]')).toContainText('Destinos');
     await irA(0);
     await expect(lectura).toHaveText('0 m');
   });
@@ -86,9 +86,9 @@ test('se abre con teclado, navega y señala la sección actual', async ({ page }
   const aparato = profundimetro(page);
   await aparato.locator('summary').focus();
   await page.keyboard.press('Enter');
-  await aparato.getByRole('link', { name: /A dónde quieres ir/ }).click();
+  await aparato.getByRole('link', { name: /Destinos/ }).click();
   await expect(page).toHaveURL('/es#destinos');
-  await expect(aparato.locator('[aria-current="true"]')).toContainText('¿A dónde quieres ir?');
+  await expect(aparato.locator('[aria-current="true"]')).toContainText('Destinos');
 });
 
 test('al abrirse, el botón se queda bajo el dedo', async ({ page }) => {
@@ -364,7 +364,7 @@ test.describe('sin JavaScript', () => {
   test('los títulos se ven y el profundímetro es un menú', async ({ page }) => {
     await page.goto('/es');
     await expect(page.getByRole('heading', { name: 'Elige tu experiencia en el mar' })).toBeVisible();
-    const destinos = profundimetro(page).getByRole('link', { name: /A dónde quieres ir/ });
+    const destinos = profundimetro(page).getByRole('link', { name: /Destinos/ });
     await expect(destinos).toBeHidden();
     await abrirMenu(page);
     await destinos.click();

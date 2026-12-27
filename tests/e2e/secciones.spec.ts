@@ -57,3 +57,27 @@ for (const idioma of ['es', 'en'] as const) {
     }
   });
 }
+
+for (const [idioma, etiqueta, nombres, mensaje] of [
+  [
+    'es',
+    'Profundidad y secciones',
+    ['0 m Superficie', '5 m Experiencias', '12 m Destinos'],
+    'quiero reservar',
+  ],
+  ['en', 'Depth and sections', ['0 m Surface', '5 m Experiences', '12 m Destinations'], 'would like to book'],
+] as const) {
+  test(`/${idioma}: el menú usa nombres cortos y termina con el idioma y WhatsApp`, async ({ page }) => {
+    await page.goto(`/${idioma}`);
+    const menu = page.getByRole('navigation', { name: etiqueta });
+    await menu.locator('summary').click();
+    const enlaces = menu.getByRole('link');
+    await expect(enlaces.nth(0)).toHaveText(nombres[0]);
+    await expect(enlaces.nth(1)).toHaveText(nombres[1]);
+    await expect(enlaces.nth(2)).toHaveText(nombres[2]);
+    await expect(enlaces.last()).toHaveText('WhatsApp');
+    await expect(enlaces.nth((await enlaces.count()) - 2)).toHaveAttribute('hreflang', /es|en/);
+    // Sin campaña a la vista: el mensaje es el general.
+    expect(await mensajeDe(enlaces.last())).toContain(mensaje);
+  });
+}

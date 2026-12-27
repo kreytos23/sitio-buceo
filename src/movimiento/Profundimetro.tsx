@@ -10,10 +10,10 @@ import { SelectorIdioma } from '@/secciones/SelectorIdioma';
 gsap.registerPlugin(ScrollTrigger);
 
 type Parada = { id: string; metros: number; nombre: string };
-type Props = { etiqueta: string; paradas: Parada[]; idioma: Idioma; otroIdioma: string };
+type Props = { etiqueta: string; paradas: Parada[]; idioma: Idioma; otroIdioma: string; whatsapp: string };
 
 /** Computadora de buceo: marca los metros y se abre para navegar. Sin JavaScript queda como menú. */
-export function Profundimetro({ etiqueta, paradas, idioma, otroIdioma }: Props) {
+export function Profundimetro({ etiqueta, paradas, idioma, otroIdioma, whatsapp }: Props) {
   const lectura = useRef<HTMLSpanElement>(null);
   const aparato = useRef<HTMLDetailsElement>(null);
   const superficie = paradas[0];
@@ -106,6 +106,9 @@ export function Profundimetro({ etiqueta, paradas, idioma, otroIdioma }: Props) 
               etiqueta={otroIdioma}
               ancla={actual === superficie?.id ? '' : `#${actual}`}
             />
+          </li>
+          <li>
+            <a href={whatsapp}>WhatsApp</a>
           </li>
         </ul>
       </details>

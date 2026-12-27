@@ -445,8 +445,8 @@
     }
   }
 
-  /* El idioma no tiene metros: se alinea con los nombres. */
-  .profundimetro a[hreflang] {
+  /* El idioma y WhatsApp no tienen metros: se alinean con los nombres. */
+  .profundimetro li:not(:has(span)) a {
     grid-template-columns: 1fr;
     padding-inline-start: 3.5rem;
   }

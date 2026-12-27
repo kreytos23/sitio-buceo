@@ -16,8 +16,13 @@ export const es = {
     fuente: 'Fuente',
     profundimetro: 'Profundidad y secciones',
   },
+  /** Nombres cortos del profundímetro. */
+  menu: {
+    superficie: 'Superficie',
+    experiencias: 'Experiencias',
+    destinos: 'Destinos',
+  },
   portada: {
-    seccion: 'Superficie',
     activa: 'Temporada abierta',
     proxima: 'Próxima temporada',
     videos: 'Videos en TikTok',

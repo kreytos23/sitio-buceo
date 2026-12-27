@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import * as contenido from '@/contenido';
 import { textos } from '@/contenido/textos';
 import { erroresDeLanzamiento } from '@/dominio/lanzamiento';
+import { SECCIONES } from '@/secciones/estratos';
 
 const { cursos, destinos, experiencias, fotos, marca, preguntas, resenas, seguridad, temporadas } = contenido;
 const ids = (lista: readonly { id: string }[]) => lista.map((x) => x.id).sort();
@@ -24,6 +25,10 @@ describe('textos', () => {
         .map(([ruta]) => ruta)
         .sort();
     expect(claves(textos.en)).toEqual(claves(textos.es));
+  });
+
+  it.each(['es', 'en'] as const)('"%s" nombra en el menú cada sección, y solo esas', (idioma) => {
+    expect(Object.keys(textos[idioma].menu ?? {})).toEqual(Object.keys(SECCIONES));
   });
 
   it.each(['es', 'en'] as const)('"%s" cubre cada curso, pregunta y pendiente', (idioma) => {

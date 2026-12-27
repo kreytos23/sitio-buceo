@@ -1,8 +1,9 @@
 import { notFound } from 'next/navigation';
-import { temporadas } from '@/contenido';
+import { marca, temporadas } from '@/contenido';
 import { textos } from '@/contenido/textos';
 import { esIdioma } from '@/dominio/idioma';
 import { elegirCampana, hoyEnMexico } from '@/dominio/temporadas';
+import { enlaceWhatsApp } from '@/dominio/whatsapp';
 import { Profundimetro } from '@/movimiento/Profundimetro';
 import { Destinos } from '@/secciones/Destinos';
 import { Encabezado } from '@/secciones/Encabezado';
@@ -13,8 +14,6 @@ import { LineaDeAgua, Portada } from '@/secciones/Portada';
 
 // La campaña depende de la fecha: se regenera cada hora.
 export const revalidate = 3600;
-
-const parada = (id: Seccion, nombre: string) => ({ id, nombre, metros: SECCIONES[id] });
 
 export default async function Pagina({ params }: { params: Promise<{ idioma: string }> }) {
   const { idioma } = await params;
@@ -36,11 +35,12 @@ export default async function Pagina({ params }: { params: Promise<{ idioma: str
         etiqueta={t.comun.profundimetro}
         idioma={idioma}
         otroIdioma={t.comun.otroIdioma}
-        paradas={[
-          parada('superficie', t.portada.seccion),
-          parada('experiencias', t.experiencias.titulo),
-          parada('destinos', t.destinos.titulo),
-        ]}
+        paradas={(Object.keys(SECCIONES) as Seccion[]).map((id) => ({
+          id,
+          nombre: t.menu[id],
+          metros: SECCIONES[id],
+        }))}
+        whatsapp={enlaceWhatsApp(marca.telefono.valor, t.general.mensaje)}
       />
     </>
   );
