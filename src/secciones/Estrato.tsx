@@ -26,5 +26,7 @@ export function Tramo({ desde, hasta }: { desde: Seccion; hasta: Seccion }) {
     '--inicio': ESTRATOS[SECCIONES[desde]].fin,
     '--fin': ESTRATOS[SECCIONES[hasta]].inicio,
   } as CSSProperties;
-  return <div aria-hidden="true" className="tramo" style={variables} />;
+  // Subir se hace despacio: el tramo que regresa a la luz mide el doble.
+  const ascenso = SECCIONES[hasta] < SECCIONES[desde] ? ' ascenso' : '';
+  return <div aria-hidden="true" className={`tramo${ascenso}`} style={variables} />;
 }

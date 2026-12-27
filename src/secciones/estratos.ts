@@ -69,6 +69,8 @@ export const SECCIONES = {
   cursos: 18,
   seguridad: 25,
   resenas: 40,
+  // El ascenso final: la única vez que la luz regresa.
+  preguntas: 5,
 } as const satisfies Record<string, keyof typeof ESTRATOS>;
 
 export type Seccion = keyof typeof SECCIONES;

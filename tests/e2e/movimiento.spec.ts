@@ -6,7 +6,7 @@ const centrar = (page: Page, selector: string) =>
 const profundimetro = (page: Page) => page.getByRole('navigation', { name: 'Profundidad y secciones' });
 
 /** Lo que marca el final de la página. */
-const FONDO = { metros: '40 m', nombre: 'Reseñas' };
+const FONDO = { metros: '5 m', nombre: 'Preguntas' };
 
 const abrirMenu = (page: Page) => profundimetro(page).locator('summary').click();
 
@@ -306,22 +306,28 @@ for (const [idioma, width, height, letra] of [
     await page.setViewportSize({ width, height });
     await page.goto(`/${idioma}`);
     await page.addStyleTag({ content: `html { font-size: ${letra}px }` });
-    const enlaces = await page.locator('header a, main a').count();
+    // Los enlaces dentro de una pregunta cerrada no se pueden enfocar.
+    const paradas = await page.locator('header a, main a:not(details a), main summary').count();
     const tapados: string[] = [];
-    // El primer Tab es «Ir al contenido»; después, todos los enlaces de la página en orden.
+    let recorridas = 0;
+    // El primer Tab es «Ir al contenido»; después, todo lo que hay en la página, en orden.
     await page.keyboard.press('Tab');
-    for (let i = 0; i < enlaces; i++) {
+    for (; recorridas <= paradas; recorridas++) {
       await page.keyboard.press('Tab');
-      const tapado = await page.evaluate(() => {
-        const enlace = document.activeElement!;
-        const a = enlace.getBoundingClientRect();
+      const { fin, tapado } = await page.evaluate(() => {
+        const foco = document.activeElement!;
+        const a = foco.getBoundingClientRect();
         const b = document.querySelector('.profundimetro')!.getBoundingClientRect();
         const seCruzan = a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
-        return seCruzan ? (enlace.getAttribute('aria-label') ?? enlace.textContent) : null;
+        return {
+          fin: foco.closest('.profundimetro') !== null,
+          tapado: seCruzan ? (foco.getAttribute('aria-label') ?? foco.textContent) : null,
+        };
       });
+      if (fin) break;
       if (tapado) tapados.push(tapado);
     }
-    await page.keyboard.press('Tab');
+    expect(recorridas).toBe(paradas);
     await expect(page.locator('.profundimetro summary')).toBeFocused();
     expect(tapados).toEqual([]);
   });
@@ -340,14 +346,18 @@ test('al salir con el teclado, el menú abierto se cierra y no tapa la página',
   await expect(superficie).toBeHidden();
 });
 
-test('con la letra al doble el menú abierto cabe en un celular', async ({ page }) => {
+test('con la letra al doble se alcanza todo el menú en un celular', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
   await page.goto('/es');
   await page.addStyleTag({ content: 'html { font-size: 32px }' });
   const aparato = profundimetro(page);
   await abrirMenu(page);
-  for (const enlace of await aparato.getByRole('link').all())
+  // La lista ya no cabe entera: se desplaza, y cada enlace se alcanza con el dedo.
+  await expect(aparato.locator('ul')).toBeInViewport({ ratio: 1 });
+  for (const enlace of await aparato.getByRole('link').all()) {
+    await enlace.scrollIntoViewIfNeeded();
     await expect(enlace).toBeInViewport({ ratio: 1 });
+  }
 });
 
 test('con zoom de 400 % se alcanza todo el menú', async ({ page }) => {

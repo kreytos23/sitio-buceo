@@ -233,3 +233,111 @@ for (const [idioma, titulo, texto, nombre] of [
     await expect(seccion.locator('ul, blockquote')).toHaveCount(0);
   });
 }
+
+const preguntasEsperadas = {
+  es: {
+    titulo: 'Antes de entrar al agua',
+    primera: 'Nunca he buceado. ¿Puedo empezar?',
+    respuesta: 'La edad mínima es de 10 años.',
+    ballenas: '¿Es seguro que voy a ver ballenas?',
+    fuente: 'Fuente',
+    pendientes: 'Por confirmar: qué llevar, cambios por mal clima.',
+  },
+  en: {
+    titulo: 'Before you get in the water',
+    primera: 'I have never dived. Can I start?',
+    respuesta: 'The minimum age is 10.',
+    ballenas: 'Am I sure to see whales?',
+    fuente: 'Source',
+    pendientes: 'To be confirmed: what to bring, changes due to weather.',
+  },
+} as const;
+
+for (const idioma of ['es', 'en'] as const) {
+  test(`/${idioma}: las preguntas se abren con teclado y enlazan a su fuente`, async ({ page }) => {
+    const caso = preguntasEsperadas[idioma];
+    await page.goto(`/${idioma}`);
+    const seccion = page.locator('#preguntas');
+    await expect(seccion.getByRole('heading', { level: 2 })).toHaveText(caso.titulo);
+    await expect(seccion.locator('summary')).toHaveCount(5);
+    await expect(seccion.getByText(caso.pendientes, { exact: true })).toBeVisible();
+    const respuesta = seccion.getByText(caso.respuesta);
+    await expect(respuesta).toBeHidden();
+    await seccion.locator('summary', { hasText: caso.primera }).focus();
+    await page.keyboard.press('Enter');
+    await expect(respuesta).toBeVisible();
+    await expect(seccion.getByRole('link', { name: `${caso.fuente}: ${caso.primera}` })).toHaveAttribute(
+      'href',
+      'https://blog.padi.com/discover-scuba-diving-faqs/',
+    );
+    // Lo de las ballenas no sale de ningún tercero: no lleva fuente.
+    const ballenas = seccion.locator('details', { hasText: caso.ballenas });
+    await ballenas.locator('summary').click();
+    await expect(ballenas.getByRole('paragraph')).toBeVisible();
+    await expect(ballenas.getByRole('link')).toHaveCount(0);
+  });
+}
+
+test.describe('secciones sin JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('se leen y las preguntas se abren', async ({ page }) => {
+    await page.goto('/es');
+    for (const nombre of [
+      'Aprende a bucear en Zihuatanejo',
+      'Baja con un instructor PADI',
+      'Lo que cuentan quienes ya salieron con David',
+      'Antes de entrar al agua',
+    ])
+      await expect(page.getByRole('heading', { name: nombre, exact: true })).toBeVisible();
+    await page.locator('#preguntas summary', { hasText: '¿Tengo que saber nadar?' }).click();
+    await expect(page.getByText('PADI pide nadar 200 metros')).toBeVisible();
+  });
+});
+
+test('la lectura baja sección por sección y vuelve a 5 m en el ascenso', async ({ page }) => {
+  await page.goto('/es');
+  const lectura = page.getByTestId('metros');
+  const actual = page.getByRole('navigation').locator('[aria-current="true"]');
+  for (const [id, metros, nombre] of [
+    ['cursos', '18 m', 'Cursos PADI'],
+    ['seguridad', '25 m', 'David y seguridad'],
+    ['resenas', '40 m', 'Reseñas'],
+    ['preguntas', '5 m', 'Preguntas'],
+  ] as const) {
+    // El principio de la sección a media pantalla: ahí es donde se lee.
+    await page.locator(`#${id}`).evaluate((el) => {
+      scrollTo({ top: el.getBoundingClientRect().top + scrollY - innerHeight / 2 + 40, behavior: 'instant' });
+    });
+    await expect(lectura).toHaveText(metros);
+    await expect(actual).toContainText(nombre);
+  }
+});
+
+test('el tramo del ascenso mide el doble: la luz regresa despacio', async ({ page }) => {
+  await page.goto('/es');
+  const altos = await page
+    .locator('.tramo')
+    .evaluateAll((tramos) => tramos.map((t) => t.getBoundingClientRect().height));
+  expect(altos).toHaveLength(5);
+  expect(altos.at(-1)! / altos[0]!).toBeCloseTo(2, 2);
+});
+
+for (const ancho of [320, 375, 768, 1280]) {
+  test(`con la letra al doble las secciones no se desbordan a ${ancho} px`, async ({ page }) => {
+    await page.setViewportSize({ width: ancho, height: 800 });
+    await page.goto('/es');
+    await page.addStyleTag({ content: 'html { font-size: 32px }' });
+    for (const resumen of await page.locator('#preguntas summary').all()) await resumen.click();
+    const fuera = await page.evaluate(() => {
+      const ancho = document.documentElement.clientWidth;
+      // Texto por texto: una caja puede caber y su palabra más larga, no.
+      return [...document.querySelectorAll('main :is(h2, h3, p, a, summary, .precio)')]
+        .filter((el) => el.scrollWidth > el.clientWidth + 1 || el.getBoundingClientRect().right > ancho + 1)
+        .filter((el) => getComputedStyle(el).display !== 'inline')
+        .map((el) => el.textContent);
+    });
+    expect(fuera).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(ancho);
+  });
+}

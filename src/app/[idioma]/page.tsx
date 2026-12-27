@@ -12,6 +12,7 @@ import { Tramo } from '@/secciones/Estrato';
 import { Experiencias } from '@/secciones/Experiencias';
 import { SECCIONES, type Seccion } from '@/secciones/estratos';
 import { LineaDeAgua, Portada } from '@/secciones/Portada';
+import { Preguntas } from '@/secciones/Preguntas';
 import { Resenas } from '@/secciones/Resenas';
 import { Seguridad } from '@/secciones/Seguridad';
 
@@ -39,6 +40,8 @@ export default async function Pagina({ params }: { params: Promise<{ idioma: str
         <Seguridad t={t} />
         <Tramo desde="seguridad" hasta="resenas" />
         <Resenas t={t} />
+        <Tramo desde="resenas" hasta="preguntas" />
+        <Preguntas t={t} />
       </main>
       <Profundimetro
         etiqueta={t.comun.profundimetro}

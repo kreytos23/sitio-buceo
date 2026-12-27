@@ -25,6 +25,7 @@ export const en: Textos = {
     cursos: 'PADI courses',
     seguridad: 'David and safety',
     resenas: 'Reviews',
+    preguntas: 'Questions',
   },
   portada: {
     activa: 'In season now',
