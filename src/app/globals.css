@@ -762,11 +762,58 @@
     margin-bottom: 1.25rem;
   }
 
+  .mandos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
   .filtro {
     display: none;
     flex-wrap: wrap;
     gap: 0.5rem;
-    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .flechas {
+    display: none;
+    gap: 0.5rem;
+    margin-inline-start: auto;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .flechas:not([hidden]) {
+      display: flex;
+    }
+  }
+
+  .flechas button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgb(242 251 250 / 0.55);
+    border-radius: 0.5rem;
+    cursor: pointer;
+  }
+
+  .flechas button::before {
+    content: '';
+    width: 0.6rem;
+    height: 0.6rem;
+    border: solid;
+    border-width: 0 2px 2px 0;
+    transform: translateX(-0.15rem) rotate(-45deg);
+  }
+
+  .flechas button:first-child::before {
+    transform: translateX(0.15rem) rotate(135deg);
+  }
+
+  .flechas button[aria-disabled='true'] {
+    opacity: 0.4;
+    cursor: default;
   }
 
   /* Sin `:has()` no filtraría: mejor no ofrecerlo. */
@@ -880,6 +927,7 @@
     width: 100%;
     height: 100%;
     container-type: size;
+    background: #1f74b0;
   }
 
   .linterna img {
@@ -892,9 +940,10 @@
     object-fit: cover;
   }
 
-  /* A 30 m: sin rojos, todo azul, y con el contraste justo para reconocer al animal. */
+  /* A 30 m solo queda el azul: la foto en grises multiplicada por el color del agua. */
   .apagada {
-    filter: sepia(1) hue-rotate(168deg) saturate(2.4) brightness(0.65) contrast(1.1);
+    filter: grayscale(1) contrast(1.15);
+    mix-blend-mode: multiply;
   }
 
   .luz {
@@ -996,9 +1045,13 @@
     margin-top: 0.5rem;
   }
 
+  /* Sin coral: el acento es para escribirle a David, y aquí habría cinco. */
   .reproducir {
     min-height: 44px;
-    padding-inline: 1.125rem;
+    padding-inline: 1rem;
+    border: 1px solid rgb(242 251 250 / 0.55);
+    border-radius: 0.5rem;
+    font-weight: 650;
     cursor: pointer;
   }
 

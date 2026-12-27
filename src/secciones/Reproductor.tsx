@@ -75,7 +75,7 @@ export function Reproductor({ reel, pie, origen, textos, children }: Props) {
           // Al reproducir se esconde pero conserva su sitio: la ficha no cambia de alto.
           <button
             type="button"
-            className={`boton reproducir${pidio ? ' invisible' : ''}`}
+            className={`reproducir${pidio ? ' invisible' : ''}`}
             aria-label={`${textos.reproducir}: ${pie}`}
             onClick={() => setPidio(true)}
           >

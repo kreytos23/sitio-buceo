@@ -234,6 +234,42 @@ const acercarCarril = (page: Page) =>
 test.describe('con cursor', () => {
   test.beforeEach(({}, { project }) => test.skip(project.name !== 'escritorio', 'necesita cursor'));
 
+  test('las flechas recorren el carril y se apagan en cada orilla', async ({ page }) => {
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await page.goto('/es');
+    const carril = page.getByRole('region', { name: 'Videos de las salidas' });
+    const anterior = page.getByRole('button', { name: 'Videos anteriores' });
+    const siguiente = page.getByRole('button', { name: 'Videos siguientes' });
+    const corrido = () => carril.evaluate((el) => el.scrollLeft);
+    await expect(anterior).toHaveAttribute('aria-disabled', 'true');
+    await expect(siguiente).toHaveAttribute('aria-disabled', 'false');
+
+    await siguiente.click();
+    await expect.poll(corrido).toBeGreaterThan(100);
+    await expect(anterior).toHaveAttribute('aria-disabled', 'false');
+    await expect(async () => {
+      // Apagada ya no se pulsa: Playwright esperaría a que se encendiera.
+      if ((await siguiente.getAttribute('aria-disabled')) === 'false')
+        await siguiente.click({ timeout: 500 });
+      await expect(siguiente).toHaveAttribute('aria-disabled', 'true', { timeout: 1000 });
+    }).toPass();
+    // Entera a lo ancho: a lo alto depende de dónde quedó la página.
+    const ultima = (await fichas(page).last().locator('.marco').boundingBox())!;
+    expect(ultima.x).toBeGreaterThanOrEqual(0);
+    expect(ultima.x + ultima.width).toBeLessThanOrEqual(1024);
+  });
+
+  test('sin nada que recorrer, las flechas no estorban', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.goto('/es');
+    const siguiente = page.getByRole('button', { name: 'Videos siguientes' });
+    await expect(siguiente).toBeVisible();
+    await page.locator('label[for="lugar-zihuatanejo"]').click();
+    await expect(siguiente).toBeHidden();
+    await page.locator('label[for="lugar-todos"]').click();
+    await expect(siguiente).toBeVisible();
+  });
+
   test('el haz sigue al puntero y se apaga al salir', async ({ page }) => {
     await page.goto('/es');
     await acercarCarril(page);
