@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.env*
+.vercel/
+coverage/
+playwright-report/
+test-results/
+next-env.d.ts
+*.tsbuildinfo
+reports/
+.stryker-tmp/
+# Planeación y specs: solo en local
+docs/
+.superpowers/
+.claude/
