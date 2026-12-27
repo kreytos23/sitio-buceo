@@ -10,6 +10,9 @@ const casos = {
     lugares: ['Todos', 'Baja California Sur', 'Zihuatanejo'],
     carril: 'Videos de las salidas',
     abrir: 'Abrir en Instagram',
+    reproducir: 'Reproducir video',
+    cargando: 'Cargando el video…',
+    lento: 'El video está tardando. Puedes verlo en Instagram.',
     aviso: 'Al reproducir un video, Instagram recibe datos de tu visita.',
     pies: [
       'Ballena jorobada, Baja California Sur',
@@ -29,6 +32,9 @@ const casos = {
     lugares: ['All', 'Baja California Sur', 'Zihuatanejo'],
     carril: 'Videos from the trips',
     abrir: 'Open on Instagram',
+    reproducir: 'Play video',
+    cargando: 'Loading the video…',
+    lento: 'The video is taking a while. You can watch it on Instagram.',
     aviso: 'When you play a video, Instagram receives data about your visit.',
     pies: [
       'Humpback whale, Baja California Sur',
@@ -44,6 +50,16 @@ const REELS = ['DgbQlJiuDwB', 'DgqrDIWBz9i', 'Dhbj0Tyx7Oc', 'DgwbfnLxrR9', 'Dfd1
 
 const fichas = (page: Page) => page.locator('#galeria .carril li');
 const piesVisibles = (page: Page) => page.locator('#galeria .pie').filter({ visible: true });
+
+/** Ninguna prueba sale a Instagram: cada una intercepta lo que se le pediría. */
+const pedidas: string[] = [];
+test.beforeEach(async ({ context }) => {
+  pedidas.length = 0;
+  await context.route(/instagram\.com/, (ruta) => {
+    pedidas.push(ruta.request().url());
+    return ruta.fulfill({ contentType: 'text/html', body: '<title>reel simulado</title>' });
+  });
+});
 
 for (const idioma of ['es', 'en'] as const) {
   const caso = casos[idioma];
@@ -122,11 +138,80 @@ test('el carril se recorre con las flechas del teclado', async ({ page }) => {
   await expect.poll(() => carril.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
 });
 
+for (const idioma of ['es', 'en'] as const) {
+  const caso = casos[idioma];
+
+  test(`/${idioma}: el video se pide solo al pulsar y ocupa el sitio de la foto`, async ({ page }) => {
+    await page.goto(`/${idioma}`);
+    for (const ficha of await fichas(page).all()) await ficha.scrollIntoViewIfNeeded();
+    await page.waitForLoadState('networkidle');
+    expect(pedidas).toEqual([]);
+    await expect(page.locator('iframe')).toHaveCount(0);
+
+    const ficha = fichas(page).nth(1);
+    const marco = ficha.locator('.marco');
+    const antes = await ficha.boundingBox();
+    const foto = await marco.boundingBox();
+    await ficha.getByRole('button', { name: `${caso.reproducir}: ${caso.pies[1]}`, exact: true }).click();
+
+    const video = ficha.locator('iframe');
+    await expect(video).toHaveAttribute('src', `https://www.instagram.com/reel/${REELS[1]}/embed/`);
+    await expect(video).toHaveAttribute('title', caso.pies[1]);
+    await expect(video).toHaveAttribute('allow', 'autoplay; encrypted-media; fullscreen');
+    await expect(video).toHaveAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    await expect(video).not.toHaveAttribute('loading', 'lazy');
+    await expect(video).toBeFocused();
+    await expect(ficha.getByRole('status')).toBeEmpty();
+    await expect(ficha.getByRole('link', { name: `${caso.abrir}: ${caso.pies[1]}` })).toBeVisible();
+    // Nada salta: mismo tamaño que la foto, y la ficha no cambia.
+    const medida = (await video.boundingBox())!;
+    expect(medida.width).toBeCloseTo(foto!.width, 0);
+    expect(medida.height).toBeCloseTo(foto!.height, 0);
+    const despues = (await ficha.boundingBox())!;
+    expect(despues.height).toBeCloseTo(antes!.height, 0);
+    expect(pedidas).toEqual([`https://www.instagram.com/reel/${REELS[1]}/embed/`]);
+  });
+
+  test(`/${idioma}: si Instagram no responde, a los 8 s se avisa`, async ({ page }) => {
+    let soltar!: () => void;
+    const colgada = new Promise<void>((listo) => (soltar = listo));
+    await page.context().route(/instagram\.com/, async (ruta) => {
+      await colgada;
+      await ruta.fulfill({ contentType: 'text/html', body: '' });
+    });
+    await page.clock.install();
+    await page.goto(`/${idioma}`);
+    const ficha = fichas(page).first();
+    await ficha.getByRole('button', { name: caso.reproducir }).click();
+    const estado = ficha.getByRole('status');
+    await expect(estado).toHaveText(caso.cargando);
+    await page.clock.runFor(7500);
+    await expect(estado).toHaveText(caso.cargando);
+    await page.clock.runFor(600);
+    await expect(estado).toHaveText(caso.lento);
+    await expect(ficha.getByRole('link', { name: caso.abrir })).toBeVisible();
+    // Si al final llega, el aviso se quita.
+    soltar();
+    await expect(estado).toBeEmpty();
+  });
+}
+
+test('al filtrar fuera la foto que se reproduce, su video se detiene', async ({ page }) => {
+  await page.goto('/es');
+  const ficha = fichas(page).first();
+  await ficha.getByRole('button', { name: 'Reproducir video' }).click();
+  await expect(ficha.locator('iframe')).toHaveCount(1);
+  await page.locator('label[for="lugar-zihuatanejo"]').click();
+  await expect(page.locator('iframe')).toHaveCount(0);
+});
+
 test.describe('galería sin JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 
-  test('se filtra igual', async ({ page }) => {
+  test('se filtra igual y cada foto conserva su enlace, sin botón', async ({ page }) => {
     await page.goto('/es');
+    await expect(page.locator('#galeria').getByRole('button')).toHaveCount(0);
+    await expect(page.locator('#galeria').getByRole('link', { name: /^Abrir en Instagram/ })).toHaveCount(5);
     await page.locator('label[for="lugar-zihuatanejo"]').click();
     await expect(fichas(page).filter({ visible: true })).toHaveCount(2);
   });

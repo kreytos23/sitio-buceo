@@ -3,6 +3,7 @@ import { fotos, videos } from '@/contenido';
 import type { Textos } from '@/contenido/textos';
 import { Titulo } from '@/movimiento/Titulo';
 import { Estrato } from './Estrato';
+import { Reproductor } from './Reproductor';
 
 /** Igual que los anchos de `.carril > li` en globals.css. Las dos capas la comparten: una sola descarga. */
 const MEDIDAS = '(min-width: 48rem) 22rem, 80vw';
@@ -11,6 +12,7 @@ const LUGARES = ['todos', 'baja', 'zihuatanejo'] as const;
 
 export function Galeria({ t }: { t: Textos }) {
   const g = t.galeria;
+  const textos = { reproducir: g.reproducir, cargando: g.cargando, lento: g.lento, abrir: g.abrir };
   return (
     <Estrato id="galeria" className="galeria">
       <div className="contenedor">
@@ -38,12 +40,12 @@ export function Galeria({ t }: { t: Textos }) {
       {/* Con foco propio, las flechas lo desplazan. */}
       <div className="carril" role="region" aria-label={g.carril} tabIndex={0}>
         <ul>
-          {videos.map(({ id, lugar }) => {
+          {videos.map(({ id, lugar, reel }) => {
             const foto = fotos[id];
             const pie = g.pies[id];
             return (
               <li key={id} data-lugar={lugar}>
-                <div className="marco">
+                <Reproductor reel={reel} pie={pie} origen={foto.origen} textos={textos}>
                   <Image
                     src={foto.src}
                     width={foto.ancho}
@@ -51,13 +53,7 @@ export function Galeria({ t }: { t: Textos }) {
                     alt={t.fotos[id]}
                     sizes={MEDIDAS}
                   />
-                </div>
-                <p className="pie">{pie}</p>
-                <div className="acciones">
-                  <a className="enlace" href={foto.origen} aria-label={`${g.abrir}: ${pie}`}>
-                    {g.abrir}
-                  </a>
-                </div>
+                </Reproductor>
               </li>
             );
           })}

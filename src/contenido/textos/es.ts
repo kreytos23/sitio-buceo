@@ -172,6 +172,9 @@ export const es = {
     leyenda: 'Elige un lugar',
     lugares: { todos: 'Todos', baja: 'Baja California Sur', zihuatanejo: 'Zihuatanejo' },
     carril: 'Videos de las salidas',
+    reproducir: 'Reproducir video',
+    cargando: 'Cargando el video…',
+    lento: 'El video está tardando. Puedes verlo en Instagram.',
     abrir: 'Abrir en Instagram',
     aviso: 'Al reproducir un video, Instagram recibe datos de tu visita.',
     pies: {

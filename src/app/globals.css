@@ -883,6 +883,45 @@
     min-height: 2.6em;
   }
 
+  .marco iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    /* Por dentro: el marco recorta lo que salga. */
+    outline-offset: -3px;
+  }
+
+  /* Encima del video, que mientras no llega está en blanco o vacío. */
+  .estado-video {
+    position: absolute;
+    inset: auto 0.75rem 0.75rem;
+    padding: 0.625rem 0.75rem;
+    border-radius: 0.5rem;
+    background: var(--hondura);
+    color: var(--espuma);
+    font-size: 0.9375rem;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .estado-video:empty {
+    padding: 0;
+  }
+
+  /* Siempre uno bajo otro: si unas fichas partieran el renglón y otras no, las fotos se desalinearían. */
+  .carril .acciones {
+    flex-direction: column;
+    align-items: flex-start;
+    row-gap: 0.25rem;
+    margin-top: 0.5rem;
+  }
+
+  .reproducir {
+    min-height: 44px;
+    padding-inline: 1.125rem;
+    cursor: pointer;
+  }
+
   /* En celular, las fotos pares se corren: el ritmo baja en zigzag sin partir la columna. */
   @media (max-width: 47.99rem) {
     .salidas li:nth-child(even) {

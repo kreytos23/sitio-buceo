@@ -178,6 +178,9 @@ export const en: Textos = {
     leyenda: 'Choose a place',
     lugares: { todos: 'All', baja: 'Baja California Sur', zihuatanejo: 'Zihuatanejo' },
     carril: 'Videos from the trips',
+    reproducir: 'Play video',
+    cargando: 'Loading the video…',
+    lento: 'The video is taking a while. You can watch it on Instagram.',
     abrir: 'Open on Instagram',
     aviso: 'When you play a video, Instagram receives data about your visit.',
     pies: {
