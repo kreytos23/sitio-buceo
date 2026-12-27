@@ -8,21 +8,21 @@ import { enlaceWhatsApp } from '@/dominio/whatsapp';
 import { Particulas } from '@/movimiento/Particulas';
 import { Titulo } from '@/movimiento/Titulo';
 import { Estrato } from './Estrato';
-import { ESTRATOS } from './estratos';
+import { ESTRATOS, SECCIONES } from './estratos';
 
 type Props = { t: Textos; idioma: Idioma; campana: Campana };
 
 export function Portada({ t, idioma, campana }: Props) {
-  const temporada = campana.tipo === 'general' ? undefined : campana.temporada;
-  const copia = (temporada && t.campanas[temporada.id as keyof Textos['campanas']]) ?? t.general;
+  const copia =
+    campana.tipo === 'general' ? t.general : t.campanas[campana.temporada.id as keyof Textos['campanas']];
 
   return (
-    <Estrato id="superficie" metros={0} className="portada">
+    <Estrato id="superficie" className="portada">
       <div className="contenedor aire">
-        {temporada && campana.tipo !== 'general' && (
+        {campana.tipo !== 'general' && (
           <p className="temporada">
             <strong>{t.portada[campana.tipo]}</strong>{' '}
-            <span>{formatearRango(temporada.inicio, temporada.fin, idioma)}</span>
+            <span>{formatearRango(campana.temporada.inicio, campana.temporada.fin, idioma)}</span>
           </p>
         )}
         <Titulo como="h1" className="titulo titulo-portada">
@@ -52,7 +52,10 @@ export function Portada({ t, idioma, campana }: Props) {
 /** La foto es el tramo de 0 a 5 m: la onda separa el aire del agua y abajo se funde con el estrato. */
 export function LineaDeAgua({ t }: { t: Textos }) {
   const foto = fotos.portada;
-  const variables = { '--aire': ESTRATOS[0].fin, '--hondo': ESTRATOS[5].inicio } as CSSProperties;
+  const variables = {
+    '--aire': ESTRATOS[SECCIONES.superficie].fin,
+    '--hondo': ESTRATOS[SECCIONES.experiencias].inicio,
+  } as CSSProperties;
 
   return (
     <div className="agua" style={variables}>

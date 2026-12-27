@@ -5,7 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useEffect, useRef, useState } from 'react';
 import type { Idioma } from '@/dominio/idioma';
 import { metrosEn, type Punto } from '@/dominio/profundidad';
-import { SelectorIdioma } from '@/secciones/SelectorIdioma';
+import { SelectorIdioma } from './SelectorIdioma';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -16,7 +16,8 @@ type Props = { etiqueta: string; paradas: Parada[]; idioma: Idioma; otroIdioma: 
 export function Profundimetro({ etiqueta, paradas, idioma, otroIdioma }: Props) {
   const lectura = useRef<HTMLSpanElement>(null);
   const aparato = useRef<HTMLDetailsElement>(null);
-  const [actual, setActual] = useState(paradas[0]?.id);
+  const superficie = paradas[0];
+  const [actual, setActual] = useState(superficie?.id);
 
   useEffect(() => {
     let puntos: Punto[] = [];
@@ -87,7 +88,7 @@ export function Profundimetro({ etiqueta, paradas, idioma, otroIdioma }: Props) 
         <summary>
           <span className="sr-only">{etiqueta}: </span>
           <span ref={lectura} data-testid="metros">
-            {`${paradas[0]?.metros ?? 0} m`}
+            {`${superficie?.metros ?? 0} m`}
           </span>
         </summary>
         <ul>
@@ -103,7 +104,7 @@ export function Profundimetro({ etiqueta, paradas, idioma, otroIdioma }: Props) 
             <SelectorIdioma
               idioma={idioma}
               etiqueta={otroIdioma}
-              ancla={actual === paradas[0]?.id ? '' : `#${actual}`}
+              ancla={actual === superficie?.id ? '' : `#${actual}`}
             />
           </li>
         </ul>

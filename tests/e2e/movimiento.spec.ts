@@ -1,13 +1,15 @@
 import { expect, test, type Page } from '@playwright/test';
 
-const centrar = (page: Page, id: string) =>
-  page.locator(`#${id}`).evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+const centrar = (page: Page, selector: string) =>
+  page.locator(selector).evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
 
 const profundimetro = (page: Page) => page.getByRole('navigation', { name: 'Profundidad y secciones' });
 
+const abrirMenu = (page: Page) => profundimetro(page).locator('summary').click();
+
 /** Los 5 m avisan que el JavaScript ya midió la página: el «0 m» del inicio es el del servidor. */
 const esperarScript = async (page: Page) => {
-  await centrar(page, 'experiencias');
+  await centrar(page, '#experiencias');
   await expect(page.getByTestId('metros')).toHaveText('5 m');
 };
 
@@ -19,16 +21,16 @@ test('el profundímetro marca la profundidad de cada sección', async ({ page })
   await page.goto('/es');
   const lectura = page.getByTestId('metros');
   await expect(lectura).toHaveText('0 m');
-  await centrar(page, 'experiencias');
+  await centrar(page, '#experiencias');
   await expect(lectura).toHaveText('5 m');
-  await centrar(page, 'destinos');
+  await centrar(page, '#destinos');
   await expect(lectura).toHaveText('12 m');
 });
 
 test('la foto es el tramo de 0 a 5 m: la lectura baja metro a metro', async ({ page }) => {
   await page.goto('/es');
   const lectura = page.getByTestId('metros');
-  await page.locator('.agua').evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await centrar(page, '.agua');
   await expect(lectura).toHaveText(/^[23] m$/);
 
   const lecturas = await page.evaluate(async () => {
@@ -100,14 +102,14 @@ test('al abrirse, el botón se queda bajo el dedo', async ({ page }) => {
 
 test('el botón del profundímetro se anuncia con la lectura que se ve', async ({ page }) => {
   await page.goto('/es');
-  await centrar(page, 'experiencias');
+  await centrar(page, '#experiencias');
   await expect(profundimetro(page).locator('summary')).toHaveAccessibleName('Profundidad y secciones: 5 m');
 });
 
 test('desde el menú se cambia de idioma sin perder la sección', async ({ page }) => {
   await page.goto('/es');
-  await centrar(page, 'destinos');
-  await profundimetro(page).locator('summary').click();
+  await centrar(page, '#destinos');
+  await abrirMenu(page);
   await profundimetro(page).getByRole('link', { name: 'English' }).click();
   await expect(page).toHaveURL('/en#destinos');
   await expect(page.getByTestId('metros')).toHaveText('12 m');
@@ -115,7 +117,7 @@ test('desde el menú se cambia de idioma sin perder la sección', async ({ page 
 
 test('en la superficie, el idioma del menú lleva al inicio de la otra versión', async ({ page }) => {
   await page.goto('/es');
-  await profundimetro(page).locator('summary').click();
+  await abrirMenu(page);
   await profundimetro(page).getByRole('link', { name: 'English' }).click();
   await expect(page).toHaveURL('/en');
 });
@@ -182,7 +184,7 @@ test('el título de más abajo espera entero y se asienta al llegar', async ({ p
   const titulo = page.locator('#destinos h2');
   await expect(titulo).toHaveCSS('opacity', '0');
   expect(await buscar(page, '¿A dónde quieres ir?')).toBe(true);
-  await centrar(page, 'destinos');
+  await centrar(page, '#destinos');
   await expect(titulo.locator('.letra').first()).toBeVisible();
   await expect(titulo).toHaveCSS('opacity', '1');
   await expect(titulo.locator('.letra')).toHaveCount(0);
@@ -293,7 +295,7 @@ test('con la letra al doble el menú abierto cabe en un celular', async ({ page 
   await page.goto('/es');
   await page.addStyleTag({ content: 'html { font-size: 32px }' });
   const aparato = profundimetro(page);
-  await aparato.locator('summary').click();
+  await abrirMenu(page);
   for (const enlace of await aparato.getByRole('link').all())
     await expect(enlace).toBeInViewport({ ratio: 1 });
 });
@@ -302,7 +304,7 @@ test('con zoom de 400 % se alcanza todo el menú', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 256 });
   await page.goto('/es');
   const aparato = profundimetro(page);
-  await aparato.locator('summary').click();
+  await abrirMenu(page);
   await expect(aparato.locator('ul')).toBeInViewport({ ratio: 1 });
   for (const enlace of await aparato.getByRole('link').all()) {
     await enlace.focus();
@@ -310,17 +312,18 @@ test('con zoom de 400 % se alcanza todo el menú', async ({ page }) => {
   }
 });
 
-test('sin JavaScript los títulos se ven y el profundímetro es un menú', async ({ browser }) => {
-  const contexto = await browser.newContext({ javaScriptEnabled: false });
-  const page = await contexto.newPage();
-  await page.goto('/es');
-  await expect(page.getByRole('heading', { name: 'Elige tu experiencia en el mar' })).toBeVisible();
-  const destinos = profundimetro(page).getByRole('link', { name: /A dónde quieres ir/ });
-  await expect(destinos).toBeHidden();
-  await profundimetro(page).locator('summary').click();
-  await destinos.click();
-  await expect(page).toHaveURL('/es#destinos');
-  await contexto.close();
+test.describe('sin JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('los títulos se ven y el profundímetro es un menú', async ({ page }) => {
+    await page.goto('/es');
+    await expect(page.getByRole('heading', { name: 'Elige tu experiencia en el mar' })).toBeVisible();
+    const destinos = profundimetro(page).getByRole('link', { name: /A dónde quieres ir/ });
+    await expect(destinos).toBeHidden();
+    await abrirMenu(page);
+    await destinos.click();
+    await expect(page).toHaveURL('/es#destinos');
+  });
 });
 
 test('el agua se mueve', async ({ page }) => {
@@ -355,7 +358,7 @@ test.describe('con menos movimiento', () => {
 
   test('no se parten títulos ni hay partículas, y el profundímetro sigue', async ({ page }) => {
     await page.goto('/es');
-    await centrar(page, 'destinos');
+    await centrar(page, '#destinos');
     await expect(page.getByTestId('metros')).toHaveText('12 m');
     await expect(page.locator('.letra')).toHaveCount(0);
     await expect(page.locator('canvas')).toBeHidden();
@@ -363,7 +366,7 @@ test.describe('con menos movimiento', () => {
 
   test('nada se anima, tampoco al abrir el menú', async ({ page }) => {
     await page.goto('/es');
-    await profundimetro(page).locator('summary').click();
+    await abrirMenu(page);
     expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
   });
 });

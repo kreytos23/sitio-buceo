@@ -1,5 +1,5 @@
-import { expect, it } from 'vitest';
-import { erroresDeLanzamiento, sinConfirmar } from '@/dominio/lanzamiento';
+import { afterEach, expect, it, vi } from 'vitest';
+import { erroresDeLanzamiento, esPublico, sinConfirmar } from '@/dominio/lanzamiento';
 
 const contenido = {
   marca: { negocio: { valor: 'X', estado: 'pendiente' }, telefono: { valor: '1', estado: 'confirmado' } },
@@ -8,6 +8,7 @@ const contenido = {
     { id: 'b', estado: 'pendiente' },
   ],
   vacio: null,
+  mezcla: ['texto', null, { estado: 'pendiente' }],
   portada: { id: 'z', estado: 'ejemplo' },
 };
 
@@ -16,12 +17,24 @@ it('encuentra lo que falta a cualquier nivel y dice dónde', () => {
     'marca.negocio (pendiente)',
     'cursos.a.precio (ejemplo)',
     'cursos.b (pendiente)',
+    'mezcla.2 (pendiente)',
     'portada (ejemplo)',
   ]);
 });
 
 it('no reporta nada si todo está confirmado', () => {
   expect(erroresDeLanzamiento({ telefono: { estado: 'confirmado' } })).toEqual([]);
+});
+
+afterEach(() => vi.unstubAllEnvs());
+
+it.each([
+  ['si', true],
+  ['no', false],
+  [undefined, false],
+])('con SITIO_PUBLICO=%s, público es %s', (valor, publico) => {
+  vi.stubEnv('SITIO_PUBLICO', valor);
+  expect(esPublico()).toBe(publico);
 });
 
 it('impide lanzar con una fecha de prueba', () => {

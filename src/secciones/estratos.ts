@@ -61,4 +61,11 @@ export const ESTRATOS = {
   },
 } as const;
 
-export type Metros = keyof typeof ESTRATOS;
+/** Profundidad de cada sección: de aquí salen sus colores, los tramos y lo que marca el profundímetro. */
+export const SECCIONES = {
+  superficie: 0,
+  experiencias: 5,
+  destinos: 12,
+} as const satisfies Record<string, keyof typeof ESTRATOS>;
+
+export type Seccion = keyof typeof SECCIONES;

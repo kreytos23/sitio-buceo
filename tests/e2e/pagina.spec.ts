@@ -32,25 +32,26 @@ for (const [idioma, caso] of Object.entries(casos)) {
   test(`/${idioma} enlaza a la otra versión`, async ({ page }) => {
     await page.goto(`/${idioma}`);
     const [nombre, ruta] = caso.otro;
-    await page.getByRole('link', { name: nombre }).click();
+    await page.getByRole('banner').getByRole('link', { name: nombre }).click();
     await expect(page).toHaveURL(ruta);
   });
 }
 
-test('sin JavaScript se lee todo', async ({ browser }) => {
-  const contexto = await browser.newContext({ javaScriptEnabled: false });
-  const page = await contexto.newPage();
-  await page.goto('/es');
-  for (const nombre of [
-    'Ven a ver ballenas en Zihuatanejo',
-    'Elige tu experiencia en el mar',
-    'Safari marino',
-    '¿A dónde quieres ir?',
-    'Cabo Pulmo',
-  ]) {
-    await expect(page.getByRole('heading', { name: nombre, exact: true })).toBeVisible();
-  }
-  await contexto.close();
+test.describe('sin JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('se lee todo', async ({ page }) => {
+    await page.goto('/es');
+    for (const nombre of [
+      'Ven a ver ballenas en Zihuatanejo',
+      'Elige tu experiencia en el mar',
+      'Safari marino',
+      '¿A dónde quieres ir?',
+      'Cabo Pulmo',
+    ]) {
+      await expect(page.getByRole('heading', { name: nombre, exact: true })).toBeVisible();
+    }
+  });
 });
 
 test('los destinos sin confirmar lo dicen', async ({ page }) => {
@@ -107,11 +108,6 @@ test('«Ir al contenido» pasa del encabezado al botón de contacto, con foco vi
     getComputedStyle(el.closest('section')!).color,
   ]);
   expect(anillo).toBe(texto);
-});
-
-test('el encabezado es el de la página', async ({ page }) => {
-  await page.goto('/es');
-  await expect(page.getByRole('banner').getByRole('link', { name: 'English' })).toBeVisible();
 });
 
 test('cada foto carga y tiene texto alternativo', async ({ page }) => {

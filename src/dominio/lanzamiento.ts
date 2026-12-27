@@ -1,3 +1,6 @@
+/** Sin publicar, el sitio lleva `noindex` y puede tener datos de ejemplo. */
+export const esPublico = (): boolean => process.env.SITIO_PUBLICO === 'si';
+
 /** En las listas, el `id` dice más que la posición. */
 const nombreDe = (padre: object, clave: string, hijo: unknown): string =>
   Array.isArray(padre) && typeof hijo === 'object' && hijo !== null && 'id' in hijo ? String(hijo.id) : clave;

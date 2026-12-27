@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { textos } from '@/contenido/textos';
 import { esIdioma, IDIOMAS } from '@/dominio/idioma';
+import { esPublico } from '@/dominio/lanzamiento';
 import '../globals.css';
 
 // El ancho variable es parte del concepto: los títulos se comprimen con la presión.
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: titulo,
     description: descripcion,
-    robots: process.env.SITIO_PUBLICO === 'si' ? undefined : { index: false, follow: false },
+    robots: esPublico() ? undefined : { index: false, follow: false },
   };
 }
 

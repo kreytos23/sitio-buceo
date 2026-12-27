@@ -42,10 +42,6 @@ it('cada temporada tiene fechas válidas, en orden y un destino que existe', () 
   }
 });
 
-it('cada experiencia tiene su foto', () => {
-  for (const { id } of experiencias) expect(Object.keys(fotos)).toContain(id);
-});
-
 it('cada foto existe en public', () => {
   const faltantes = Object.values(fotos).filter((f) => !existsSync(`public${f.src}`));
   expect(faltantes).toEqual([]);

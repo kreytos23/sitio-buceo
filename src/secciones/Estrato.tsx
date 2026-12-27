@@ -1,10 +1,10 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { ESTRATOS, type Metros } from './estratos';
+import { ESTRATOS, SECCIONES, type Seccion } from './estratos';
 
-type Props = { id: string; metros: Metros; className?: string; children: ReactNode };
+type Props = { id: Seccion; className?: string; children: ReactNode };
 
-export function Estrato({ id, metros, className = '', children }: Props) {
-  const e = ESTRATOS[metros];
+export function Estrato({ id, className = '', children }: Props) {
+  const e = ESTRATOS[SECCIONES[id]];
   const variables = {
     '--inicio': e.inicio,
     '--fin': e.fin,
@@ -14,14 +14,17 @@ export function Estrato({ id, metros, className = '', children }: Props) {
     '--ancho-titulo': `${e.ancho}%`,
   } as CSSProperties;
   return (
-    <section id={id} data-metros={metros} className={`estrato ${className}`} style={variables}>
+    <section id={id} className={`estrato ${className}`} style={variables}>
       {children}
     </section>
   );
 }
 
-/** Transición entre dos profundidades. Nunca lleva texto: a media transición no habría contraste. */
-export function Tramo({ desde, hasta }: { desde: Metros; hasta: Metros }) {
-  const variables = { '--inicio': ESTRATOS[desde].fin, '--fin': ESTRATOS[hasta].inicio } as CSSProperties;
+/** Transición entre dos secciones. Nunca lleva texto: a media transición no habría contraste. */
+export function Tramo({ desde, hasta }: { desde: Seccion; hasta: Seccion }) {
+  const variables = {
+    '--inicio': ESTRATOS[SECCIONES[desde]].fin,
+    '--fin': ESTRATOS[SECCIONES[hasta]].inicio,
+  } as CSSProperties;
   return <div aria-hidden="true" className="tramo" style={variables} />;
 }
