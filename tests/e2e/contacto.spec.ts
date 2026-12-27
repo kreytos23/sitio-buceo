@@ -372,3 +372,32 @@ test('bordes y errores contrastan sobre el fondo claro', async ({ page }) => {
     expect(contraste(borde, fondo)).toBeGreaterThanOrEqual(3);
   }
 });
+
+for (const [width, height] of [
+  [375, 568],
+  [375, 812],
+  [1280, 800],
+  [1920, 1080],
+] as const) {
+  test(`el aviso de fallo queda entero a la vista, libre del profundímetro (${width}×${height})`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+    await abrir(page);
+    await llenar(page, `FALLA-PROVEEDOR ${sello()}`);
+    await pasanSegundos(page);
+    // El peor caso: se envía con el botón pegado al borde de abajo.
+    const boton = formulario(page).getByRole('button', { name: textos.es.enviar });
+    await boton.evaluate((el) => el.scrollIntoView({ block: 'end', behavior: 'instant' }));
+    await boton.press('Enter');
+    const aviso = formulario(page).getByRole('alert');
+    await expect(aviso).toBeFocused();
+    await expect(aviso).toBeInViewport({ ratio: 1 });
+    const libre = await aviso.evaluate((el) => {
+      const a = el.getBoundingClientRect();
+      const b = document.querySelector('.profundimetro')!.getBoundingClientRect();
+      return a.right <= b.left || a.bottom <= b.top;
+    });
+    expect(libre).toBe(true);
+  });
+}

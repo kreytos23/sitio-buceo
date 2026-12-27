@@ -964,6 +964,11 @@
     font-size: 0.9375rem;
   }
 
+  /* Dentro de un párrafo la etiqueta puede partirse: que cada pedazo conserve su borde. */
+  p .etiqueta {
+    box-decoration-break: clone;
+  }
+
   .pie-sitio {
     display: flex;
     flex-wrap: wrap;
