@@ -5,6 +5,7 @@ import { esIdioma } from '@/dominio/idioma';
 import { elegirCampana, hoyEnMexico } from '@/dominio/temporadas';
 import { enlaceWhatsApp } from '@/dominio/whatsapp';
 import { Profundimetro } from '@/movimiento/Profundimetro';
+import { Contacto } from '@/secciones/Contacto';
 import { Cursos } from '@/secciones/Cursos';
 import { Destinos } from '@/secciones/Destinos';
 import { Encabezado } from '@/secciones/Encabezado';
@@ -45,6 +46,8 @@ export default async function Pagina({ params }: { params: Promise<{ idioma: str
         <Resenas t={t} />
         <Tramo desde="resenas" hasta="preguntas" />
         <Preguntas t={t} />
+        <Tramo desde="preguntas" hasta="contacto" />
+        <Contacto t={t} />
       </main>
       <Profundimetro
         etiqueta={t.comun.profundimetro}

@@ -70,8 +70,9 @@ export const SECCIONES = {
   seguridad: 25,
   galeria: 30,
   resenas: 40,
-  // El ascenso final: la única vez que la luz regresa.
+  // El ascenso final: la única vez que la luz regresa, primero a 5 m y luego a la superficie.
   preguntas: 5,
+  contacto: 0,
 } as const satisfies Record<string, keyof typeof ESTRATOS>;
 
 export type Seccion = keyof typeof SECCIONES;

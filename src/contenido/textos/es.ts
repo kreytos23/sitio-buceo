@@ -26,6 +26,7 @@ export const es = {
     galeria: 'Galería',
     resenas: 'Reseñas',
     preguntas: 'Preguntas',
+    contacto: 'Contacto',
   },
   portada: {
     activa: 'Temporada abierta',

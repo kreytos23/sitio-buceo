@@ -27,6 +27,7 @@ export const en: Textos = {
     galeria: 'Gallery',
     resenas: 'Reviews',
     preguntas: 'Questions',
+    contacto: 'Contact',
   },
   portada: {
     activa: 'In season now',

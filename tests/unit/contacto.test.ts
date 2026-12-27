@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LIMITES, validarContacto } from '@/dominio/contacto';
+import { leerCampos, LIMITES, validarContacto } from '@/dominio/contacto';
 
 const intereses = ['safari', 'nose'];
 const bueno = {
@@ -107,4 +107,11 @@ it('el interés tiene que estar en la lista recibida', () => {
 
 it('un correo larguísimo y además mal escrito se reporta como largo', () => {
   expect(errores({ correo: 'a'.repeat(300) })).toEqual({ correo: 'largo' });
+});
+
+it('del formulario lee solo sus campos, tal cual vienen', () => {
+  const datos = new FormData();
+  datos.set('nombre', ' Ana ');
+  datos.set('campo_extra', 'x');
+  expect(leerCampos(datos)).toEqual({ nombre: ' Ana ', correo: '', telefono: '', interes: '', mensaje: '' });
 });

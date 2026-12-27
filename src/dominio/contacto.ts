@@ -15,6 +15,10 @@ const PARTE = String.raw`[^\s@.,;:<>()\[\]\\"]+`;
 const CORREO = new RegExp(String.raw`^[^\s@,;:<>()\[\]\\"]+@(${PARTE}\.)+${PARTE}$`);
 const TELEFONO = /^[0-9 ()+-]*$/;
 
+/** Lo que trae el formulario, tal cual: es lo que hay que devolver para no perderlo. */
+export const leerCampos = (formulario: { get(campo: string): unknown }): Datos =>
+  Object.fromEntries(CAMPOS.map((campo) => [campo, String(formulario.get(campo) ?? '')])) as Datos;
+
 const texto = (valor: unknown) => (typeof valor === 'string' ? valor.trim() : '');
 
 /** La usan el navegador, para avisar antes de enviar, y el servidor, que es quien manda. */

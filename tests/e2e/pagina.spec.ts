@@ -101,7 +101,8 @@ test('«Ir al contenido» pasa del encabezado al botón de contacto, con foco vi
   await expect(page.getByRole('link', { name: 'Ir al contenido' })).toBeFocused();
   await page.keyboard.press('Enter');
   await page.keyboard.press('Tab');
-  const boton = page.getByRole('link', { name: 'Reserva por WhatsApp' });
+  // El de la portada: al final, la sección de contacto repite el enlace.
+  const boton = page.locator('#superficie').getByRole('link', { name: 'Reserva por WhatsApp' });
   await expect(boton).toBeFocused();
   // El anillo se dibuja sobre el fondo de la sección: usa el color de su texto, que ya contrasta.
   const [anillo, texto] = await boton.evaluate((el) => [

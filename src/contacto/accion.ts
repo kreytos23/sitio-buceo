@@ -1,6 +1,6 @@
 'use server';
 
-import { CAMPOS, validarContacto, type Datos, type Errores } from '@/dominio/contacto';
+import { leerCampos, validarContacto, type Datos, type Errores } from '@/dominio/contacto';
 import { enviarCorreo } from './correo';
 import { INTERESES } from './intereses';
 
@@ -14,9 +14,7 @@ export type Resultado =
 const DEMORA_MINIMA = 3000;
 
 export async function enviarContacto(_previo: Resultado | null, formulario: FormData): Promise<Resultado> {
-  const valores = Object.fromEntries(
-    CAMPOS.map((campo) => [campo, String(formulario.get(campo) ?? '')]),
-  ) as Datos;
+  const valores = leerCampos(formulario);
   const revisado = validarContacto(valores, INTERESES);
   if (!revisado.ok) return { estado: 'invalido', errores: revisado.errores, valores };
 
