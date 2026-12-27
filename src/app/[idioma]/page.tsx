@@ -6,7 +6,7 @@ import { elegirCampana, hoyEnMexico } from '@/dominio/temporadas';
 import { Destinos } from '@/secciones/Destinos';
 import { Tramo } from '@/secciones/Estrato';
 import { Experiencias } from '@/secciones/Experiencias';
-import { Portada } from '@/secciones/Portada';
+import { LineaDeAgua, Portada } from '@/secciones/Portada';
 
 // La campaña depende de la fecha: se regenera cada hora.
 export const revalidate = 3600;
@@ -20,7 +20,7 @@ export default async function Pagina({ params }: { params: Promise<{ idioma: str
   return (
     <main id="contenido">
       <Portada t={t} idioma={idioma} campana={elegirCampana(temporadas, hoy)} />
-      <Tramo desde={0} hasta={5} />
+      <LineaDeAgua t={t} />
       <Experiencias t={t} />
       <Tramo desde={5} hasta={12} />
       <Destinos t={t} />

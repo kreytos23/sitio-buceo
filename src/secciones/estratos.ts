@@ -1,4 +1,7 @@
-/** Luz a cada profundidad. `ancho` es el eje wdth de los títulos: la presión los comprime. */
+/**
+ * Luz a cada profundidad: sobre la línea de agua, aire claro; debajo, los azules de las fotos, cada
+ * vez más oscuros. `ancho` es el eje wdth de los títulos: la presión los comprime.
+ */
 export const ESTRATOS = {
   0: {
     inicio: '#C9F2F1',
@@ -9,32 +12,32 @@ export const ESTRATOS = {
     ancho: 125,
   },
   5: {
-    inicio: '#63C6D3',
-    fin: '#54BACB',
-    texto: '#04222E',
-    accion: '#7A1606',
-    accionTexto: '#F2FBFA',
+    inicio: '#0870A6',
+    fin: '#0A6593',
+    texto: '#F2FBFA',
+    accion: '#FFB09C',
+    accionTexto: '#2B0D05',
     ancho: 112,
   },
   12: {
-    inicio: '#0B6787',
-    fin: '#095A79',
+    inicio: '#07507A',
+    fin: '#06466C',
     texto: '#F2FBFA',
     accion: '#FFB09C',
     accionTexto: '#2B0D05',
     ancho: 100,
   },
   18: {
-    inicio: '#084C6C',
-    fin: '#073F5E',
+    inicio: '#063C5E',
+    fin: '#053352',
     texto: '#F2FBFA',
     accion: '#FF8F73',
     accionTexto: '#2B0D05',
     ancho: 90,
   },
   25: {
-    inicio: '#06314D',
-    fin: '#052842',
+    inicio: '#042B47',
+    fin: '#04243D',
     texto: '#F2FBFA',
     accion: '#FF7F5F',
     accionTexto: '#2B0D05',

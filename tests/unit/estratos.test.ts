@@ -18,6 +18,11 @@ it('el cálculo de contraste es el de WCAG', () => {
   expect(contraste('#FFFFFF', '#000000')).toBeCloseTo(21, 5);
 });
 
+it('al bajar siempre hay menos luz', () => {
+  const luces = Object.values(ESTRATOS).flatMap((e) => [luminancia(e.inicio), luminancia(e.fin)]);
+  expect(luces).toEqual(luces.toSorted((a, b) => b - a));
+});
+
 describe.each(Object.entries(ESTRATOS))('a %s m', (_, e) => {
   it.each([e.inicio, e.fin])('texto y acción contrastan sobre %s', (fondo) => {
     expect(contraste(e.texto, fondo)).toBeGreaterThanOrEqual(4.5);

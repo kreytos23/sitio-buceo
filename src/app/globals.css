@@ -24,7 +24,7 @@
 
 @layer components {
   .contenedor {
-    width: min(100% - 2rem, 80rem);
+    width: min(100% - clamp(2rem, 8vw, 8rem), 80rem);
     margin-inline: auto;
   }
 
@@ -35,7 +35,7 @@
   }
 
   .tramo {
-    height: clamp(14rem, 45vh, 28rem);
+    height: clamp(8rem, 28vh, 18rem);
     background: linear-gradient(var(--inicio), var(--fin));
   }
 
@@ -53,7 +53,7 @@
 
   .titulo-seccion {
     font-size: clamp(2.25rem, 6vw, 4.5rem);
-    max-width: 14ch;
+    max-width: 20ch;
   }
 
   .entrada {
@@ -101,12 +101,7 @@
   }
 
   .portada {
-    display: grid;
-    grid-template-rows: auto auto 1fr;
-    min-height: 100svh;
     padding-block: 0;
-    /* Color uniforme: la onda usa el mismo y no deja costura sobre la foto. */
-    background: var(--inicio);
   }
 
   .barra {
@@ -128,8 +123,10 @@
     padding-block: clamp(1rem, 5vh, 4rem) clamp(2rem, 6vh, 4rem);
   }
 
-  .temporada span::before {
-    content: '· ';
+  .temporada {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.75rem;
   }
 
   .confianza {
@@ -142,8 +139,8 @@
   .agua {
     position: relative;
     overflow: hidden;
-    min-height: 60svh;
-    background: #0b6787;
+    height: clamp(30rem, 84vw, 84rem);
+    background: var(--hondo);
   }
 
   /* Tapa la foto con el color del aire: la onda es el borde inferior del path. */
@@ -153,24 +150,25 @@
     z-index: 2;
     width: 200%;
     height: clamp(1.5rem, 4vw, 3.5rem);
-    fill: var(--inicio);
+    fill: var(--aire);
   }
 
+  /* La foto es vertical: se sube para que la ballena quede justo bajo la onda. */
   .foto-agua {
     position: absolute;
-    inset: 0;
+    top: -46vw;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
+    max-width: none;
   }
 
-  /* La foto se disuelve en el color con el que empieza el siguiente tramo. */
+  /* La foto se funde con el color con el que empieza el siguiente estrato. */
   .agua::after {
     content: '';
     position: absolute;
     inset: auto 0 0;
-    height: 45%;
-    background: linear-gradient(transparent, var(--fin));
+    height: 32%;
+    background: linear-gradient(transparent, var(--hondo));
   }
 
   .salidas {
@@ -227,6 +225,10 @@
   }
 
   @media (min-width: 48rem) {
+    .foto-agua {
+      top: -61vw;
+    }
+
     .salidas {
       grid-template-columns: repeat(12, 1fr);
       gap: clamp(3rem, 6vw, 6rem) 1.5rem;
