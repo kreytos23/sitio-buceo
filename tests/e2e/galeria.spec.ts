@@ -189,12 +189,16 @@ for (const idioma of ['es', 'en'] as const) {
     await page.clock.install();
     await page.goto(`/${idioma}`);
     const ficha = fichas(page).first();
-    await ficha.getByRole('button', { name: caso.reproducir }).click();
+    const reproducir = ficha.getByRole('button', { name: caso.reproducir });
+    await expect(reproducir).toBeVisible();
+    // En pausa: si no, el reloj sigue solo y con la máquina ocupada los 8 s se cumplen antes de mirar.
+    await page.clock.pauseAt(Date.now() + 60_000);
+    await reproducir.click();
     const estado = ficha.getByRole('status');
     await expect(estado).toHaveText(caso.cargando);
-    await page.clock.runFor(7500);
+    await page.clock.fastForward(7500);
     await expect(estado).toHaveText(caso.cargando);
-    await page.clock.runFor(600);
+    await page.clock.fastForward(600);
     await expect(estado).toHaveText(caso.lento);
     await expect(ficha.getByRole('link', { name: caso.abrir })).toBeVisible();
     // Si al final llega, el aviso se quita.
