@@ -84,22 +84,37 @@ export const en: Textos = {
   },
   destinos: {
     titulo: 'Where do you want to go?',
+    leyenda: 'Choose a destination',
+    nota: 'Illustrated map. Not for navigation.',
+    ballenas: 'Whales: {rango}',
+    fechas: 'Dates to be confirmed',
+    porConfirmar: 'Destination to be confirmed',
+    ubicacion: 'See on Google Maps',
+    mensaje: "Hi David, I saw your website and I'm interested in going {hacia}. What dates are available?",
+    mensajePendiente: 'Hi David, I saw your website. Do you run trips {hacia}?',
     lista: {
       zihuatanejo: {
         nombre: 'Zihuatanejo',
+        hacia: 'to Zihuatanejo',
         texto: 'Take your PADI course here and, in season, go out to see whales.',
       },
       'cabo-pulmo': {
         nombre: 'Cabo Pulmo',
+        hacia: 'to Cabo Pulmo',
         texto: 'Dive inside a national park in Baja California Sur.',
       },
       'bahia-magdalena': {
         nombre: 'Magdalena Bay',
+        hacia: 'to Magdalena Bay',
         texto: 'Join an ocean safari during the sardine run.',
       },
-      revillagigedo: { nombre: 'Revillagigedo', texto: 'Islands in open water, far from the coast.' },
-      michoacan: { nombre: 'Michoacán', texto: 'Open Pacific coast.' },
-      caribe: { nombre: 'Mexican Caribbean', texto: 'Warm, clear water.' },
+      revillagigedo: {
+        nombre: 'Revillagigedo',
+        hacia: 'to Revillagigedo',
+        texto: 'Islands in open water, far from the coast.',
+      },
+      michoacan: { nombre: 'Michoacán', hacia: 'to Michoacán', texto: 'Open Pacific coast.' },
+      caribe: { nombre: 'Mexican Caribbean', hacia: 'to the Mexican Caribbean', texto: 'Warm, clear water.' },
     },
   },
   cursos: {

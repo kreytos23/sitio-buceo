@@ -79,22 +79,37 @@ export const es = {
   },
   destinos: {
     titulo: '¿A dónde quieres ir?',
+    leyenda: 'Elige un destino',
+    nota: 'Mapa ilustrativo. No sirve para navegar.',
+    ballenas: 'Ballenas: {rango}',
+    fechas: 'Fechas por confirmar',
+    porConfirmar: 'Destino por confirmar',
+    ubicacion: 'Ver en Google Maps',
+    mensaje: 'Hola David, vi tu página y me interesa ir {hacia}. ¿Qué fechas hay?',
+    mensajePendiente: 'Hola David, vi tu página. ¿Tienes salidas {hacia}?',
     lista: {
       zihuatanejo: {
         nombre: 'Zihuatanejo',
+        hacia: 'a Zihuatanejo',
         texto: 'Toma aquí tu curso PADI y, en temporada, sal a ver ballenas.',
       },
       'cabo-pulmo': {
         nombre: 'Cabo Pulmo',
+        hacia: 'a Cabo Pulmo',
         texto: 'Bucea dentro de un parque nacional, en Baja California Sur.',
       },
       'bahia-magdalena': {
         nombre: 'Bahía Magdalena',
+        hacia: 'a Bahía Magdalena',
         texto: 'Sal de safari marino durante la corrida de la sardina.',
       },
-      revillagigedo: { nombre: 'Revillagigedo', texto: 'Islas en mar abierto, lejos de la costa.' },
-      michoacan: { nombre: 'Michoacán', texto: 'Costa abierta al Pacífico.' },
-      caribe: { nombre: 'Caribe mexicano', texto: 'Agua clara y cálida.' },
+      revillagigedo: {
+        nombre: 'Revillagigedo',
+        hacia: 'a Revillagigedo',
+        texto: 'Islas en mar abierto, lejos de la costa.',
+      },
+      michoacan: { nombre: 'Michoacán', hacia: 'a Michoacán', texto: 'Costa abierta al Pacífico.' },
+      caribe: { nombre: 'Caribe mexicano', hacia: 'al Caribe mexicano', texto: 'Agua clara y cálida.' },
     },
   },
   cursos: {
