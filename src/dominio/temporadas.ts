@@ -35,7 +35,7 @@ export function elegirCampana(temporadas: readonly Temporada[], hoy: string): Ca
 
   const [proxima] = confirmadas
     .filter((t) => t.inicio > hoy)
-    .sort((a, b) => a.inicio.localeCompare(b.inicio));
+    .sort((a, b) => a.inicio.localeCompare(b.inicio) || b.prioridad - a.prioridad);
   return proxima ? { tipo: 'proxima', temporada: proxima } : { tipo: 'general' };
 }
 

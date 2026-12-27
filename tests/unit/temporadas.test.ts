@@ -49,6 +49,11 @@ describe('elegirCampana', () => {
     expect(elegirCampana([lejana, cercana], '2027-04-01')).toEqual({ tipo: 'proxima', temporada: cercana });
   });
 
+  it('si dos próximas empiezan el mismo día gana la mayor prioridad', () => {
+    const otra = temporada({ id: 'otra', prioridad: 2 });
+    expect(elegirCampana([ballenas, otra], '2026-12-01')).toEqual({ tipo: 'proxima', temporada: otra });
+  });
+
   it.each(['ejemplo', 'pendiente'] as const)('ignora una temporada con estado %s', (estado) => {
     expect(elegirCampana([temporada({ estado })], '2027-01-01')).toEqual({ tipo: 'general' });
   });
