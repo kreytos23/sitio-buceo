@@ -19,6 +19,11 @@ export const marca = {
   domicilio: { valor: 'Playa la Madera, 40894 Zihuatanejo, Guerrero', estado: 'pendiente' } as Dato<string>,
   /** El texto legal del aviso de privacidad: David lo revisa antes del lanzamiento. */
   privacidadRevisada: { estado: 'pendiente' as Estado },
+  /**
+   * El remitente de pruebas de Resend solo entrega al dueño de la cuenta. Se confirma al verificar un dominio,
+   * cambiar `REMITENTE` en `contacto/correo.ts` y recibir un mensaje enviado desde el sitio.
+   */
+  correoVerificado: { estado: 'pendiente' as Estado },
   google: { valor: 'https://maps.app.goo.gl/4kTtViFAXHiBMf2d8', estado: 'confirmado' } as Dato<string>,
   tiktok: { valor: 'https://www.tiktok.com/@pacificdivetrips.com', estado: 'confirmado' } as Dato<string>,
   instagram: { valor: 'https://www.instagram.com/pacificdivetrips/', estado: 'confirmado' } as Dato<string>,

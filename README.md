@@ -55,7 +55,7 @@ En local van en `.env.local`, que no se sube al repositorio. En producción, en 
 
 ## Candado de lanzamiento
 
-Con `SITIO_PUBLICO=si` se quita el `noindex`, `robots.txt` anuncia el mapa del sitio y el mapa enumera las páginas. Antes, `pnpm build` comprueba el contenido y **falla** si queda algo en `ejemplo` o `pendiente`, diciendo qué.
+Con `SITIO_PUBLICO=si` se quita el `noindex`, `robots.txt` anuncia el mapa del sitio y el mapa enumera las páginas. Antes, `pnpm build` comprueba el contenido y las variables del correo, y **falla** si falta alguna o queda algo en `ejemplo` o `pendiente`, diciendo qué.
 
 ## Publicación
 
@@ -75,4 +75,4 @@ Las cabeceras de seguridad están en `next.config.ts`. Si se añade un tercero (
 - Aprobar los textos y revisar el aviso de privacidad.
 - Año en que empezó los safaris en Bahía Magdalena.
 
-Antes de publicar, además: verificar un dominio en Resend para cambiar el remitente de pruebas (`src/contacto/correo.ts`) y actualizar en el aviso de privacidad quién recibe los mensajes.
+Antes de publicar, además: verificar un dominio en Resend, cambiar el remitente de pruebas (`src/contacto/correo.ts`) y, cuando llegue un mensaje enviado desde el sitio, confirmar `marca.correoVerificado`. También hay que actualizar en el aviso de privacidad quién recibe los mensajes.
