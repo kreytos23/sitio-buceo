@@ -42,20 +42,29 @@ it('cada temporada tiene fechas válidas, en orden y un destino que existe', () 
   }
 });
 
+it('cada experiencia tiene su foto', () => {
+  for (const { id } of experiencias) expect(Object.keys(fotos)).toContain(id);
+});
+
 it('cada foto existe en public', () => {
   const faltantes = Object.values(fotos).filter((f) => !existsSync(`public${f.src}`));
   expect(faltantes).toEqual([]);
 });
 
 it('la marca solo se escribe en marca.ts', () => {
-  const prohibidos = [marca.negocio.valor, marca.telefono.valor.replace('+52', ''), 'pacificdivetrips'];
+  // Sin espacios ni guiones: «624 119 4020» también cuenta.
+  const compacto = (texto: string) => texto.replace(/[\s-]/g, '');
+  const prohibidos = [marca.negocio.valor, marca.telefono.valor.replace('+52', ''), 'pacificdivetrips'].map(
+    compacto,
+  );
   const culpables = globSync('src/**/*.{ts,tsx}')
     .map((ruta) => ruta.replaceAll('\\', '/'))
     .filter((ruta) => ruta !== 'src/contenido/marca.ts')
-    .filter((ruta) => prohibidos.some((texto) => readFileSync(ruta, 'utf8').includes(texto)));
+    .filter((ruta) => prohibidos.some((texto) => compacto(readFileSync(ruta, 'utf8')).includes(texto)));
   expect(culpables).toEqual([]);
 });
 
-it('hoy el sitio no se puede lanzar: falta decidir el nombre', () => {
-  expect(erroresDeLanzamiento(contenido)).toContain('marca.negocio (pendiente)');
+it('el candado revisa el contenido real', () => {
+  const sinNombre = { ...contenido, marca: { ...marca, negocio: { ...marca.negocio, estado: 'pendiente' } } };
+  expect(erroresDeLanzamiento(sinNombre)).toContain('marca.negocio (pendiente)');
 });

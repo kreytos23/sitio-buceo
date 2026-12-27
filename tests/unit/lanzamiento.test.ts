@@ -13,8 +13,8 @@ const contenido = {
 it('encuentra lo que falta a cualquier nivel y dice dónde', () => {
   expect(sinConfirmar(contenido)).toEqual([
     'marca.negocio (pendiente)',
-    'cursos.0.precio (ejemplo)',
-    'cursos.1 (pendiente)',
+    'cursos.a.precio (ejemplo)',
+    'cursos.b (pendiente)',
   ]);
 });
 

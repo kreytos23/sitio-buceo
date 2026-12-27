@@ -25,5 +25,5 @@ export const fotos = {
   buceo: deReel('buceo', 'Dhbj0Tyx7Oc'),
   apnea: deReel('apnea', 'DgwbfnLxrR9'),
   // El video original trae marco negro: el cuadro se recortó.
-  nocturno: { ...deReel('nocturno', 'Dfd1NxlOQXD'), ancho: 1012, alto: 1820 },
+  nocturno: { ...deReel('nocturno', 'Dfd1NxlOQXD'), ancho: 1008, alto: 1796 },
 };
