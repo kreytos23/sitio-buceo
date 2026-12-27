@@ -133,6 +133,12 @@ test('cada experiencia lleva al video de donde salió su foto', async ({ page })
     await expect(video).toHaveAttribute('href', /^https:\/\/www\.instagram\.com\/reel\/[\w-]+\/$/);
 });
 
+test('la pestaña tiene ícono', async ({ page }) => {
+  await page.goto('/es');
+  const icono = await page.locator('link[rel="icon"]').getAttribute('href', { timeout: 2000 });
+  expect((await page.request.get(icono!)).ok()).toBe(true);
+});
+
 test('la consola queda limpia', async ({ page }) => {
   const mensajes: string[] = [];
   page.on('console', (m) => ['error', 'warning'].includes(m.type()) && mensajes.push(m.text()));

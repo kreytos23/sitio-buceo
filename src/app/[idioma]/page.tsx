@@ -31,6 +31,8 @@ export default async function Pagina({ params }: { params: Promise<{ idioma: str
       </main>
       <Profundimetro
         etiqueta={t.comun.profundimetro}
+        idioma={idioma}
+        otroIdioma={t.comun.otroIdioma}
         paradas={[
           { id: 'superficie', metros: 0, nombre: t.portada.seccion },
           { id: 'experiencias', metros: 5, nombre: t.experiencias.titulo },

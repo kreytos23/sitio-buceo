@@ -366,6 +366,10 @@
     bottom: calc(100% + 0.5rem);
     width: max-content;
     max-width: min(18rem, 100vw - 2rem);
+    /* Deja sitio al botón. En pantallas bajas o con mucho zoom, la lista se desplaza. */
+    max-height: calc(100dvh - 5.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 0.5rem;
   }
 
@@ -376,6 +380,7 @@
     min-height: 44px;
     padding-inline: 0.5rem;
     border-radius: 0.25rem;
+    text-decoration: none;
     /* Anillo por dentro y del color de su letra: el renglón actual es claro y los demás oscuros. */
     --texto: currentColor;
     outline-offset: -3px;
@@ -385,6 +390,12 @@
     .profundimetro a:hover {
       background: rgb(242 251 250 / 0.12);
     }
+  }
+
+  /* El idioma no tiene metros: se alinea con los nombres. */
+  .profundimetro a[hreflang] {
+    grid-template-columns: 1fr;
+    padding-inline-start: 3.5rem;
   }
 
   .profundimetro a[aria-current='true'] {

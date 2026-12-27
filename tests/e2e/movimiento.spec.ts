@@ -5,6 +5,16 @@ const centrar = (page: Page, id: string) =>
 
 const profundimetro = (page: Page) => page.getByRole('navigation', { name: 'Profundidad y secciones' });
 
+/** Los 5 m avisan que el JavaScript ya midió la página: el «0 m» del inicio es el del servidor. */
+const esperarScript = async (page: Page) => {
+  await centrar(page, 'experiencias');
+  await expect(page.getByTestId('metros')).toHaveText('5 m');
+};
+
+/** Lo mismo que buscar con Ctrl+F. */
+const buscar = (page: Page, texto: string) =>
+  page.evaluate((t) => (window as unknown as { find: (t: string) => boolean }).find(t), texto);
+
 test('el profundímetro marca la profundidad de cada sección', async ({ page }) => {
   await page.goto('/es');
   const lectura = page.getByTestId('metros');
@@ -37,18 +47,28 @@ test('la foto es el tramo de 0 a 5 m: la lectura baja metro a metro', async ({ p
   expect(lecturas).toEqual(['0 m', '1 m', '2 m', '3 m', '4 m', '5 m']);
 });
 
-test('al llegar marca 0 m aunque la pantalla sea muy alta', async ({ page }) => {
-  await page.setViewportSize({ width: 1080, height: 1920 });
-  await page.goto('/es');
-  // La letra partida avisa que el JavaScript ya corrió: antes, el «0 m» es el del servidor.
-  await expect(page.locator('h1 .letra').first()).toBeAttached();
-  await page.mouse.wheel(0, 1);
-  await expect(page.getByTestId('metros')).toHaveText('0 m');
-});
+for (const [width, height] of [
+  [1080, 1920],
+  [1440, 2560],
+] as const) {
+  test(`en una pantalla muy alta la lectura va de la superficie al fondo (${width}×${height})`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/es');
+    const lectura = page.getByTestId('metros');
+    const irA = (y: number) => page.evaluate((top) => scrollTo({ top, behavior: 'instant' }), y);
+    await irA(1e6);
+    await expect(lectura).toHaveText('12 m');
+    await expect(profundimetro(page).locator('[aria-current="true"]')).toContainText('A dónde vamos');
+    await irA(0);
+    await expect(lectura).toHaveText('0 m');
+  });
+}
 
 test('la lectura llega al fondo aunque la página crezca después de cargar', async ({ page }) => {
   await page.goto('/es');
-  await expect(page.locator('h1 .letra').first()).toBeAttached();
+  await esperarScript(page);
   await page.addStyleTag({ content: 'html { font-size: 32px }' });
   await page.evaluate(async () => {
     for (let y = 0; y < document.documentElement.scrollHeight; y += 200) {
@@ -84,25 +104,45 @@ test('el botón del profundímetro se anuncia con la lectura que se ve', async (
   await expect(profundimetro(page).locator('summary')).toHaveAccessibleName('Profundidad y secciones: 5 m');
 });
 
-test('cambiar de idioma conserva la sección', async ({ page }) => {
+test('desde el menú se cambia de idioma sin perder la sección', async ({ page }) => {
   await page.goto('/es');
   await centrar(page, 'destinos');
-  await expect(page.locator('[data-selector-idioma]')).toHaveAttribute('href', '/en#destinos');
+  await profundimetro(page).locator('summary').click();
+  await profundimetro(page).getByRole('link', { name: 'English' }).click();
+  await expect(page).toHaveURL('/en#destinos');
+  await expect(page.getByTestId('metros')).toHaveText('12 m');
 });
 
-test('los títulos partidos conservan su nombre accesible', async ({ page }) => {
+test('en la superficie, el idioma del menú lleva al inicio de la otra versión', async ({ page }) => {
   await page.goto('/es');
-  await expect(page.locator('h1 .letra').first()).toBeAttached();
-  await expect(
-    page.getByRole('heading', { level: 1, name: 'Vamos a ver ballenas en Zihuatanejo' }),
-  ).toBeVisible();
+  await profundimetro(page).locator('summary').click();
+  await profundimetro(page).getByRole('link', { name: 'English' }).click();
+  await expect(page).toHaveURL('/en');
 });
 
-for (const [ruta, titulo] of [
-  ['/es', 'h1'],
-  ['/es#destinos', '#destinos h2'],
+test('el menú se cierra con Escape y al tocar fuera', async ({ page }) => {
+  await page.goto('/es');
+  const boton = profundimetro(page).locator('summary');
+  const superficie = profundimetro(page).getByRole('link', { name: /Superficie/ });
+  await boton.click();
+  await page.keyboard.press('Tab');
+  await expect(superficie).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(superficie).toBeHidden();
+  await expect(boton).toBeFocused();
+  await boton.click();
+  await expect(superficie).toBeVisible();
+  await page.locator('h1').click();
+  await expect(superficie).toBeHidden();
+});
+
+for (const [ruta, titulo, texto] of [
+  ['/es', 'h1', 'Vamos a ver ballenas en Zihuatanejo'],
+  ['/es#destinos', '#destinos h2', 'A dónde vamos'],
 ] as const) {
-  test(`el título que ya se está leyendo empieza a moverse desde su sitio (${ruta})`, async ({ page }) => {
+  test(`el título que ya se está leyendo se mueve desde su sitio y vuelve a ser texto (${ruta})`, async ({
+    page,
+  }) => {
     // Se mira el primer cuadro con letras partidas: ahí se vería el parpadeo o el salto.
     await page.addInitScript((selector) => {
       const mirar = () => {
@@ -114,6 +154,7 @@ for (const [ruta, titulo] of [
           primerCuadro: {
             opacidad: Math.min(...estilos.map((e) => Number(e.opacity))),
             salto: Math.max(...subidas.map(Math.abs)),
+            nombre: document.querySelector(selector)!.getAttribute('aria-label'),
           },
         });
       };
@@ -121,28 +162,59 @@ for (const [ruta, titulo] of [
     }, titulo);
     await page.goto(ruta);
     const cuadro = await page.waitForFunction(
-      () => (window as unknown as { primerCuadro?: { opacidad: number; salto: number } }).primerCuadro,
+      () =>
+        (window as unknown as { primerCuadro?: { opacidad: number; salto: number; nombre: string } })
+          .primerCuadro,
     );
-    const { opacidad, salto } = (await cuadro.jsonValue())!;
+    const { opacidad, salto, nombre } = (await cuadro.jsonValue())!;
     expect(opacidad).toBe(1);
     expect(salto).toBeLessThan(0.1);
+    // Mientras está en letras sueltas, un lector de pantalla oye el título completo.
+    expect(nombre).toBe(texto);
+    // Al terminar se puede buscar y traducir: ya no queda en pedazos.
+    await expect(page.locator(titulo).locator('.letra')).toHaveCount(0);
+    expect(await buscar(page, texto)).toBe(true);
   });
 }
+
+test('el título de más abajo espera entero y se asienta al llegar', async ({ page }) => {
+  await page.goto('/es');
+  const titulo = page.locator('#destinos h2');
+  await expect(titulo).toHaveCSS('opacity', '0');
+  expect(await buscar(page, 'A dónde vamos')).toBe(true);
+  await centrar(page, 'destinos');
+  await expect(titulo.locator('.letra').first()).toBeVisible();
+  await expect(titulo).toHaveCSS('opacity', '1');
+  await expect(titulo.locator('.letra')).toHaveCount(0);
+});
 
 test('partir el título no le cambia el ancho', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/es');
-  const anchoDelTexto = () =>
-    page.locator('h1').evaluate((h1) => {
+  const entero = await page.evaluate(async () => {
+    await document.fonts.ready;
+    const h1 = document.querySelector('h1')!;
+    const ancho = () => {
       const rango = document.createRange();
       rango.selectNodeContents(h1);
       return rango.getBoundingClientRect().width;
+    };
+    const antes = ancho();
+    // Se mide en cuanto se parte: al terminar vuelve a ser texto normal y ya no probaría nada.
+    const alPartir = new Promise<number>((listo) => {
+      new MutationObserver((_, observador) => {
+        if (!h1.querySelector('.letra')) return;
+        observador.disconnect();
+        listo(ancho());
+      }).observe(h1, { childList: true });
     });
-  const entero = await anchoDelTexto();
+    Object.assign(window, { alPartir });
+    return antes;
+  });
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await expect(page.locator('h1 .letra').first()).toBeAttached();
-  await expect.poll(async () => Math.abs((await anchoDelTexto()) - entero)).toBeLessThan(1);
+  const despues = await page.evaluate(() => (window as unknown as { alPartir: Promise<number> }).alPartir);
+  expect(Math.abs(despues - entero)).toBeLessThan(1);
 });
 
 test('el foco del profundímetro se ve sobre su propio fondo', async ({ page }) => {
@@ -226,6 +298,18 @@ test('con la letra al doble el menú abierto cabe en un celular', async ({ page 
     await expect(enlace).toBeInViewport({ ratio: 1 });
 });
 
+test('con zoom de 400 % se alcanza todo el menú', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 256 });
+  await page.goto('/es');
+  const aparato = profundimetro(page);
+  await aparato.locator('summary').click();
+  await expect(aparato.locator('ul')).toBeInViewport({ ratio: 1 });
+  for (const enlace of await aparato.getByRole('link').all()) {
+    await enlace.focus();
+    await expect(enlace).toBeInViewport({ ratio: 1 });
+  }
+});
+
 test('sin JavaScript los títulos se ven y el profundímetro es un menú', async ({ browser }) => {
   const contexto = await browser.newContext({ javaScriptEnabled: false });
   const page = await contexto.newPage();
@@ -245,6 +329,25 @@ test('el agua se mueve', async ({ page }) => {
     page.evaluate(() => document.getAnimations().map((a) => (a as CSSAnimation).animationName));
   await expect.poll(animaciones).toEqual(expect.arrayContaining(['oleaje', 'luz']));
   await expect(page.locator('canvas')).toBeVisible();
+});
+
+test('si se quita «menos movimiento» con la página abierta, las partículas aparecen', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/es');
+  await esperarScript(page);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.locator('canvas').scrollIntoViewIfNeeded();
+  const pintados = () =>
+    page.locator('canvas').evaluate((lienzo: HTMLCanvasElement) =>
+      lienzo.width === 0
+        ? 0
+        : lienzo
+            .getContext('2d')!
+            .getImageData(0, 0, lienzo.width, lienzo.height)
+            .data.filter((_, i) => i % 4 === 3)
+            .filter((alfa) => alfa > 0).length,
+    );
+  await expect.poll(pintados).toBeGreaterThan(0);
 });
 
 test.describe('con menos movimiento', () => {

@@ -3,14 +3,17 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useEffect, useRef, useState } from 'react';
+import type { Idioma } from '@/dominio/idioma';
 import { metrosEn, type Punto } from '@/dominio/profundidad';
+import { SelectorIdioma } from '@/secciones/SelectorIdioma';
 
 gsap.registerPlugin(ScrollTrigger);
 
 type Parada = { id: string; metros: number; nombre: string };
+type Props = { etiqueta: string; paradas: Parada[]; idioma: Idioma; otroIdioma: string };
 
 /** Computadora de buceo: marca los metros y se abre para navegar. Sin JavaScript queda como menú. */
-export function Profundimetro({ etiqueta, paradas }: { etiqueta: string; paradas: Parada[] }) {
+export function Profundimetro({ etiqueta, paradas, idioma, otroIdioma }: Props) {
   const lectura = useRef<HTMLSpanElement>(null);
   const aparato = useRef<HTMLDetailsElement>(null);
   const [actual, setActual] = useState(paradas[0]?.id);
@@ -20,16 +23,15 @@ export function Profundimetro({ etiqueta, paradas }: { etiqueta: string; paradas
     let inicios: { id: string; y: number }[] = [];
 
     const pintar = () => {
-      // Se lee a media pantalla; al empezar, desde el borde de arriba, para marcar 0 m en cualquier pantalla.
-      const y = scrollY + Math.min(scrollY, innerHeight / 2);
-      if (lectura.current) lectura.current.textContent = `${Math.round(metrosEn(y, puntos))} m`;
+      // Se lee a media pantalla. Al empezar y al terminar, la línea se arrima al borde: así cualquier
+      // pantalla, por alta que sea, va de la superficie al fondo.
+      const resta = ScrollTrigger.maxScroll(window) - scrollY;
+      const y = scrollY + Math.max(Math.min(scrollY, innerHeight / 2), innerHeight - resta);
+      const metros = `${Math.round(metrosEn(y, puntos))} m`;
+      // Corre en cada cuadro: solo escribe si cambió.
+      if (lectura.current && lectura.current.textContent !== metros) lectura.current.textContent = metros;
       const seccion = inicios.findLast((s) => s.y <= y) ?? inicios[0];
-      if (!seccion) return;
-      setActual(seccion.id);
-      // Al cambiar de idioma se vuelve a la misma sección.
-      const selector = document.querySelector<HTMLAnchorElement>('[data-selector-idioma]');
-      const ancla = seccion === inicios[0] ? '' : `#${seccion.id}`;
-      selector?.setAttribute('href', `${selector.pathname}${ancla}`);
+      if (seccion) setActual(seccion.id);
     };
 
     const medir = () => {
@@ -60,6 +62,14 @@ export function Profundimetro({ etiqueta, paradas }: { etiqueta: string; paradas
 
   const cerrar = () => aparato.current?.removeAttribute('open');
 
+  useEffect(() => {
+    const alTocarFuera = ({ target }: PointerEvent) => {
+      if (!aparato.current?.contains(target as Node)) aparato.current?.removeAttribute('open');
+    };
+    document.addEventListener('pointerdown', alTocarFuera);
+    return () => document.removeEventListener('pointerdown', alTocarFuera);
+  }, []);
+
   return (
     <nav aria-label={etiqueta} className="profundimetro">
       <details
@@ -67,6 +77,11 @@ export function Profundimetro({ etiqueta, paradas }: { etiqueta: string; paradas
         // Al salir con Tab se cierra, para no tapar el enlace que recibe el foco.
         onBlur={({ currentTarget, relatedTarget }) => {
           if (relatedTarget && !currentTarget.contains(relatedTarget)) cerrar();
+        }}
+        onKeyDown={({ key, currentTarget }) => {
+          if (key !== 'Escape') return;
+          cerrar();
+          currentTarget.querySelector('summary')?.focus();
         }}
       >
         <summary>
@@ -83,6 +98,14 @@ export function Profundimetro({ etiqueta, paradas }: { etiqueta: string; paradas
               </a>
             </li>
           ))}
+          <li>
+            {/* Aquí, porque el encabezado queda arriba: al subir a buscarlo se perdería la sección. */}
+            <SelectorIdioma
+              idioma={idioma}
+              etiqueta={otroIdioma}
+              ancla={actual === paradas[0]?.id ? '' : `#${actual}`}
+            />
+          </li>
         </ul>
       </details>
     </nav>

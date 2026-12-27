@@ -4,14 +4,17 @@ import { useEffect, useRef } from 'react';
 
 const CANTIDAD = 45;
 
-/** Nieve marina sobre la foto. Se detiene fuera de pantalla para no gastar batería. */
+/**
+ * Nieve marina sobre la foto. Se detiene fuera de pantalla para no gastar batería. Con menos movimiento el
+ * CSS oculta el lienzo, y oculto nunca entra en pantalla.
+ */
 export function Particulas() {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const lienzo = ref.current;
     const pincel = lienzo?.getContext('2d');
-    if (!lienzo || !pincel || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!lienzo || !pincel) return;
 
     const motas = Array.from({ length: CANTIDAD }, () => ({
       x: Math.random(),

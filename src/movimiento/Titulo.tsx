@@ -11,54 +11,70 @@ gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 type Props = { como?: 'h1' | 'h2'; className?: string; children: string };
 
 /** Separar las letras apaga el kerning («Va» se abre y el título se ensancha): se mide antes y se repone. */
-function partir(titulo: HTMLElement): HTMLElement[] {
+function partir(titulo: HTMLElement): SplitText {
   const rango = document.createRange();
   const antes = Array.from(titulo.textContent.matchAll(/\S/gu), ({ index, 0: letra }) => {
     rango.setStart(titulo.firstChild!, index);
     rango.setEnd(titulo.firstChild!, index + letra.length);
     return rango.getBoundingClientRect().left;
   });
-  const letras = SplitText.create(titulo, { type: 'words,chars', charsClass: 'letra' })
-    .chars as HTMLElement[];
+  const partido = SplitText.create(titulo, { type: 'words,chars', charsClass: 'letra' });
+  const letras = partido.chars as HTMLElement[];
   const despues = letras.map((letra) => letra.getBoundingClientRect().left);
   const cuerpo = parseFloat(getComputedStyle(titulo).fontSize);
   letras.forEach((letra, i) => {
     const avance = antes[i]! - antes[i - 1]!;
-    const partido = despues[i]! - despues[i - 1]!;
+    const suelta = despues[i]! - despues[i - 1]!;
     // Si alguno es negativo ahí empieza un renglón, y la primera letra ya está en su sitio.
-    if (avance > 0 && partido > 0) letra.style.marginLeft = `${(avance - partido) / cuerpo}em`;
+    if (avance > 0 && suelta > 0) letra.style.marginLeft = `${(avance - suelta) / cuerpo}em`;
   });
-  return letras;
+  return partido;
 }
 
-/** El texto llega completo del servidor; aquí solo se parte en letras para que el agua lo mueva. */
+/**
+ * El texto llega completo del servidor. Solo se parte en letras mientras el agua lo mueve: después vuelve a
+ * ser texto normal, que se puede buscar y traducir.
+ */
 export function Titulo({ como: Etiqueta = 'h2', className, children }: Props) {
   const ref = useRef<HTMLHeadingElement>(null);
 
   useGSAP(() => {
-    gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+    gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', (_, contextSafe) => {
       const titulo = ref.current!;
-      const yaSeLee = titulo.getBoundingClientRect().top < innerHeight;
-      const letras = partir(titulo);
-      if (yaSeLee) {
-        // Le pasa una ola por debajo. Empieza en su sitio: esconderlo o moverlo de golpe parpadearía.
-        gsap.to(letras, {
+
+      if (titulo.getBoundingClientRect().top < innerHeight) {
+        // Ya se está leyendo: le pasa una ola por debajo. Empieza en su sitio para no parpadear.
+        const partido = partir(titulo);
+        gsap.to(partido.chars, {
           keyframes: { yPercent: [0, -14, 5, 0], rotation: [0, -4, 2, 0], easeEach: 'sine.inOut' },
           duration: 1.5,
           stagger: { amount: 0.6 },
+          onComplete: () => partido.revert(),
         });
-      } else {
-        // Llega desde abajo y se asienta, cada letra a su altura, como con corriente.
-        gsap.from(letras, {
+        return;
+      }
+
+      // Aún no se ve: espera entero y, al llegar, sube y se asienta cada letra a su altura, como con corriente.
+      gsap.set(titulo, { opacity: 0 });
+      const asentar = contextSafe!(() => {
+        const partido = partir(titulo);
+        gsap.set(titulo, { opacity: 1 });
+        gsap.from(partido.chars, {
           yPercent: (i) => 30 + 20 * Math.sin(i * 0.9),
           rotation: (i) => 6 * Math.sin(i * 0.7),
           opacity: 0,
           duration: 1.1,
           ease: 'power3.out',
           stagger: { amount: 0.45 },
-          scrollTrigger: { trigger: titulo, start: 'top 85%', once: true },
+          onComplete: () => partido.revert(),
         });
-      }
+      });
+      ScrollTrigger.create({
+        trigger: titulo,
+        start: 'top 85%',
+        once: true,
+        onEnter: () => asentar(),
+      });
     });
   });
 
