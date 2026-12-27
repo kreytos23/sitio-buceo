@@ -11,6 +11,11 @@ export default defineConfig({
   projects: [
     { name: 'escritorio', use: { ...devices['Desktop Chrome'] } },
     { name: 'movil', use: { ...devices['Pixel 7'] } },
+    // El recorrido, también en el motor de Safari. Solo en CI: el flujo instala WebKit; en un equipo, con
+    // `CI=1` tras `pnpm exec playwright install webkit`.
+    ...(process.env.CI
+      ? [{ name: 'webkit', testMatch: 'recorrido.spec.ts', use: { ...devices['iPhone 15'] } }]
+      : []),
   ],
   webServer: {
     // La fecha fija evita que las pruebas cambien de resultado al terminar la temporada.
