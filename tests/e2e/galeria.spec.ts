@@ -104,7 +104,7 @@ for (const idioma of ['es', 'en'] as const) {
 for (const [ancho, alto] of [
   [375, 812],
   [768, 1024],
-  [1280, 800],
+  [1280, 720],
   [1920, 1080],
 ] as const) {
   test(`a ${ancho} px el carril llega al borde, asoma que sigue y la página no se desborda`, async ({
