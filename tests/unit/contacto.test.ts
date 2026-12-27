@@ -115,3 +115,16 @@ it('del formulario lee solo sus campos, tal cual vienen', () => {
   datos.set('campo_extra', 'x');
   expect(leerCampos(datos)).toEqual({ nombre: ' Ana ', correo: '', telefono: '', interes: '', mensaje: '' });
 });
+
+it.each(['\u200b', '\u200d', '\u00ad', '\ufeff', '\u202e'])(
+  'rechaza un correo con un carácter que no se ve (%j): la respuesta no llegaría',
+  (invisible) => {
+    expect(errores({ correo: `ana${invisible}@example.com` })).toEqual({ correo: 'formato' });
+    expect(errores({ correo: `ana@exam${invisible}ple.com` })).toEqual({ correo: 'formato' });
+  },
+);
+
+it('el nombre no puede voltear el texto del correo, pero sí llevar uniones de letras', () => {
+  expect(errores({ nombre: 'Ana \u202egrof' })).toEqual({ nombre: 'formato' });
+  expect(errores({ nombre: 'علی\u200cرضا' })).toEqual({});
+});

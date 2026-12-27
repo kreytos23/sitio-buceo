@@ -37,7 +37,7 @@ export default async function Privacidad({ params }: Props) {
                 <h2>{titulo}</h2>
                 {parrafos.map((parrafo) => (
                   <p key={parrafo}>
-                    <ConDomicilio texto={parrafo} pendiente={aviso.domicilioPendiente} />
+                    <ConDomicilio texto={parrafo} t={aviso} />
                   </p>
                 ))}
               </section>

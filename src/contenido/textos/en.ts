@@ -206,6 +206,7 @@ export const en: Textos = {
     correo: 'Email',
     telefono: 'Phone (optional)',
     interes: 'What are you interested in?',
+    cursos: 'PADI courses',
     nose: "I'm not sure yet",
     mensaje: 'Message',
     ayuda: 'How many people, your dates and whether you already dive. Please leave out medical information.',
@@ -228,9 +229,10 @@ export const en: Textos = {
     titulo: 'Privacy notice',
     descripcion: 'What happens to the data you send through the form on this site.',
     fecha: 'Last updated: December 27, 2026.',
+    domicilio: 'located in {valor}',
     domicilioPendiente: 'address to be confirmed',
     corto:
-      'David Hernández, located in {domicilio}, uses your name, email, phone and message only to reply to you. They are not used for advertising or sold. To limit their use, message him on WhatsApp.',
+      'David Hernández, {domicilio}, uses your name, email, phone and message only to reply to you. They are not used for advertising or sold. To limit their use, message him on WhatsApp.',
     completo: 'Read the full privacy notice.',
     volver: 'Back to the home page',
     whatsapp: 'Message David on WhatsApp',
@@ -239,7 +241,7 @@ export const en: Textos = {
       responsable: {
         titulo: 'Who is responsible for your data',
         parrafos: [
-          'David Hernández, located in {domicilio}, is responsible for the personal data you send through the form on this site.',
+          'David Hernández, {domicilio}, is responsible for the personal data you send through the form on this site.',
         ],
       },
       datos: {
@@ -259,13 +261,13 @@ export const en: Textos = {
         titulo: 'Who receives it',
         parrafos: [
           'David and, while the site is being tested, the person who manages it.',
-          'Resend delivers the email and Vercel hosts the site. They act as processors and their servers are outside Mexico.',
+          'Resend delivers the email and Vercel hosts the site. They act as processors and their servers are outside Mexico. Vercel may log technical data about your visit, such as your IP address.',
         ],
       },
       plazo: {
         titulo: 'How long it is kept',
         parrafos: [
-          'The site does not keep a copy. The message stays in email while your request is handled.',
+          'The site does not keep a copy. Resend stores the message for 30 days. It stays in the inbox of whoever receives it while your request is handled.',
         ],
       },
       derechos: {

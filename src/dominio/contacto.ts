@@ -8,11 +8,13 @@ export type Datos = Record<Campo, string>;
 export type Errores = Partial<Record<Campo, 'falta' | 'formato' | 'largo'>>;
 export type Validacion = { ok: true; datos: Datos } | { ok: false; errores: Errores };
 
-// Con un salto de línea en un campo de un renglón se cuelan cabeceras en el correo.
-const CONTROL = /[\p{Cc}\u2028\u2029]/u;
-// Un solo destinatario: ni comas, ni ángulos, ni nada con lo que se arme una lista o un nombre.
-const PARTE = String.raw`[^\s@.,;:<>()\[\]\\"]+`;
-const CORREO = new RegExp(String.raw`^[^\s@,;:<>()\[\]\\"]+@(${PARTE}\.)+${PARTE}$`);
+// Con un salto de línea en un campo de un renglón se cuelan cabeceras en el correo; con un carácter
+// de dirección, el texto se lee al revés de como está escrito.
+const CONTROL = /[\p{Cc}\p{Bidi_Control}\u2028\u2029]/u;
+// Un solo destinatario: ni comas, ni ángulos, ni nada con lo que se arme una lista o un nombre. Tampoco
+// caracteres que no se ven (`Cf`): se cuelan al pegar y la respuesta no llegaría.
+const PARTE = String.raw`[^\s@.,;:<>()\[\]\\"\p{Cf}]+`;
+const CORREO = new RegExp(String.raw`^[^\s@,;:<>()\[\]\\"\p{Cf}]+@(${PARTE}\.)+${PARTE}$`, 'u');
 const TELEFONO = /^[0-9 ()+-]*$/;
 
 /** Lo que trae el formulario, tal cual: es lo que hay que devolver para no perderlo. */

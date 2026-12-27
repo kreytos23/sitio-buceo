@@ -20,6 +20,7 @@ const textos = {
     fallo: 'No se pudo enviar. Tu mensaje sigue aquí: inténtalo de nuevo o mándalo por WhatsApp.',
     continuar: 'Mandarlo por WhatsApp',
     whatsapp: 'Reserva por WhatsApp',
+    intereses: ['Safari marino', 'Buceo', 'Apnea', 'Buceo nocturno', 'Cursos PADI', 'Todavía no lo sé'],
     nose: 'Todavía no lo sé',
   },
   en: {
@@ -34,6 +35,14 @@ const textos = {
     fallo: 'It could not be sent. Your message is still here: try again or send it on WhatsApp.',
     continuar: 'Send it on WhatsApp',
     whatsapp: 'Book on WhatsApp',
+    intereses: [
+      'Ocean safari',
+      'Scuba diving',
+      'Freediving',
+      'Night diving',
+      'PADI courses',
+      "I'm not sure yet",
+    ],
     nose: "I'm not sure yet",
   },
 } as const;
@@ -124,6 +133,7 @@ for (const idioma of ['es', 'en'] as const) {
     const marcaPrueba = sello();
     await abrir(page, idioma);
     await llenar(page, marcaPrueba, idioma);
+    await expect(campos(page, idioma).interes.locator('option')).toHaveText(t.intereses);
     await expect(campos(page, idioma).interes.locator('option:checked')).toHaveText(t.nose);
     await campos(page, idioma).interes.selectOption('safari');
     await pasanSegundos(page);

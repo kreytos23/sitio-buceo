@@ -4,11 +4,11 @@ import { marca } from '@/contenido/marca';
 const casos = {
   es: {
     simplificado:
-      'David Hernández, con domicilio en domicilio por confirmar, usa tu nombre, correo, teléfono y mensaje solo para responderte. No los usa para publicidad ni los vende. Para limitar su uso, escríbele por WhatsApp.',
+      'David Hernández, con domicilio por confirmar, usa tu nombre, correo, teléfono y mensaje solo para responderte. No los usa para publicidad ni los vende. Para limitar su uso, escríbele por WhatsApp.',
     completo: 'Consulta el aviso de privacidad completo.',
     enlace: 'Aviso de privacidad',
     enviar: 'Enviar mensaje',
-    pendiente: 'domicilio por confirmar',
+    pendiente: 'con domicilio por confirmar',
     apartados: [
       'Quién responde por tus datos',
       'Qué datos se recaban',
@@ -27,6 +27,7 @@ const casos = {
       'Vercel',
       'fuera de México',
       'El sitio no guarda copia',
+      'Resend conserva el mensaje 30 días',
       'acceso, rectificación, cancelación y oposición',
       'revocar tu consentimiento',
       'un documento que acredite tu identidad',
@@ -43,7 +44,7 @@ const casos = {
   },
   en: {
     simplificado:
-      'David Hernández, located in address to be confirmed, uses your name, email, phone and message only to reply to you. They are not used for advertising or sold. To limit their use, message him on WhatsApp.',
+      'David Hernández, address to be confirmed, uses your name, email, phone and message only to reply to you. They are not used for advertising or sold. To limit their use, message him on WhatsApp.',
     completo: 'Read the full privacy notice.',
     enlace: 'Privacy notice',
     enviar: 'Send message',
@@ -66,6 +67,7 @@ const casos = {
       'Vercel',
       'outside Mexico',
       'The site does not keep a copy',
+      'Resend stores the message for 30 days',
       'access, rectification, cancellation and objection',
       'withdraw your consent',
       'a document that proves your identity',

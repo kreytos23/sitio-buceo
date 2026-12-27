@@ -200,6 +200,7 @@ export const es = {
     correo: 'Correo electrónico',
     telefono: 'Teléfono (opcional)',
     interes: '¿Qué te interesa?',
+    cursos: 'Cursos PADI',
     nose: 'Todavía no lo sé',
     mensaje: 'Mensaje',
     ayuda: 'Cuántas personas son, qué fechas tienen y si ya bucean. No incluyas información médica.',
@@ -222,9 +223,10 @@ export const es = {
     titulo: 'Aviso de privacidad',
     descripcion: 'Qué pasa con los datos que envías por el formulario de este sitio.',
     fecha: 'Última actualización: 27 de diciembre de 2026.',
-    domicilioPendiente: 'domicilio por confirmar',
+    domicilio: 'con domicilio en {valor}',
+    domicilioPendiente: 'con domicilio por confirmar',
     corto:
-      'David Hernández, con domicilio en {domicilio}, usa tu nombre, correo, teléfono y mensaje solo para responderte. No los usa para publicidad ni los vende. Para limitar su uso, escríbele por WhatsApp.',
+      'David Hernández, {domicilio}, usa tu nombre, correo, teléfono y mensaje solo para responderte. No los usa para publicidad ni los vende. Para limitar su uso, escríbele por WhatsApp.',
     completo: 'Consulta el aviso de privacidad completo.',
     volver: 'Volver a la portada',
     whatsapp: 'Escribir a David por WhatsApp',
@@ -233,7 +235,7 @@ export const es = {
       responsable: {
         titulo: 'Quién responde por tus datos',
         parrafos: [
-          'David Hernández, con domicilio en {domicilio}, es responsable de los datos personales que envías con el formulario de este sitio.',
+          'David Hernández, {domicilio}, es responsable de los datos personales que envías con el formulario de este sitio.',
         ],
       },
       datos: {
@@ -253,13 +255,13 @@ export const es = {
         titulo: 'Quién los recibe',
         parrafos: [
           'David y, mientras el sitio está en pruebas, la persona que lo administra.',
-          'Resend entrega el correo y Vercel aloja el sitio. Actúan como encargados y sus servidores están fuera de México.',
+          'Resend entrega el correo y Vercel aloja el sitio. Actúan como encargados y sus servidores están fuera de México. Vercel puede registrar datos técnicos de tu visita, como la dirección IP.',
         ],
       },
       plazo: {
         titulo: 'Cuánto tiempo se guardan',
         parrafos: [
-          'El sitio no guarda copia. El mensaje queda en el correo mientras se atiende tu solicitud.',
+          'El sitio no guarda copia. Resend conserva el mensaje 30 días. En el correo de quien lo recibe queda mientras se atiende tu solicitud.',
         ],
       },
       derechos: {

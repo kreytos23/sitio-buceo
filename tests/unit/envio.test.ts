@@ -163,3 +163,18 @@ describe('cuando algo falla', () => {
     expect(limite).toHaveBeenCalledWith(8000);
   });
 });
+
+// Quien arma la petición a mano puede mandar un objeto cuyo `get` sea la propia acción: con unas
+// pocas anidadas, una sola petición bloquea el servidor o multiplica los envíos.
+it('solo acepta un formulario de verdad, y no toca nada de lo demás', async () => {
+  const get = vi.fn(() => 'x');
+  for (const falso of [{ get }, new Map(Object.entries(persona)), null, 'texto'])
+    await expect(enviarContacto(null, falso as never)).rejects.toThrow('petición inválida');
+  expect(get).not.toHaveBeenCalled();
+  expect(red).not.toHaveBeenCalled();
+});
+
+it('un interés en cursos llega con su nombre en el asunto', async () => {
+  expect(await enviar({ interes: 'cursos' })).toEqual({ estado: 'enviado' });
+  expect(peticion().cuerpo.subject).toBe('Mensaje desde la página: Cursos PADI');
+});

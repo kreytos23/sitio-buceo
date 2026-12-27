@@ -14,6 +14,9 @@ export type Resultado =
 const DEMORA_MINIMA = 3000;
 
 export async function enviarContacto(_previo: Resultado | null, formulario: FormData): Promise<Resultado> {
+  // Los argumentos los arma quien llama: un objeto cuyo `get` sea esta misma acción la haría
+  // llamarse en cadena, y una sola petición bloquearía el servidor o multiplicaría los envíos.
+  if (!(formulario instanceof FormData)) throw new TypeError('contacto: petición inválida');
   const valores = leerCampos(formulario);
   const revisado = validarContacto(valores, INTERESES);
   if (!revisado.ok) return { estado: 'invalido', errores: revisado.errores, valores };

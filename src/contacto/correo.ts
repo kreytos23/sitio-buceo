@@ -2,7 +2,7 @@ import 'server-only';
 import { createHash } from 'node:crypto';
 import { textos } from '@/contenido/textos';
 import type { Datos } from '@/dominio/contacto';
-import type { Interes } from './intereses';
+import { nombreInteres, type Interes } from './intereses';
 
 /** El remitente de pruebas de Resend. Cambia al tener un dominio verificado. */
 const REMITENTE = 'onboarding@resend.dev';
@@ -21,9 +21,7 @@ export async function enviarCorreo(datos: Datos): Promise<boolean> {
   }
 
   // En español porque lo lee David, venga de la versión que venga.
-  const { experiencias, contacto } = textos.es;
-  const interes = datos.interes as Interes;
-  const elegido = interes === 'nose' ? contacto.nose : experiencias.lista[interes].nombre;
+  const elegido = nombreInteres(textos.es, datos.interes as Interes);
   const cuerpo = JSON.stringify({
     from: REMITENTE,
     to: [destino],

@@ -1,5 +1,5 @@
 import { Formulario } from '@/contacto/Formulario';
-import { INTERESES } from '@/contacto/intereses';
+import { INTERESES, nombreInteres } from '@/contacto/intereses';
 import { marca } from '@/contenido';
 import type { Textos } from '@/contenido/textos';
 import type { Idioma } from '@/dominio/idioma';
@@ -23,10 +23,7 @@ export function Contacto({ t, idioma }: { t: Textos; idioma: Idioma }) {
         </div>
         <Formulario
           t={t.contacto}
-          intereses={INTERESES.map((id) => ({
-            id,
-            nombre: id === 'nose' ? t.contacto.nose : t.experiencias.lista[id].nombre,
-          }))}
+          intereses={INTERESES.map((id) => ({ id, nombre: nombreInteres(t, id) }))}
           telefono={marca.telefono.valor}
         >
           <AvisoCorto t={t} idioma={idioma} />
