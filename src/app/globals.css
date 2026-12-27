@@ -964,9 +964,13 @@
     font-size: 0.9375rem;
   }
 
-  /* Dentro de un párrafo la etiqueta puede partirse: que cada pedazo conserve su borde. */
+  /* Dentro de un párrafo la etiqueta se parte con el renglón: una caja quedaría rota. */
   p .etiqueta {
-    box-decoration-break: clone;
+    padding: 0;
+    border-width: 0 0 1px;
+    border-style: dashed;
+    border-radius: 0;
+    font-size: inherit;
   }
 
   .pie-sitio {
