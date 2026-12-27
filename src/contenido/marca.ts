@@ -8,18 +8,9 @@ export const marca = {
   persona: 'David Hernández',
   negocio: dato('Pacific Dive Trips', 'pendiente'),
   telefono: dato('+526241194020', 'confirmado'),
-  google: {
-    url: 'https://maps.app.goo.gl/4kTtViFAXHiBMf2d8',
-    calificacion: '5.0',
-    opiniones: 71,
-    consultado: '2026-12-27',
-    estado: 'confirmado' as Estado,
-  },
-  tiktok: {
-    url: 'https://www.tiktok.com/@pacificdivetrips.com',
-    miles: 63,
-    consultado: '2026-12-27',
-    estado: 'confirmado' as Estado,
-  },
+  /** Los textos hablan en su nombre: David los lee y los aprueba antes del lanzamiento. */
+  textosAprobados: dato(false, 'pendiente'),
+  google: 'https://maps.app.goo.gl/4kTtViFAXHiBMf2d8',
+  tiktok: 'https://www.tiktok.com/@pacificdivetrips.com',
   instagram: 'https://www.instagram.com/pacificdivetrips/',
 };

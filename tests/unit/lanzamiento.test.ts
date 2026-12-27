@@ -8,6 +8,7 @@ const contenido = {
     { id: 'b', estado: 'pendiente' },
   ],
   vacio: null,
+  portada: { id: 'z', estado: 'ejemplo' },
 };
 
 it('encuentra lo que falta a cualquier nivel y dice dónde', () => {
@@ -15,6 +16,7 @@ it('encuentra lo que falta a cualquier nivel y dice dónde', () => {
     'marca.negocio (pendiente)',
     'cursos.a.precio (ejemplo)',
     'cursos.b (pendiente)',
+    'portada (ejemplo)',
   ]);
 });
 

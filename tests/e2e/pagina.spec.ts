@@ -3,16 +3,16 @@ import { marca } from '@/contenido/marca';
 
 const casos = {
   es: {
-    titulo: 'Las ballenas llegan a Zihuatanejo',
+    titulo: 'Vamos a ver ballenas en Zihuatanejo',
     fechas: '15 de diciembre al 20 de marzo',
-    boton: 'Escríbele a David',
+    boton: 'Escríbeme por WhatsApp',
     mensaje: 'tour de ballenas en Zihuatanejo',
     otro: ['English', '/en'],
   },
   en: {
-    titulo: 'Whale season comes to Zihuatanejo',
+    titulo: 'Come see whales in Zihuatanejo',
     fechas: 'December 15 to March 20',
-    boton: 'Message David',
+    boton: 'Message me on WhatsApp',
     mensaje: 'whale tour in Zihuatanejo',
     otro: ['Español', '/es'],
   },
@@ -42,10 +42,10 @@ test('sin JavaScript se lee todo', async ({ browser }) => {
   const page = await contexto.newPage();
   await page.goto('/es');
   for (const nombre of [
-    'Las ballenas llegan a Zihuatanejo',
-    'Cuatro maneras de entrar al mar',
+    'Vamos a ver ballenas en Zihuatanejo',
+    'Lo que hacemos en el agua',
     'Safari marino',
-    'De Zihuatanejo a Baja California Sur',
+    'A dónde vamos',
     'Cabo Pulmo',
   ]) {
     await expect(page.getByRole('heading', { name: nombre, exact: true })).toBeVisible();
@@ -61,7 +61,7 @@ test('los destinos sin confirmar lo dicen', async ({ page }) => {
     await expect(pendientes).toContainText(nombre);
 });
 
-for (const ancho of [375, 1280, 1920]) {
+for (const ancho of [320, 375, 768, 1280, 1920, 2560]) {
   test(`no se desborda a ${ancho} px`, async ({ page }) => {
     await page.setViewportSize({ width: ancho, height: 800 });
     await page.goto('/es');
@@ -71,7 +71,46 @@ for (const ancho of [375, 1280, 1920]) {
     });
     expect(sobra).toBe(0);
   });
+
+  test(`la foto de portada llega hasta el fondo del agua a ${ancho} px`, async ({ page }) => {
+    await page.setViewportSize({ width: ancho, height: 800 });
+    await page.goto('/es');
+    const falta = await page.evaluate(() => {
+      const fondo = (selector: string) => document.querySelector(selector)!.getBoundingClientRect().bottom;
+      return fondo('.agua') - fondo('.foto-agua');
+    });
+    expect(falta).toBeLessThanOrEqual(0);
+  });
 }
+
+test('con la letra al doble el título no desborda en un celular', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto('/es');
+  await page.addStyleTag({ content: 'html { font-size: 32px }' });
+  const sobra = await page.locator('h1').evaluate((h1) => h1.getBoundingClientRect().right - innerWidth);
+  expect(sobra).toBeLessThanOrEqual(0);
+});
+
+test('«Ir al contenido» pasa del encabezado al botón de contacto, con foco visible', async ({ page }) => {
+  await page.goto('/es');
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'Ir al contenido' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Tab');
+  const boton = page.getByRole('link', { name: 'Escríbeme por WhatsApp' });
+  await expect(boton).toBeFocused();
+  // El anillo se dibuja sobre el fondo de la sección: usa el color de su texto, que ya contrasta.
+  const [anillo, texto] = await boton.evaluate((el) => [
+    getComputedStyle(el).outlineColor,
+    getComputedStyle(el.closest('section')!).color,
+  ]);
+  expect(anillo).toBe(texto);
+});
+
+test('el encabezado es el de la página', async ({ page }) => {
+  await page.goto('/es');
+  await expect(page.getByRole('banner').getByRole('link', { name: 'English' })).toBeVisible();
+});
 
 test('cada foto carga y tiene texto alternativo', async ({ page }) => {
   await page.goto('/es');
@@ -82,6 +121,14 @@ test('cada foto carga y tiene texto alternativo', async ({ page }) => {
     await expect(foto).toHaveAttribute('alt', /.{10,}/);
     await expect.poll(() => foto.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
   }
+});
+
+test('cada experiencia lleva al video de donde salió su foto', async ({ page }) => {
+  await page.goto('/es');
+  const videos = page.locator('#experiencias').getByRole('link', { name: /^Ver el video: / });
+  await expect(videos).toHaveCount(4);
+  for (const video of await videos.all())
+    await expect(video).toHaveAttribute('href', /^https:\/\/www\.instagram\.com\/reel\/[\w-]+\/$/);
 });
 
 test('la consola queda limpia', async ({ page }) => {

@@ -52,7 +52,7 @@ it('cada foto existe en public', () => {
 });
 
 it('la marca solo se escribe en marca.ts', () => {
-  // Sin espacios ni guiones: «624 119 4020» también cuenta.
+  // Sin espacios ni guiones: «555 000 0000» también cuenta.
   const compacto = (texto: string) => texto.replace(/[\s-]/g, '');
   const prohibidos = [marca.negocio.valor, marca.telefono.valor.replace('+52', ''), 'pacificdivetrips'].map(
     compacto,

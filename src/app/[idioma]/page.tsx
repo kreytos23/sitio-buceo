@@ -4,6 +4,7 @@ import { textos } from '@/contenido/textos';
 import { esIdioma } from '@/dominio/idioma';
 import { elegirCampana, hoyEnMexico } from '@/dominio/temporadas';
 import { Destinos } from '@/secciones/Destinos';
+import { Encabezado } from '@/secciones/Encabezado';
 import { Tramo } from '@/secciones/Estrato';
 import { Experiencias } from '@/secciones/Experiencias';
 import { LineaDeAgua, Portada } from '@/secciones/Portada';
@@ -18,12 +19,15 @@ export default async function Pagina({ params }: { params: Promise<{ idioma: str
   const hoy = process.env.SITIO_FECHA_PRUEBA ?? hoyEnMexico(new Date());
 
   return (
-    <main id="contenido">
-      <Portada t={t} idioma={idioma} campana={elegirCampana(temporadas, hoy)} />
-      <LineaDeAgua t={t} />
-      <Experiencias t={t} />
-      <Tramo desde={5} hasta={12} />
-      <Destinos t={t} />
-    </main>
+    <>
+      <Encabezado t={t} idioma={idioma} />
+      <main id="contenido">
+        <Portada t={t} idioma={idioma} campana={elegirCampana(temporadas, hoy)} />
+        <LineaDeAgua t={t} />
+        <Experiencias t={t} />
+        <Tramo desde={5} hasta={12} />
+        <Destinos t={t} />
+      </main>
+    </>
   );
 }

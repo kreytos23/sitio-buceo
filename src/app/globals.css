@@ -17,7 +17,8 @@
   }
 
   :focus-visible {
-    outline: 3px solid currentColor;
+    /* Se dibuja fuera del elemento: usa el texto de la sección, que ya contrasta con el fondo. */
+    outline: 3px solid var(--texto, currentColor);
     outline-offset: 3px;
   }
 }
@@ -48,7 +49,7 @@
   }
 
   .titulo-portada {
-    font-size: clamp(2.375rem, 7vw, 5.5rem);
+    font-size: clamp(min(2.375rem, 11vw), 7vw, 5.5rem);
   }
 
   .titulo-seccion {
@@ -57,7 +58,7 @@
   }
 
   .entrada {
-    max-width: 38ch;
+    max-width: 46ch;
     font-size: clamp(1.125rem, 1.6vw, 1.375rem);
   }
 
@@ -102,6 +103,8 @@
 
   .portada {
     padding-block: 0;
+    /* Al volver a la superficie se ve también el encabezado. */
+    scroll-margin-top: 6rem;
   }
 
   .barra {
@@ -129,7 +132,7 @@
     column-gap: 0.75rem;
   }
 
-  .confianza {
+  .pruebas {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -139,7 +142,8 @@
   .agua {
     position: relative;
     overflow: hidden;
-    height: clamp(30rem, 84vw, 84rem);
+    /* Nunca más alta que lo que queda de la foto por debajo de la onda. */
+    height: min(clamp(30rem, 84vw, 84rem), 131vw);
     background: var(--hondo);
   }
 

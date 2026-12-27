@@ -7,7 +7,6 @@ import { formatearRango, type Campana } from '@/dominio/temporadas';
 import { enlaceWhatsApp } from '@/dominio/whatsapp';
 import { Estrato } from './Estrato';
 import { ESTRATOS } from './estratos';
-import { SelectorIdioma } from './SelectorIdioma';
 
 type Props = { t: Textos; idioma: Idioma; campana: Campana };
 
@@ -17,11 +16,6 @@ export function Portada({ t, idioma, campana }: Props) {
 
   return (
     <Estrato id="superficie" metros={0} className="portada">
-      <header className="contenedor barra">
-        <p className="firma">{marca.persona}</p>
-        <SelectorIdioma idioma={idioma} etiqueta={t.comun.otroIdioma} />
-      </header>
-
       <div className="contenedor aire">
         {temporada && campana.tipo !== 'general' && (
           <p className="temporada">
@@ -34,16 +28,15 @@ export function Portada({ t, idioma, campana }: Props) {
         <a className="boton" href={enlaceWhatsApp(marca.telefono.valor, copia.mensaje)}>
           {t.comun.whatsapp}
         </a>
-        <ul className="confianza">
-          <li>{t.portada.credencial}</li>
+        <ul className="pruebas">
           <li>
-            <a className="enlace" href={marca.google.url}>
-              {marca.google.calificacion} {t.portada.google}, {marca.google.opiniones} {t.portada.opiniones}
+            <a className="enlace" href={marca.tiktok}>
+              {t.portada.videos}
             </a>
           </li>
           <li>
-            <a className="enlace" href={marca.tiktok.url}>
-              {marca.tiktok.miles} {t.portada.tiktok}
+            <a className="enlace" href={marca.google}>
+              {t.portada.resenas}
             </a>
           </li>
         </ul>

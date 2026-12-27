@@ -1,75 +1,86 @@
+/** Habla David, en primera persona y como en sus videos: hechos concretos, sin cifras ni frases de folleto. */
 export const es = {
   meta: {
-    titulo: 'David Hernández, instructor PADI | Buceo y safaris marinos en México',
+    titulo: 'Bucea con David Hernández | Zihuatanejo y Baja California Sur',
     descripcion:
-      'Buceo, apnea y safaris marinos en Zihuatanejo y Baja California Sur con David Hernández, instructor PADI.',
+      'Cursos de buceo PADI y salidas a ver ballenas en Zihuatanejo, y safaris marinos en Baja California Sur, con el instructor David Hernández.',
   },
   comun: {
     saltar: 'Ir al contenido',
     otroIdioma: 'English',
     porConfirmar: 'Por confirmar',
-    whatsapp: 'Escríbele a David',
+    whatsapp: 'Escríbeme por WhatsApp',
+    video: 'Ver el video',
     profundimetro: 'Profundidad y secciones',
   },
   portada: {
     seccion: 'Superficie',
     activa: 'Temporada abierta',
     proxima: 'Próxima temporada',
-    credencial: 'Instructor PADI',
-    google: 'en Google',
-    opiniones: 'opiniones',
-    tiktok: 'mil personas lo siguen en TikTok',
+    videos: 'Mis videos',
+    resenas: 'Reseñas en Google',
   },
   general: {
-    titulo: 'El Pacífico se conoce desde adentro',
-    texto: 'Buceo, apnea y safaris marinos en México, con un instructor que va contigo en el agua.',
+    titulo: 'Bucea conmigo en México',
+    texto:
+      'Soy David, instructor de buceo PADI. Doy cursos en Zihuatanejo y hago safaris marinos en Baja California Sur.',
     mensaje: 'Hola David, vi tu página y quiero información sobre tus salidas.',
   },
   campanas: {
     'ballenas-zihuatanejo': {
-      titulo: 'Las ballenas llegan a Zihuatanejo',
-      texto: 'Sal con David a buscar ballenas jorobadas en la costa de Guerrero.',
+      titulo: 'Vamos a ver ballenas en Zihuatanejo',
+      texto:
+        'Soy David, instructor de buceo PADI. Escríbeme y te digo qué días salgo a buscar jorobadas y si hay lugar.',
       mensaje: 'Hola David, vi tu página y quiero información del tour de ballenas en Zihuatanejo.',
     },
   },
   experiencias: {
-    titulo: 'Cuatro maneras de entrar al mar',
+    titulo: 'Lo que hacemos en el agua',
     lista: {
       safari: {
         nombre: 'Safari marino',
-        texto: 'Días de lancha en mar abierto buscando delfines, lobos marinos, móbulas y ballenas.',
+        texto:
+          'Salimos en lancha a buscar delfines, lobos marinos y ballenas. Lo de la foto fue en Bahía Magdalena y yo nunca había visto algo así.',
       },
       buceo: {
         nombre: 'Buceo',
         texto:
-          'Inmersiones guiadas para quien ya está certificado y para quien nunca ha respirado bajo el agua.',
+          'Puedes venir ya certificado o sacar aquí tu certificación PADI. Esta raya águila se nos cruzó en pleno curso, en Zihuatanejo.',
       },
-      apnea: { nombre: 'Apnea', texto: 'Una sola respiración, sin tanque y sin ruido.' },
+      apnea: {
+        nombre: 'Apnea',
+        texto:
+          'Bajamos sin tanque. Los lobos marinos de Bahía Magdalena se acercan solos, como si quisieran salir en la foto.',
+      },
       nocturno: {
         nombre: 'Buceo nocturno',
-        texto: 'El mismo arrecife con otros habitantes, a la luz de tu linterna.',
+        texto:
+          'En el mismo arrecife, de noche salen otros animales. A este lo grabé en Zihuatanejo con la linterna.',
       },
     },
   },
   destinos: {
-    titulo: 'De Zihuatanejo a Baja California Sur',
+    titulo: 'A dónde vamos',
     lista: {
-      zihuatanejo: { nombre: 'Zihuatanejo', texto: 'La base de David: cursos, buceo y ballenas.' },
+      zihuatanejo: {
+        nombre: 'Zihuatanejo',
+        texto: 'Aquí doy los cursos. De diciembre a marzo también salimos a ver ballenas.',
+      },
       'cabo-pulmo': {
         nombre: 'Cabo Pulmo',
-        texto: 'Arrecife vivo y grandes cardúmenes en Baja California Sur.',
+        texto: 'Es parque nacional y se nota: hay muchísimo pez.',
       },
       'bahia-magdalena': {
         nombre: 'Bahía Magdalena',
-        texto: 'La corrida de la sardina y todo lo que viene a comérsela.',
+        texto: 'Llevo cuatro años haciendo safaris aquí, en la corrida de la sardina.',
       },
-      revillagigedo: { nombre: 'Revillagigedo', texto: 'Islas remotas en pleno Pacífico.' },
-      michoacan: { nombre: 'Michoacán', texto: 'Costa abierta, lejos de las rutas de siempre.' },
-      caribe: { nombre: 'Caribe mexicano', texto: 'Agua clara del otro lado del país.' },
+      revillagigedo: { nombre: 'Revillagigedo', texto: 'Islas en mar abierto, lejos de la costa.' },
+      michoacan: { nombre: 'Michoacán', texto: 'Costa abierta al Pacífico.' },
+      caribe: { nombre: 'Caribe mexicano', texto: 'Agua clara y cálida.' },
     },
   },
   fotos: {
-    portada: 'Dos ballenas jorobadas nadando juntas bajo la superficie',
+    portada: 'Ballena jorobada nadando bajo la superficie',
     safari: 'Grupo de delfines persiguiendo un cardumen',
     buceo: 'Raya águila moteada sobre un fondo de arena clara',
     apnea: 'Lobo marino girando boca abajo frente a la cámara',

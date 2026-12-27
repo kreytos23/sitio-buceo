@@ -1,6 +1,6 @@
 /** En las listas, el `id` dice más que la posición. */
-const nombreDe = (clave: string, hijo: unknown): string =>
-  typeof hijo === 'object' && hijo !== null && 'id' in hijo ? String(hijo.id) : clave;
+const nombreDe = (padre: object, clave: string, hijo: unknown): string =>
+  Array.isArray(padre) && typeof hijo === 'object' && hijo !== null && 'id' in hijo ? String(hijo.id) : clave;
 
 /** Rutas de todo dato cuyo `estado` no sea `confirmado`, a cualquier nivel. */
 export function sinConfirmar(valor: unknown, ruta = ''): string[] {
@@ -8,7 +8,7 @@ export function sinConfirmar(valor: unknown, ruta = ''): string[] {
   const propio =
     'estado' in valor && valor.estado !== 'confirmado' ? [`${ruta} (${String(valor.estado)})`] : [];
   const internos = Object.entries(valor).flatMap(([clave, hijo]) => {
-    const nombre = nombreDe(clave, hijo);
+    const nombre = nombreDe(valor, clave, hijo);
     return sinConfirmar(hijo, ruta ? `${ruta}.${nombre}` : nombre);
   });
   return [...propio, ...internos];
