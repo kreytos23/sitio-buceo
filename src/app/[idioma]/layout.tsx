@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Archivo } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
+import { textos } from '@/contenido/textos';
 import { esIdioma, IDIOMAS } from '@/dominio/idioma';
 import '../globals.css';
 
@@ -15,8 +16,11 @@ export const generateStaticParams = () => IDIOMAS.map((idioma) => ({ idioma }));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { idioma } = await params;
+  if (!esIdioma(idioma)) return {};
+  const { titulo, descripcion } = textos[idioma].meta;
   return {
-    title: idioma === 'en' ? 'Diving in Mexico' : 'Buceo en México',
+    title: titulo,
+    description: descripcion,
     robots: process.env.SITIO_PUBLICO === 'si' ? undefined : { index: false, follow: false },
   };
 }
@@ -26,7 +30,12 @@ export default async function Documento({ children, params }: Props & { children
   if (!esIdioma(idioma)) notFound();
   return (
     <html lang={idioma} className={archivo.variable}>
-      <body>{children}</body>
+      <body>
+        <a className="saltar" href="#contenido">
+          {textos[idioma].comun.saltar}
+        </a>
+        {children}
+      </body>
     </html>
   );
 }

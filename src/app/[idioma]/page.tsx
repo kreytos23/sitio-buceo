@@ -1,8 +1,29 @@
+import { notFound } from 'next/navigation';
+import { temporadas } from '@/contenido';
+import { textos } from '@/contenido/textos';
+import { esIdioma } from '@/dominio/idioma';
+import { elegirCampana, hoyEnMexico } from '@/dominio/temporadas';
+import { Destinos } from '@/secciones/Destinos';
+import { Tramo } from '@/secciones/Estrato';
+import { Experiencias } from '@/secciones/Experiencias';
+import { Portada } from '@/secciones/Portada';
+
+// La campaña depende de la fecha: se regenera cada hora.
+export const revalidate = 3600;
+
 export default async function Pagina({ params }: { params: Promise<{ idioma: string }> }) {
   const { idioma } = await params;
+  if (!esIdioma(idioma)) notFound();
+  const t = textos[idioma];
+  const hoy = process.env.SITIO_FECHA_PRUEBA ?? hoyEnMexico(new Date());
+
   return (
-    <main>
-      <h1>{idioma === 'en' ? 'Diving in Mexico' : 'Buceo en México'}</h1>
+    <main id="contenido">
+      <Portada t={t} idioma={idioma} campana={elegirCampana(temporadas, hoy)} />
+      <Tramo desde={0} hasta={5} />
+      <Experiencias t={t} />
+      <Tramo desde={5} hasta={12} />
+      <Destinos t={t} />
     </main>
   );
 }
