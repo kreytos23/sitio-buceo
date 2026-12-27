@@ -3,16 +3,16 @@ import { marca } from '@/contenido/marca';
 
 const casos = {
   es: {
-    titulo: 'Vamos a ver ballenas en Zihuatanejo',
+    titulo: 'Ven a ver ballenas en Zihuatanejo',
     fechas: '15 de diciembre al 20 de marzo',
-    boton: 'Escríbeme por WhatsApp',
+    boton: 'Reserva por WhatsApp',
     mensaje: 'tour de ballenas en Zihuatanejo',
     otro: ['English', '/en'],
   },
   en: {
     titulo: 'Come see whales in Zihuatanejo',
     fechas: 'December 15 to March 20',
-    boton: 'Message me on WhatsApp',
+    boton: 'Book on WhatsApp',
     mensaje: 'whale tour in Zihuatanejo',
     otro: ['Español', '/es'],
   },
@@ -42,10 +42,10 @@ test('sin JavaScript se lee todo', async ({ browser }) => {
   const page = await contexto.newPage();
   await page.goto('/es');
   for (const nombre of [
-    'Vamos a ver ballenas en Zihuatanejo',
-    'Lo que hacemos en el agua',
+    'Ven a ver ballenas en Zihuatanejo',
+    'Elige tu experiencia en el mar',
     'Safari marino',
-    'A dónde vamos',
+    '¿A dónde quieres ir?',
     'Cabo Pulmo',
   ]) {
     await expect(page.getByRole('heading', { name: nombre, exact: true })).toBeVisible();
@@ -99,7 +99,7 @@ test('«Ir al contenido» pasa del encabezado al botón de contacto, con foco vi
   await expect(page.getByRole('link', { name: 'Ir al contenido' })).toBeFocused();
   await page.keyboard.press('Enter');
   await page.keyboard.press('Tab');
-  const boton = page.getByRole('link', { name: 'Escríbeme por WhatsApp' });
+  const boton = page.getByRole('link', { name: 'Reserva por WhatsApp' });
   await expect(boton).toBeFocused();
   // El anillo se dibuja sobre el fondo de la sección: usa el color de su texto, que ya contrasta.
   const [anillo, texto] = await boton.evaluate((el) => [

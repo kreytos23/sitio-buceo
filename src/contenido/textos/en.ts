@@ -2,7 +2,7 @@ import type { Textos } from './es';
 
 export const en: Textos = {
   meta: {
-    titulo: 'Dive with David Hernández | Zihuatanejo and Baja California Sur',
+    titulo: 'Diving and ocean safaris with David Hernández | Zihuatanejo and Baja California Sur',
     descripcion:
       'PADI diving courses and whale trips in Zihuatanejo, and ocean safaris in Baja California Sur, with instructor David Hernández.',
   },
@@ -10,7 +10,7 @@ export const en: Textos = {
     saltar: 'Skip to content',
     otroIdioma: 'Español',
     porConfirmar: 'To be confirmed',
-    whatsapp: 'Message me on WhatsApp',
+    whatsapp: 'Book on WhatsApp',
     video: 'Watch the video',
     profundimetro: 'Depth and sections',
   },
@@ -18,62 +18,63 @@ export const en: Textos = {
     seccion: 'Surface',
     activa: 'Season open',
     proxima: 'Next season',
-    videos: 'My videos',
+    videos: 'Watch videos',
     resenas: 'Google reviews',
   },
   general: {
-    titulo: 'Come dive with me in Mexico',
+    titulo: 'Dive the Mexican Pacific',
     texto:
-      "I'm David, a PADI diving instructor. I teach in Zihuatanejo and run ocean safaris in Baja California Sur.",
-    mensaje: 'Hi David, I found your website and would like to know about your trips.',
+      'PADI courses in Zihuatanejo and ocean safaris in Baja California Sur with instructor David Hernández.',
+    mensaje: 'Hi David, I found your website and would like to book a trip. Which dates are available?',
   },
   campanas: {
     'ballenas-zihuatanejo': {
       titulo: 'Come see whales in Zihuatanejo',
       texto:
-        "I'm David, a PADI diving instructor. Message me and I'll tell you which days I'm going out to look for humpbacks and if there's space.",
-      mensaje: 'Hi David, I found your website and would like to know about the whale tour in Zihuatanejo.',
+        'Every winter, humpback whales arrive off the coast of Guerrero. Go out to look for them with PADI instructor David Hernández.',
+      mensaje:
+        'Hi David, I found your website and would like to book the whale tour in Zihuatanejo. Which dates are available?',
     },
   },
   experiencias: {
-    titulo: 'What we do in the water',
+    titulo: 'Choose your ocean experience',
     lista: {
       safari: {
         nombre: 'Ocean safari',
         texto:
-          'We go out by boat to look for dolphins, sea lions and whales. This was in Magdalena Bay, and I had never seen anything like it.',
+          'Head out to open water in search of dolphins, sea lions and whales. These dolphins were hunting in Magdalena Bay.',
       },
       buceo: {
         nombre: 'Scuba diving',
         texto:
-          'Come already certified, or get your PADI certification here. This eagle ray swam by in the middle of a course in Zihuatanejo.',
+          'Get your PADI certification or, if you already dive, explore Zihuatanejo with an instructor. This eagle ray appeared in the middle of a course.',
       },
       apnea: {
         nombre: 'Freediving',
         texto:
-          'We go down without a tank. The sea lions in Magdalena Bay always want to pose for the picture.',
+          'Dive without a tank, on a single breath. In Magdalena Bay, the sea lions tend to pose for the camera.',
       },
       nocturno: {
         nombre: 'Night diving',
         texto:
-          'Different animals come out on the same reef at night. I filmed this one in Zihuatanejo with a dive light.',
+          'Take a dive light and see the reef at night, when other animals come out. This fish was filmed in Zihuatanejo.',
       },
     },
   },
   destinos: {
-    titulo: 'Where we go',
+    titulo: 'Where do you want to go?',
     lista: {
       zihuatanejo: {
         nombre: 'Zihuatanejo',
-        texto: 'This is where I teach. From December to March we also go out to see whales.',
+        texto: 'Take your PADI course here. From December to March there are also trips to see whales.',
       },
       'cabo-pulmo': {
         nombre: 'Cabo Pulmo',
-        texto: 'We dive in the national park, in Baja California Sur.',
+        texto: 'Dive inside a national park in Baja California Sur.',
       },
       'bahia-magdalena': {
         nombre: 'Magdalena Bay',
-        texto: 'This is where I run the safaris, during the sardine run.',
+        texto: 'Experience the sardine run on an ocean safari.',
       },
       revillagigedo: { nombre: 'Revillagigedo', texto: 'Islands in open water, far from the coast.' },
       michoacan: { nombre: 'Michoacán', texto: 'Open Pacific coast.' },

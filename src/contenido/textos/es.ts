@@ -1,15 +1,15 @@
-/** Habla David, en primera persona y como en sus videos: hechos concretos, sin cifras ni frases de folleto. */
+/** Le habla de tú al visitante, sobre lo que puede vivir. Hechos concretos, sin cifras ni frases de folleto. */
 export const es = {
   meta: {
-    titulo: 'Bucea con David Hernández | Zihuatanejo y Baja California Sur',
+    titulo: 'Buceo y safaris marinos con David Hernández | Zihuatanejo y Baja California Sur',
     descripcion:
-      'Cursos de buceo PADI y salidas a ver ballenas en Zihuatanejo, y safaris marinos en Baja California Sur, con el instructor David Hernández.',
+      'Cursos de buceo PADI y salidas para ver ballenas en Zihuatanejo, y safaris marinos en Baja California Sur, con el instructor David Hernández.',
   },
   comun: {
     saltar: 'Ir al contenido',
     otroIdioma: 'English',
     porConfirmar: 'Por confirmar',
-    whatsapp: 'Escríbeme por WhatsApp',
+    whatsapp: 'Reserva por WhatsApp',
     video: 'Ver el video',
     profundimetro: 'Profundidad y secciones',
   },
@@ -17,61 +17,63 @@ export const es = {
     seccion: 'Superficie',
     activa: 'Temporada abierta',
     proxima: 'Próxima temporada',
-    videos: 'Mis videos',
+    videos: 'Ver videos',
     resenas: 'Reseñas en Google',
   },
   general: {
-    titulo: 'Bucea conmigo en México',
+    titulo: 'Bucea en el Pacífico mexicano',
     texto:
-      'Soy David, instructor de buceo PADI. Doy cursos en Zihuatanejo y hago safaris marinos en Baja California Sur.',
-    mensaje: 'Hola David, vi tu página y quiero información sobre tus salidas.',
+      'Cursos PADI en Zihuatanejo y safaris marinos en Baja California Sur, con el instructor David Hernández.',
+    mensaje: 'Hola David, vi tu página y quiero reservar una salida. ¿Qué fechas hay?',
   },
   campanas: {
     'ballenas-zihuatanejo': {
-      titulo: 'Vamos a ver ballenas en Zihuatanejo',
+      titulo: 'Ven a ver ballenas en Zihuatanejo',
       texto:
-        'Soy David, instructor de buceo PADI. Escríbeme y te digo qué días salgo a buscar jorobadas y si hay lugar.',
-      mensaje: 'Hola David, vi tu página y quiero información del tour de ballenas en Zihuatanejo.',
+        'Cada invierno, las jorobadas llegan a la costa de Guerrero. Sal a buscarlas con el instructor PADI David Hernández.',
+      mensaje:
+        'Hola David, vi tu página y quiero reservar el tour de ballenas en Zihuatanejo. ¿Qué fechas hay?',
     },
   },
   experiencias: {
-    titulo: 'Lo que hacemos en el agua',
+    titulo: 'Elige tu experiencia en el mar',
     lista: {
       safari: {
         nombre: 'Safari marino',
         texto:
-          'Salimos en lancha a buscar delfines, lobos marinos y ballenas. Lo de la foto fue en Bahía Magdalena y yo nunca había visto algo así.',
+          'Sal a mar abierto en busca de delfines, lobos marinos y ballenas. Estos delfines cazaban en Bahía Magdalena.',
       },
       buceo: {
         nombre: 'Buceo',
         texto:
-          'Puedes venir ya certificado o sacar aquí tu certificación PADI. Esta raya águila se nos cruzó en pleno curso, en Zihuatanejo.',
+          'Obtén tu certificación PADI o, si ya buceas, explora Zihuatanejo con un instructor. Esta raya águila apareció en pleno curso.',
       },
       apnea: {
         nombre: 'Apnea',
-        texto: 'Bajamos sin tanque. Los lobos marinos de Bahía Magdalena siempre quieren posar para la foto.',
+        texto:
+          'Baja sin tanque, con una sola respiración. En Bahía Magdalena, los lobos marinos suelen posar para la cámara.',
       },
       nocturno: {
         nombre: 'Buceo nocturno',
         texto:
-          'En el mismo arrecife, de noche salen otros animales. A este lo grabé en Zihuatanejo con la linterna.',
+          'Toma una linterna y conoce el arrecife de noche, cuando salen otros animales. Este pez se grabó en Zihuatanejo.',
       },
     },
   },
   destinos: {
-    titulo: 'A dónde vamos',
+    titulo: '¿A dónde quieres ir?',
     lista: {
       zihuatanejo: {
         nombre: 'Zihuatanejo',
-        texto: 'Aquí doy los cursos. De diciembre a marzo también salimos a ver ballenas.',
+        texto: 'Toma aquí tu curso PADI. De diciembre a marzo también hay salidas para ver ballenas.',
       },
       'cabo-pulmo': {
         nombre: 'Cabo Pulmo',
-        texto: 'Buceamos en el parque nacional, en Baja California Sur.',
+        texto: 'Bucea dentro de un parque nacional, en Baja California Sur.',
       },
       'bahia-magdalena': {
         nombre: 'Bahía Magdalena',
-        texto: 'Aquí hago los safaris, durante la corrida de la sardina.',
+        texto: 'Vive la corrida de la sardina en un safari marino.',
       },
       revillagigedo: { nombre: 'Revillagigedo', texto: 'Islas en mar abierto, lejos de la costa.' },
       michoacan: { nombre: 'Michoacán', texto: 'Costa abierta al Pacífico.' },
