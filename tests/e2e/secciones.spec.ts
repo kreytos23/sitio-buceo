@@ -341,3 +341,20 @@ for (const ancho of [320, 375, 768, 1280]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(ancho);
   });
 }
+
+for (const ancho of [320, 375, 768, 1280]) {
+  test(`cada profundidad de curso se lee en un solo renglón (${ancho} px)`, async ({ page }) => {
+    await page.setViewportSize({ width: ancho, height: 800 });
+    await page.goto('/es');
+    const renglones = await page.locator('.curso-hondo').evaluateAll((lista) =>
+      lista.map((p) => {
+        // Solo la cifra con su unidad: «Hasta» va en su propio renglón.
+        const rango = document.createRange();
+        rango.setStartAfter(p.querySelector('span')!);
+        rango.setEndAfter(p.lastChild!);
+        return new Set(Array.from(rango.getClientRects(), (r) => Math.round(r.top))).size;
+      }),
+    );
+    expect(renglones).toEqual([1, 1, 1]);
+  });
+}

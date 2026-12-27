@@ -304,8 +304,9 @@
 
   .curso-hondo {
     order: -1;
-    width: min(5.25rem, 26vw);
-    font-size: min(2.75rem, 12vw);
+    width: min(6rem, 30vw);
+    white-space: nowrap;
+    font-size: min(2.5rem, 11vw);
     font-stretch: var(--ancho-titulo);
     font-weight: 750;
     font-variant-numeric: tabular-nums;
@@ -399,7 +400,7 @@
 
   .fondo .titulo-seccion {
     max-width: 18ch;
-    font-size: clamp(min(3rem, 13vw), 11vw, 9rem);
+    font-size: clamp(min(3.5rem, 15vw), 11vw, 9rem);
   }
 
   .fondo .entrada {
