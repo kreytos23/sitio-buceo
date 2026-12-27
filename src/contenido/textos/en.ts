@@ -223,6 +223,79 @@ export const en: Textos = {
     fallo: 'It could not be sent. Your message is still here: try again or send it on WhatsApp.',
     continuar: 'Send it on WhatsApp',
   },
+  privacidad: {
+    enlace: 'Privacy notice',
+    titulo: 'Privacy notice',
+    descripcion: 'What happens to the data you send through the form on this site.',
+    fecha: 'Last updated: December 27, 2026.',
+    domicilioPendiente: 'address to be confirmed',
+    corto:
+      'David Hernández, located in {domicilio}, uses your name, email, phone and message only to reply to you. They are not used for advertising or sold. To limit their use, message him on WhatsApp.',
+    completo: 'Read the full privacy notice.',
+    volver: 'Back to the home page',
+    whatsapp: 'Message David on WhatsApp',
+    mensaje: 'Hi David, I would like to make a request about my personal data.',
+    apartados: {
+      responsable: {
+        titulo: 'Who is responsible for your data',
+        parrafos: [
+          'David Hernández, located in {domicilio}, is responsible for the personal data you send through the form on this site.',
+        ],
+      },
+      datos: {
+        titulo: 'What data is collected',
+        parrafos: [
+          'Your name, your email address, your phone number if you choose to give it, the experience you are interested in and whatever you write in the message.',
+          'No sensitive data is requested: please leave out medical information.',
+        ],
+      },
+      finalidad: {
+        titulo: 'What it is used for',
+        parrafos: [
+          'Only to reply to your request. There is no additional purpose: it is not used for advertising or sold.',
+        ],
+      },
+      destinatarios: {
+        titulo: 'Who receives it',
+        parrafos: [
+          'David and, while the site is being tested, the person who manages it.',
+          'Resend delivers the email and Vercel hosts the site. They act as processors and their servers are outside Mexico.',
+        ],
+      },
+      plazo: {
+        titulo: 'How long it is kept',
+        parrafos: [
+          'The site does not keep a copy. The message stays in email while your request is handled.',
+        ],
+      },
+      derechos: {
+        titulo: 'How to exercise your rights',
+        parrafos: [
+          'You can limit the use of your data, withdraw your consent or exercise your rights of access, rectification, cancellation and objection.',
+          'Ask by WhatsApp or by email, using the contact form on this site.',
+          'Your request must give your name and how to reach you, which data it concerns and which right you want to exercise, with a document that proves your identity. You can send the document by WhatsApp or by replying to the email you receive.',
+          'You will get an answer within 20 days and, if it applies, it is carried out within the following 15 days. It is free.',
+        ],
+      },
+      autoridad: {
+        titulo: 'Which authority to contact',
+        parrafos: [
+          'If you believe your right to personal data protection was not respected, you can go to Mexico’s Secretaría Anticorrupción y Buen Gobierno.',
+        ],
+      },
+      terceros: {
+        titulo: 'Videos, cookies and analytics',
+        parrafos: [
+          'Instagram receives data about your visit only if you play one of its videos.',
+          'This site uses no cookies of its own and no analytics.',
+        ],
+      },
+      cambios: {
+        titulo: 'Changes to this notice',
+        parrafos: ['Changes are published on this page with their update date.'],
+      },
+    },
+  },
   preguntas: {
     titulo: 'Before you get in the water',
     lista: {

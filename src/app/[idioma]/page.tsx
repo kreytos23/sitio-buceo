@@ -47,7 +47,7 @@ export default async function Pagina({ params }: { params: Promise<{ idioma: str
         <Tramo desde="resenas" hasta="preguntas" />
         <Preguntas t={t} />
         <Tramo desde="preguntas" hasta="contacto" />
-        <Contacto t={t} />
+        <Contacto t={t} idioma={idioma} />
       </main>
       <Profundimetro
         etiqueta={t.comun.profundimetro}

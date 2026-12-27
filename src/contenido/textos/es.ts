@@ -217,6 +217,79 @@ export const es = {
     fallo: 'No se pudo enviar. Tu mensaje sigue aquí: inténtalo de nuevo o mándalo por WhatsApp.',
     continuar: 'Mandarlo por WhatsApp',
   },
+  privacidad: {
+    enlace: 'Aviso de privacidad',
+    titulo: 'Aviso de privacidad',
+    descripcion: 'Qué pasa con los datos que envías por el formulario de este sitio.',
+    fecha: 'Última actualización: 27 de diciembre de 2026.',
+    domicilioPendiente: 'domicilio por confirmar',
+    corto:
+      'David Hernández, con domicilio en {domicilio}, usa tu nombre, correo, teléfono y mensaje solo para responderte. No los usa para publicidad ni los vende. Para limitar su uso, escríbele por WhatsApp.',
+    completo: 'Consulta el aviso de privacidad completo.',
+    volver: 'Volver a la portada',
+    whatsapp: 'Escribir a David por WhatsApp',
+    mensaje: 'Hola David, quiero hacer una solicitud sobre mis datos personales.',
+    apartados: {
+      responsable: {
+        titulo: 'Quién responde por tus datos',
+        parrafos: [
+          'David Hernández, con domicilio en {domicilio}, es responsable de los datos personales que envías con el formulario de este sitio.',
+        ],
+      },
+      datos: {
+        titulo: 'Qué datos se recaban',
+        parrafos: [
+          'Tu nombre, tu correo electrónico, tu teléfono si decides darlo, la experiencia que te interesa y lo que escribas en el mensaje.',
+          'No se piden datos sensibles: no incluyas información médica.',
+        ],
+      },
+      finalidad: {
+        titulo: 'Para qué se usan',
+        parrafos: [
+          'Solo para responder tu solicitud. No hay ninguna finalidad adicional: no se usan para publicidad ni se venden.',
+        ],
+      },
+      destinatarios: {
+        titulo: 'Quién los recibe',
+        parrafos: [
+          'David y, mientras el sitio está en pruebas, la persona que lo administra.',
+          'Resend entrega el correo y Vercel aloja el sitio. Actúan como encargados y sus servidores están fuera de México.',
+        ],
+      },
+      plazo: {
+        titulo: 'Cuánto tiempo se guardan',
+        parrafos: [
+          'El sitio no guarda copia. El mensaje queda en el correo mientras se atiende tu solicitud.',
+        ],
+      },
+      derechos: {
+        titulo: 'Cómo ejercer tus derechos',
+        parrafos: [
+          'Puedes limitar el uso de tus datos, revocar tu consentimiento o ejercer tus derechos de acceso, rectificación, cancelación y oposición.',
+          'Pídelo por WhatsApp o por correo, con el formulario de contacto de este sitio.',
+          'Tu solicitud debe decir tu nombre y cómo contactarte, qué datos son y qué derecho quieres ejercer, con un documento que acredite tu identidad. Puedes mandar el documento por WhatsApp o al responder el correo que recibas.',
+          'Recibirás respuesta en un máximo de 20 días y, si procede, se cumple en los 15 días siguientes. No tiene costo.',
+        ],
+      },
+      autoridad: {
+        titulo: 'A qué autoridad acudir',
+        parrafos: [
+          'Si consideras que no se respetó tu derecho a la protección de datos personales, puedes acudir a la Secretaría Anticorrupción y Buen Gobierno.',
+        ],
+      },
+      terceros: {
+        titulo: 'Videos, cookies y analítica',
+        parrafos: [
+          'Instagram recibe datos de tu visita solo si reproduces uno de sus videos.',
+          'Este sitio no usa cookies propias ni analítica.',
+        ],
+      },
+      cambios: {
+        titulo: 'Cambios a este aviso',
+        parrafos: ['Los cambios se publican en esta página con su fecha de actualización.'],
+      },
+    },
+  },
   preguntas: {
     titulo: 'Antes de entrar al agua',
     lista: {

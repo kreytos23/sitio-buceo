@@ -2,12 +2,15 @@ import { Formulario } from '@/contacto/Formulario';
 import { INTERESES } from '@/contacto/intereses';
 import { marca } from '@/contenido';
 import type { Textos } from '@/contenido/textos';
+import type { Idioma } from '@/dominio/idioma';
 import { enlaceWhatsApp } from '@/dominio/whatsapp';
 import { Titulo } from '@/movimiento/Titulo';
+import { AvisoCorto } from './AvisoCorto';
 import { Estrato } from './Estrato';
+import { Pie } from './Pie';
 
 /** De vuelta en la superficie: WhatsApp es el camino directo; el formulario, el segundo. */
-export function Contacto({ t }: { t: Textos }) {
+export function Contacto({ t, idioma }: { t: Textos; idioma: Idioma }) {
   return (
     <Estrato id="contacto" className="contacto">
       <div className="contenedor contacto-rejilla">
@@ -25,8 +28,11 @@ export function Contacto({ t }: { t: Textos }) {
             nombre: id === 'nose' ? t.contacto.nose : t.experiencias.lista[id].nombre,
           }))}
           telefono={marca.telefono.valor}
-        />
+        >
+          <AvisoCorto t={t} idioma={idioma} />
+        </Formulario>
       </div>
+      <Pie t={t} idioma={idioma} />
     </Estrato>
   );
 }
