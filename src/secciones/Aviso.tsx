@@ -9,7 +9,7 @@ type Props = {
   idioma: Idioma;
   titulo: string;
   texto: string;
-  /** La acción principal; debajo siempre quedan las dos salidas. */
+  /** La acción principal. */
   children: ReactNode;
   /** Las salidas que la acción principal no cubre. */
   salidas: ('portada' | 'whatsapp')[];
@@ -24,7 +24,6 @@ export function Aviso({ idioma, titulo, texto, children, salidas }: Props) {
   };
   return (
     <main id="contenido" className="pantalla-aviso">
-      <title>{`${titulo} | ${persona}`}</title>
       <Estrato id="superficie">
         <div className="contenedor">
           <p className="firma">{persona}</p>

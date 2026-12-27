@@ -15,7 +15,8 @@ it.each([
   parametros.idioma = idioma;
   const html = renderToStaticMarkup(createElement(GlobalError, { retry: () => {} }));
   expect(html).toContain(`<html lang="${lang}"`);
-  expect(html).toContain(titulo);
+  expect(html).toContain(`<title>${titulo} | David Hernández</title>`);
+  expect(html).toContain(`>${titulo}</h1>`);
   expect(html).toContain(`>${boton}</button>`);
   expect(html).toContain('https://wa.me/');
 });

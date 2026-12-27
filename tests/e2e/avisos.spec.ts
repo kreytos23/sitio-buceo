@@ -121,3 +121,10 @@ test('las pantallas de error no llevan al navegador los datos por confirmar', ()
   const porConfirmar = [marca.domicilio.valor, marca.negocio.valor];
   expect(archivos.filter((a) => porConfirmar.some((d) => readFileSync(a, 'utf8').includes(d)))).toEqual([]);
 });
+
+test('la 404 lleva un solo título', async ({ request }) => {
+  const html = await (await request.get('/es/no-hay-tal')).text();
+  expect(html.match(/<title>[^<]*<\/title>/g)).toEqual([
+    '<title>Esta página no existe | David Hernández</title>',
+  ]);
+});

@@ -1,6 +1,8 @@
 'use client';
 
 import { useParams } from 'next/navigation';
+import { persona } from '@/contenido/marca';
+import { avisos } from '@/contenido/textos/avisos';
 import { esIdioma } from '@/dominio/idioma';
 import { Fallo } from '@/secciones/Fallo';
 import './globals.css';
@@ -11,6 +13,10 @@ export default function GlobalError({ retry }: { retry: () => void }) {
   const idioma = esIdioma(valor) ? valor : 'es';
   return (
     <html lang={idioma}>
+      {/* Aquí Next no pone los metadatos. */}
+      <head>
+        <title>{`${avisos[idioma].fallo.titulo} | ${persona}`}</title>
+      </head>
       <body>
         <Fallo idioma={idioma} reintentar={retry} />
       </body>
