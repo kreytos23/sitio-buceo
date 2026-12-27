@@ -37,7 +37,7 @@ export const es = {
     lista: {
       safari: {
         nombre: 'Safari marino',
-        texto: 'Días de lancha en mar abierto buscando delfines, lobos marinos, mobulas y ballenas.',
+        texto: 'Días de lancha en mar abierto buscando delfines, lobos marinos, móbulas y ballenas.',
       },
       buceo: {
         nombre: 'Buceo',
@@ -52,7 +52,7 @@ export const es = {
     },
   },
   destinos: {
-    titulo: 'Del Pacífico al Caribe',
+    titulo: 'De Zihuatanejo a Baja California Sur',
     lista: {
       zihuatanejo: { nombre: 'Zihuatanejo', texto: 'La base de David: cursos, buceo y ballenas.' },
       'cabo-pulmo': {

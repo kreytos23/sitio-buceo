@@ -48,12 +48,12 @@ export const en: Textos = {
       apnea: { nombre: 'Freediving', texto: 'One breath. No tank, no noise.' },
       nocturno: {
         nombre: 'Night diving',
-        texto: 'The same reef with a different crowd, by the light of your torch.',
+        texto: 'The same reef with a different crowd, lit by your dive light.',
       },
     },
   },
   destinos: {
-    titulo: 'From the Pacific to the Caribbean',
+    titulo: 'From Zihuatanejo to Baja California Sur',
     lista: {
       zihuatanejo: { nombre: 'Zihuatanejo', texto: 'Home base for courses, diving and whales.' },
       'cabo-pulmo': {
@@ -74,6 +74,6 @@ export const en: Textos = {
     safari: 'A pod of dolphins chasing a school of fish',
     buceo: 'Spotted eagle ray gliding over pale sand',
     apnea: 'Sea lion rolling upside down in front of the camera',
-    nocturno: 'Blue-spotted fish lit by a torch at night',
+    nocturno: 'Blue-spotted fish lit by a dive light at night',
   },
 };
