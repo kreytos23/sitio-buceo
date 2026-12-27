@@ -19,6 +19,7 @@ const deReel = (archivo: string, reel: string): Foto => ({
   estado: 'ejemplo',
 });
 
+/** Lo que dicen los textos de cada foto sale de la publicación de David: lugar, animal y qué hacía. */
 export const fotos = {
   portada: deReel('portada', 'DgbQlJiuDwB'),
   safari: deReel('safari', 'DgqrDIWBz9i'),

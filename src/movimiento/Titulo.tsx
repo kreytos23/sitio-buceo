@@ -10,6 +10,9 @@ gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
 type Props = { como?: 'h1' | 'h2'; className?: string; children: string };
 
+/** El traductor del navegador envuelve el texto en etiquetas: ese título ya no se parte, solo se muestra. */
+const esTextoSolo = ({ childNodes: [unico, ...otros] }: Node) => unico instanceof Text && otros.length === 0;
+
 /** Separar las letras apaga el kerning («Va» se abre y el título se ensancha): se mide antes y se repone. */
 function partir(titulo: HTMLElement): SplitText {
   const rango = document.createRange();
@@ -41,24 +44,34 @@ export function Titulo({ como: Etiqueta = 'h2', className, children }: Props) {
   useGSAP(() => {
     gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', (_, contextSafe) => {
       const titulo = ref.current!;
+      let vigente = true;
 
       if (titulo.getBoundingClientRect().top < innerHeight) {
         // Ya se está leyendo: le pasa una ola por debajo. Empieza en su sitio para no parpadear.
-        const partido = partir(titulo);
-        gsap.to(partido.chars, {
-          keyframes: { yPercent: [0, -14, 5, 0], rotation: [0, -4, 2, 0], easeEach: 'sine.inOut' },
-          duration: 1.5,
-          stagger: { amount: 0.6 },
-          onComplete: () => partido.revert(),
+        const mecer = contextSafe!(() => {
+          if (!vigente || !esTextoSolo(titulo)) return;
+          const partido = partir(titulo);
+          gsap.to(partido.chars, {
+            keyframes: { yPercent: [0, -14, 5, 0], rotation: [0, -4, 2, 0], easeEach: 'sine.inOut' },
+            duration: 1.5,
+            stagger: { amount: 0.6 },
+            onComplete: () => partido.revert(),
+          });
         });
-        return;
+        // Si la letra llegara con el título ya partido, cada pieza saltaría por su cuenta.
+        void document.fonts.ready.then(() => mecer());
+        return () => {
+          vigente = false;
+        };
       }
 
       // Aún no se ve: espera entero y, al llegar, sube y se asienta cada letra a su altura, como con corriente.
       gsap.set(titulo, { opacity: 0 });
       const asentar = contextSafe!(() => {
-        const partido = partir(titulo);
+        // Primero se ve: si algo falla al partirlo, el título no se queda oculto.
         gsap.set(titulo, { opacity: 1 });
+        if (!esTextoSolo(titulo)) return;
+        const partido = partir(titulo);
         gsap.from(partido.chars, {
           yPercent: (i) => 30 + 20 * Math.sin(i * 0.9),
           rotation: (i) => 6 * Math.sin(i * 0.7),

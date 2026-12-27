@@ -190,6 +190,52 @@ test('el título de más abajo espera entero y se asienta al llegar', async ({ p
   await expect(titulo.locator('.letra')).toHaveCount(0);
 });
 
+test('un título traducido por el navegador se ve al llegar', async ({ page }) => {
+  const errores: string[] = [];
+  page.on('pageerror', (e) => errores.push(e.message));
+  await page.goto('/en');
+  const titulo = page.locator('#destinos h2');
+  await expect(titulo).toHaveCSS('opacity', '0');
+  // Así deja el texto el traductor de Chrome.
+  await titulo.evaluate((h2) => (h2.innerHTML = '<font><font>Wohin möchtest du?</font></font>'));
+  await centrar(page, '#destinos');
+  await expect(titulo).toHaveCSS('opacity', '1');
+  await expect(titulo).toHaveText('Wohin möchtest du?');
+  expect(errores).toEqual([]);
+});
+
+test('al imprimir se leen también los títulos a los que no se ha llegado', async ({ page }) => {
+  await page.goto('/es');
+  const titulo = page.locator('#destinos h2');
+  await expect(titulo).toHaveCSS('opacity', '0');
+  await page.emulateMedia({ media: 'print' });
+  await expect(titulo).toHaveCSS('opacity', '1');
+});
+
+test('si la letra tarda en llegar, la página casi no se mueve', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.route('**/*.woff2', async (ruta) => {
+    await new Promise((listo) => setTimeout(listo, 1500));
+    await ruta.continue();
+  });
+  await page.addInitScript(() => {
+    const cuenta = { saltos: 0 };
+    Object.assign(window, { cuenta });
+    new PerformanceObserver((lista) => {
+      for (const salto of lista.getEntries()) cuenta.saltos += (salto as unknown as { value: number }).value;
+    }).observe({ type: 'layout-shift', buffered: true });
+  });
+  await page.goto('/es');
+  await page.evaluate(() => document.fonts.ready);
+  // El título ya se partió, se movió y volvió a ser texto.
+  await expect(page.locator('h1 .letra').first()).toBeAttached();
+  await expect(page.locator('h1 .letra')).toHaveCount(0);
+  const saltos = await page.evaluate(
+    () => (window as unknown as { cuenta: { saltos: number } }).cuenta.saltos,
+  );
+  expect(saltos).toBeLessThan(0.1);
+});
+
 test('partir el título no le cambia el ancho', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.emulateMedia({ reducedMotion: 'reduce' });

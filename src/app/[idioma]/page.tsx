@@ -3,13 +3,13 @@ import { temporadas } from '@/contenido';
 import { textos } from '@/contenido/textos';
 import { esIdioma } from '@/dominio/idioma';
 import { elegirCampana, hoyEnMexico } from '@/dominio/temporadas';
+import { Profundimetro } from '@/movimiento/Profundimetro';
 import { Destinos } from '@/secciones/Destinos';
 import { Encabezado } from '@/secciones/Encabezado';
 import { Tramo } from '@/secciones/Estrato';
 import { Experiencias } from '@/secciones/Experiencias';
 import { SECCIONES, type Seccion } from '@/secciones/estratos';
 import { LineaDeAgua, Portada } from '@/secciones/Portada';
-import { Profundimetro } from '@/secciones/Profundimetro';
 
 // La campaña depende de la fecha: se regenera cada hora.
 export const revalidate = 3600;
@@ -20,7 +20,7 @@ export default async function Pagina({ params }: { params: Promise<{ idioma: str
   const { idioma } = await params;
   if (!esIdioma(idioma)) notFound();
   const t = textos[idioma];
-  const hoy = process.env.SITIO_FECHA_PRUEBA ?? hoyEnMexico(new Date());
+  const hoy = process.env.SITIO_FECHA_PRUEBA || hoyEnMexico(new Date());
 
   return (
     <>

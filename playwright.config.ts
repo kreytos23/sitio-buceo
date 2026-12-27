@@ -4,6 +4,7 @@ const puerto = 3200;
 
 export default defineConfig({
   testDir: 'tests/e2e',
+  forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
   use: { baseURL: `http://localhost:${puerto}`, trace: 'retain-on-failure' },

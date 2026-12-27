@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process';
 import { afterEach, expect, it, vi } from 'vitest';
 import { erroresDeLanzamiento, esPublico, sinConfirmar } from '@/dominio/lanzamiento';
 
@@ -39,4 +40,12 @@ it.each([
 
 it('impide lanzar con una fecha de prueba', () => {
   expect(erroresDeLanzamiento({}, '2027-01-15')).toEqual(['SITIO_FECHA_PRUEBA está definida (2027-01-15)']);
+});
+
+it('la compilación para publicar pasa por el candado', { timeout: 60_000 }, () => {
+  // La fecha de prueba nunca se puede publicar: sirve aunque un día todo el contenido esté confirmado.
+  const env = { ...process.env, SITIO_PUBLICO: 'si', SITIO_FECHA_PRUEBA: '2027-01-15' };
+  const { status, stderr } = spawnSync('pnpm build', { env, shell: true, encoding: 'utf8' });
+  expect(stderr).toContain('No se puede lanzar');
+  expect(status).not.toBe(0);
 });

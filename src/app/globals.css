@@ -186,6 +186,19 @@
     background: linear-gradient(transparent, var(--hondo));
   }
 
+  /* Sigue en el color donde se apaga la foto: fondo liso para que el texto contraste. */
+  .pie-foto {
+    background: var(--hondo);
+    color: var(--texto);
+  }
+
+  .pie-foto .contenedor {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 1.25rem;
+  }
+
   .salidas {
     display: grid;
     gap: 3rem;
@@ -410,6 +423,13 @@
   .profundimetro a[aria-current='true'] {
     background: var(--espuma);
     color: var(--hondura);
+  }
+
+  /* En papel no hay desplazamiento que los haga aparecer. */
+  @media print {
+    .titulo {
+      opacity: 1 !important;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

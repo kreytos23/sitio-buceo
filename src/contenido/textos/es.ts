@@ -1,7 +1,7 @@
 /** Le habla de tú al visitante, sobre lo que puede vivir. Hechos concretos, sin cifras ni frases de folleto. */
 export const es = {
   meta: {
-    titulo: 'Buceo y safaris marinos con David Hernández | Zihuatanejo y Baja California Sur',
+    titulo: 'Buceo en Zihuatanejo y Baja California Sur | David Hernández',
     descripcion:
       'Cursos de buceo PADI y salidas para ver ballenas en Zihuatanejo, y safaris marinos en Baja California Sur, con el instructor David Hernández.',
   },
@@ -17,8 +17,9 @@ export const es = {
     seccion: 'Superficie',
     activa: 'Temporada abierta',
     proxima: 'Próxima temporada',
-    videos: 'Ver videos',
+    videos: 'Videos en TikTok',
     resenas: 'Reseñas en Google',
+    foto: 'Ballena jorobada en Baja California Sur',
   },
   general: {
     titulo: 'Bucea en el Pacífico mexicano',
@@ -65,7 +66,7 @@ export const es = {
     lista: {
       zihuatanejo: {
         nombre: 'Zihuatanejo',
-        texto: 'Toma aquí tu curso PADI. De diciembre a marzo también hay salidas para ver ballenas.',
+        texto: 'Toma aquí tu curso PADI y, en temporada, sal a ver ballenas.',
       },
       'cabo-pulmo': {
         nombre: 'Cabo Pulmo',
@@ -73,7 +74,7 @@ export const es = {
       },
       'bahia-magdalena': {
         nombre: 'Bahía Magdalena',
-        texto: 'Vive la corrida de la sardina en un safari marino.',
+        texto: 'Sal de safari marino durante la corrida de la sardina.',
       },
       revillagigedo: { nombre: 'Revillagigedo', texto: 'Islas en mar abierto, lejos de la costa.' },
       michoacan: { nombre: 'Michoacán', texto: 'Costa abierta al Pacífico.' },

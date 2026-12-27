@@ -6,6 +6,11 @@ const configuracion = [
   ...nextTs,
   { rules: { 'react/no-danger': 'error' } },
   {
+    files: ['src/**'],
+    ignores: ['src/movimiento/**'],
+    rules: { 'no-restricted-imports': ['error', { patterns: ['gsap', 'gsap/*', '@gsap/*'] }] },
+  },
+  {
     ignores: [
       '.next/**',
       'playwright-report/**',

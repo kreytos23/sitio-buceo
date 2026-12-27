@@ -2,7 +2,7 @@ import type { Textos } from './es';
 
 export const en: Textos = {
   meta: {
-    titulo: 'Diving and ocean safaris with David Hernández | Zihuatanejo and Baja California Sur',
+    titulo: 'Dive Zihuatanejo and Baja California Sur | David Hernández',
     descripcion:
       'PADI diving courses and whale trips in Zihuatanejo, and ocean safaris in Baja California Sur, with instructor David Hernández.',
   },
@@ -16,10 +16,11 @@ export const en: Textos = {
   },
   portada: {
     seccion: 'Surface',
-    activa: 'Season open',
+    activa: 'In season now',
     proxima: 'Next season',
-    videos: 'Watch videos',
+    videos: 'Videos on TikTok',
     resenas: 'Google reviews',
+    foto: 'Humpback whale in Baja California Sur',
   },
   general: {
     titulo: 'Dive the Mexican Pacific',
@@ -66,7 +67,7 @@ export const en: Textos = {
     lista: {
       zihuatanejo: {
         nombre: 'Zihuatanejo',
-        texto: 'Take your PADI course here. From December to March there are also trips to see whales.',
+        texto: 'Take your PADI course here and, in season, go out to see whales.',
       },
       'cabo-pulmo': {
         nombre: 'Cabo Pulmo',
@@ -74,7 +75,7 @@ export const en: Textos = {
       },
       'bahia-magdalena': {
         nombre: 'Magdalena Bay',
-        texto: 'Experience the sardine run on an ocean safari.',
+        texto: 'Join an ocean safari during the sardine run.',
       },
       revillagigedo: { nombre: 'Revillagigedo', texto: 'Islands in open water, far from the coast.' },
       michoacan: { nombre: 'Michoacán', texto: 'Open Pacific coast.' },

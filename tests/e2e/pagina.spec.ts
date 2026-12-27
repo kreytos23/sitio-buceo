@@ -121,6 +121,15 @@ test('cada foto carga y tiene texto alternativo', async ({ page }) => {
   }
 });
 
+test('la foto de portada dice dónde se tomó y lleva a su video', async ({ page }) => {
+  await page.goto('/es');
+  await expect(page.getByText('Ballena jorobada en Baja California Sur')).toBeVisible();
+  await expect(page.getByRole('link', { name: /^Ver el video: Ballena jorobada/ })).toHaveAttribute(
+    'href',
+    /^https:\/\/www\.instagram\.com\/reel\/[\w-]+\/$/,
+  );
+});
+
 test('cada experiencia lleva al video de donde salió su foto', async ({ page }) => {
   await page.goto('/es');
   const videos = page.locator('#experiencias').getByRole('link', { name: /^Ver el video: / });

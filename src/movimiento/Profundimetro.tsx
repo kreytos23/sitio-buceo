@@ -5,7 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useEffect, useRef, useState } from 'react';
 import type { Idioma } from '@/dominio/idioma';
 import { metrosEn, type Punto } from '@/dominio/profundidad';
-import { SelectorIdioma } from './SelectorIdioma';
+import { SelectorIdioma } from '@/secciones/SelectorIdioma';
 
 gsap.registerPlugin(ScrollTrigger);
 
