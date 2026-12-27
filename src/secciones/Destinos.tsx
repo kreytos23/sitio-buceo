@@ -28,14 +28,17 @@ export function Destinos({ t, idioma }: { t: Textos; idioma: Idioma }) {
                   <h3>{nombre}</h3>
                   {!confirmado && <p className="etiqueta">{t.destinos.porConfirmar}</p>}
                   <p>{texto}</p>
-                  <p className="temporada-destino">
-                    {temporada
-                      ? t.destinos.ballenas.replace(
-                          '{rango}',
-                          formatearRango(temporada.inicio, temporada.fin, idioma),
-                        )
-                      : t.destinos.fechas}
-                  </p>
+                  {/* Un destino por confirmar ya lo dice su etiqueta: sus fechas no se anuncian aparte. */}
+                  {confirmado && (
+                    <p className="temporada-destino">
+                      {temporada
+                        ? t.destinos.ballenas.replace(
+                            '{rango}',
+                            formatearRango(temporada.inicio, temporada.fin, idioma),
+                          )
+                        : t.destinos.fechas}
+                    </p>
+                  )}
                   <div className="acciones">
                     <Preguntar nombre={nombre} mensaje={mensaje.replace('{hacia}', hacia)} t={t} />
                     {id === 'zihuatanejo' && (

@@ -83,7 +83,10 @@ for (const idioma of ['es', 'en'] as const) {
 
       const pendiente = PENDIENTES.includes(id);
       await expect(ficha.getByText(caso.pendiente)).toHaveCount(pendiente ? 1 : 0);
-      await expect(ficha.getByText(id === 'zihuatanejo' ? caso.ballenas : caso.fechas)).toBeVisible();
+      const temporada = id === 'zihuatanejo' ? caso.ballenas : pendiente ? caso.pendiente : caso.fechas;
+      await expect(ficha.getByText(temporada)).toBeVisible();
+      // Un destino por confirmar no repite que sus fechas también lo están.
+      if (pendiente) await expect(ficha.getByText(caso.fechas)).toHaveCount(0);
 
       const enlace = ficha.getByRole('link', { name: `${caso.preguntar}: ${titulo}`, exact: true });
       const url = new URL((await enlace.getAttribute('href')) ?? '');
@@ -96,7 +99,7 @@ for (const idioma of ['es', 'en'] as const) {
 
       // El lector de pantalla oye la ficha junto con el destino.
       await expect(page.getByRole('radio', { name: titulo })).toHaveAccessibleDescription(
-        new RegExp(id === 'zihuatanejo' ? caso.ballenas : caso.fechas),
+        new RegExp(temporada),
       );
     }
   });
