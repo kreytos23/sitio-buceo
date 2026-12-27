@@ -12,6 +12,9 @@ export const en: Textos = {
     porConfirmar: 'To be confirmed',
     whatsapp: 'Book on WhatsApp',
     video: 'Watch the video',
+    preguntar: 'Ask on WhatsApp',
+    precioEjemplo: 'Sample price',
+    fuente: 'Source',
     profundimetro: 'Depth and sections',
   },
   portada: {
@@ -44,21 +47,29 @@ export const en: Textos = {
         nombre: 'Ocean safari',
         texto:
           'Head out to open water in search of dolphins, sea lions and whales. These dolphins were hunting in Magdalena Bay.',
+        mensaje:
+          "Hi David, I saw your website and I'm interested in an ocean safari. What dates and prices do you have?",
       },
       buceo: {
         nombre: 'Scuba diving',
         texto:
           'Get your PADI certification or, if you already dive, explore Zihuatanejo with an instructor. This eagle ray appeared in the middle of a course.',
+        mensaje:
+          "Hi David, I saw your website and I'd like to dive in Zihuatanejo. What dates and prices do you have?",
       },
       apnea: {
         nombre: 'Freediving',
         texto:
           'Dive without a tank, on a single breath. In Magdalena Bay, the sea lions tend to pose for the camera.',
+        mensaje:
+          "Hi David, I saw your website and I'm interested in freediving. What dates and prices do you have?",
       },
       nocturno: {
         nombre: 'Night diving',
         texto:
           'Take a dive light and see the reef at night, when other animals come out. This fish was filmed in Zihuatanejo.',
+        mensaje:
+          "Hi David, I saw your website and I'm interested in a night dive. What dates and prices do you have?",
       },
     },
   },
@@ -81,6 +92,94 @@ export const en: Textos = {
       michoacan: { nombre: 'Michoacán', texto: 'Open Pacific coast.' },
       caribe: { nombre: 'Mexican Caribbean', texto: 'Warm, clear water.' },
     },
+  },
+  cursos: {
+    titulo: 'Learn to dive in Zihuatanejo',
+    texto: 'Each PADI certification lets you go a little deeper.',
+    hasta: { antes: 'Up to', despues: 'm' },
+    edad: { antes: 'Ages', despues: 'and up' },
+    notaProfundidad: 'PADI maximum depth for ages 15 and up.',
+    notaEjemplo: 'Sample courses and prices: David will confirm the list.',
+    lista: {
+      bautizo: {
+        nombre: 'Discover Scuba Diving',
+        texto: 'Take your first breaths underwater next to an instructor. It is not a certification.',
+        mensaje:
+          "Hi David, I saw your website and I'd like details about the Discover Scuba Diving experience in Zihuatanejo. What dates are available?",
+      },
+      'open-water': {
+        nombre: 'Open Water Diver',
+        texto: 'Your first certification. When you finish, you can dive with a certified buddy.',
+        mensaje:
+          "Hi David, I saw your website and I'd like details about the Open Water Diver course in Zihuatanejo. What dates are available?",
+      },
+      advanced: {
+        nombre: 'Advanced Open Water',
+        texto: 'For Open Water divers who want to go deeper, with practice in deep diving and navigation.',
+        mensaje:
+          "Hi David, I saw your website and I'd like details about the Advanced Open Water course in Zihuatanejo. What dates are available?",
+      },
+    },
+  },
+  seguridad: {
+    titulo: 'Dive with a PADI instructor',
+    texto:
+      'David Hernández teaches in Zihuatanejo and runs ocean safaris in Bahía Magdalena. In a PADI course, care starts before you touch the water.',
+    pasos: {
+      salud: {
+        titulo: 'Your health comes first',
+        texto:
+          "You fill in a medical questionnaire. Depending on your answers, you may need a doctor's approval.",
+      },
+      practica: {
+        titulo: 'Then, calm water',
+        texto: 'You practice every skill in a pool or in sheltered water before heading out to sea.',
+      },
+      limite: { titulo: 'Always, a limit', texto: 'Your certification sets how deep you can go.' },
+    },
+    instagram: 'Meet David on Instagram',
+    pendientes: {
+      instructor: 'instructor number',
+      seguro: 'insurance',
+      auxilios: 'first aid and oxygen on board',
+      grupos: 'group size',
+    },
+  },
+  resenas: {
+    titulo: 'What people say after a trip with David',
+    texto: 'The full reviews are on Google Maps, just as each person wrote them.',
+    enlace: 'Read the reviews on Google',
+  },
+  preguntas: {
+    titulo: 'Before you get in the water',
+    lista: {
+      empezar: {
+        pregunta: 'I have never dived. Can I start?',
+        respuesta:
+          'Yes. A Discover Scuba Diving experience requires no training or certification: you go down with an instructor and no deeper than 12 meters (40 feet). The minimum age is 10.',
+      },
+      nadar: {
+        pregunta: 'Do I need to know how to swim?',
+        respuesta:
+          'To become an Open Water Diver, yes. PADI asks you to swim 200 meters without stopping and float for 10 minutes.',
+      },
+      salud: {
+        pregunta: 'What if I have a medical condition?',
+        respuesta:
+          "Before the course you answer a health questionnaire. Depending on your answers, you may need a doctor's approval. You should not dive while pregnant.",
+      },
+      avion: {
+        pregunta: 'When can I fly after diving?',
+        respuesta:
+          'DAN, an organization dedicated to diver safety, recommends waiting at least 12 hours after a single dive and at least 18 if you did several.',
+      },
+      ballenas: {
+        pregunta: 'Am I sure to see whales?',
+        respuesta:
+          'No one can promise that: they are wild animals. The search is done from the boat, during their season.',
+      },
+    },
+    pendientes: { llevar: 'what to bring', clima: 'changes due to weather' },
   },
   fotos: {
     portada: 'Humpback whale swimming below the surface',

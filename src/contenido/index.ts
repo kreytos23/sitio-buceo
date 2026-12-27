@@ -1,5 +1,9 @@
+export { cursos } from './cursos';
 export { destinos } from './destinos';
 export { experiencias } from './experiencias';
 export { fotos } from './fotos';
 export { marca } from './marca';
+export { preguntas } from './preguntas';
+export { resenas } from './resenas';
+export { seguridad } from './seguridad';
 export { temporadas } from './temporadas';
