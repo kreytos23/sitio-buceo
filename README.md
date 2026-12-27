@@ -63,6 +63,8 @@ Vercel. `vercel.json` declara el framework y una visita diaria a `/es` y `/en` p
 
 Las cabeceras de seguridad están en `next.config.ts`. Si se añade un tercero (script, imagen, iframe o conexión), hay que declararlo ahí. Un archivo nuevo en `public/` fuera de `fotos/` se añade al `matcher` de `src/proxy.ts`. Hay pruebas para las dos cosas.
 
+El plan gratuito de Resend admite 100 correos al día: quien abuse del formulario puede agotarlos. Al crear el proyecto en Vercel, añadir en su firewall la única regla de límite que incluye el plan gratuito: método `POST`, por IP, 5 peticiones cada 10 minutos.
+
 ## Pendiente de David
 
 - Precios y lista de cursos (hoy son de ejemplo), y precios de las experiencias.
