@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { marca, temporadas } from '@/contenido';
 import { textos } from '@/contenido/textos';
@@ -17,9 +18,21 @@ import { LineaDeAgua, Portada } from '@/secciones/Portada';
 import { Preguntas } from '@/secciones/Preguntas';
 import { Resenas } from '@/secciones/Resenas';
 import { Seguridad } from '@/secciones/Seguridad';
+import { metadatos } from './metadatos';
 
 // La campaña depende de la fecha: se regenera cada hora.
 export const revalidate = 3600;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ idioma: string }>;
+}): Promise<Metadata> {
+  const { idioma } = await params;
+  if (!esIdioma(idioma)) return {};
+  const { titulo, descripcion } = textos[idioma].meta;
+  return metadatos(idioma, '', titulo, descripcion);
+}
 
 export default async function Pagina({ params }: { params: Promise<{ idioma: string }> }) {
   const { idioma } = await params;

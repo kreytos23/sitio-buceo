@@ -7,6 +7,7 @@ import { enlaceWhatsApp } from '@/dominio/whatsapp';
 import { ConDomicilio } from '@/secciones/ConDomicilio';
 import { Encabezado } from '@/secciones/Encabezado';
 import { Estrato } from '@/secciones/Estrato';
+import { metadatos } from '../metadatos';
 
 type Props = { params: Promise<{ idioma: string }> };
 
@@ -14,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { idioma } = await params;
   if (!esIdioma(idioma)) return {};
   const { titulo, descripcion } = textos[idioma].privacidad;
-  return { title: `${titulo} | ${marca.persona}`, description: descripcion };
+  return metadatos(idioma, '/privacidad', `${titulo} | ${marca.persona}`, descripcion);
 }
 
 /** El aviso de privacidad integral (LFPDPPP, art. 15). */

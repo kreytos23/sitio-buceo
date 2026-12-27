@@ -17,6 +17,8 @@ export default defineConfig({
     command: `pnpm build && pnpm start -p ${puerto}`,
     env: {
       SITIO_FECHA_PRUEBA: '2027-01-15',
+      // Las páginas se generan al compilar: con esto su dirección lleva el puerto de las pruebas.
+      PORT: String(puerto),
       // Valores inventados. El Resend falso se carga antes que Next: nada sale a la API real.
       RESEND_API_KEY: 're_inventada',
       CONTACTO_DESTINO: 'destino@example.com',

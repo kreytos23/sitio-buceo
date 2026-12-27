@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { textos } from '@/contenido/textos';
 import { esIdioma, IDIOMAS } from '@/dominio/idioma';
 import { esPublico } from '@/dominio/lanzamiento';
+import { urlBase } from '@/dominio/sitio';
 import '../globals.css';
 
 // El ancho variable es parte del concepto: los títulos se comprimen con la presión.
@@ -20,6 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!esIdioma(idioma)) return {};
   const { titulo, descripcion } = textos[idioma].meta;
   return {
+    metadataBase: new URL(urlBase()),
     title: titulo,
     description: descripcion,
     robots: esPublico() ? undefined : { index: false, follow: false },
