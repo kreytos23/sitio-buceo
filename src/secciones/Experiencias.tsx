@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { experiencias, fotos } from '@/contenido';
 import type { Textos } from '@/contenido/textos';
+import { Titulo } from '@/movimiento/Titulo';
 import { Estrato } from './Estrato';
 
 type Id = keyof Textos['experiencias']['lista'];
@@ -14,7 +15,7 @@ export function Experiencias({ t }: { t: Textos }) {
   return (
     <Estrato id="experiencias" metros={5}>
       <div className="contenedor">
-        <h2 className="titulo titulo-seccion">{t.experiencias.titulo}</h2>
+        <Titulo className="titulo titulo-seccion">{t.experiencias.titulo}</Titulo>
         <ul className="salidas">
           {experiencias.map(({ id }, i) => {
             const { nombre, texto } = t.experiencias.lista[id as Id];

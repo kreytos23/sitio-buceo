@@ -8,6 +8,8 @@
   html {
     background: #c9f2f1;
     -webkit-text-size-adjust: 100%;
+    /* Franja del profundímetro: un enlace enfocado con Tab no puede quedar debajo. */
+    scroll-padding-bottom: 5.5rem;
   }
 
   body {
@@ -270,6 +272,174 @@
 
     .rutas li:nth-child(3) {
       margin-inline-start: 32%;
+    }
+  }
+
+  .rayos,
+  .particulas {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* Más anchos que la foto: al mecerse no enseñan su orilla. */
+  .rayos {
+    inset: 0 -10%;
+    transform-origin: top;
+    background: repeating-linear-gradient(
+      102deg,
+      transparent 0 7%,
+      rgb(242 251 250 / 0.16) 10%,
+      transparent 14% 19%
+    );
+    mask-image: linear-gradient(#000, transparent 70%);
+  }
+
+  /* Se desvanecen antes del borde: ahí acaba el lienzo, no el agua. */
+  .particulas {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    mask-image: linear-gradient(#000 75%, transparent);
+  }
+
+  .profundimetro {
+    /* Vive fuera de los estratos: el anillo de foco usa su propio texto. */
+    --texto: #f2fbfa;
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 20;
+    color: var(--texto);
+  }
+
+  .profundimetro summary,
+  .profundimetro ul {
+    background: #03192d;
+    border: 1px solid #6fa3b5;
+    border-radius: 0.5rem;
+  }
+
+  .profundimetro summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /* Cabe «40 m»: el botón no cambia de tamaño al bajar. */
+    min-width: 6.5rem;
+    padding: 0.75rem 1rem;
+    font-size: 1.375rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    list-style: none;
+    cursor: pointer;
+    /* Por dentro: afuera el fondo cambia de claro a oscuro con la profundidad. */
+    outline-offset: -5px;
+  }
+
+  .profundimetro summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* Flecha hacia donde se abre el menú. */
+  .profundimetro summary::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    border: solid;
+    border-width: 2px 0 0 2px;
+    transform: translateY(25%) rotate(45deg);
+  }
+
+  .profundimetro details[open] summary::before {
+    transform: translateY(-25%) rotate(225deg);
+  }
+
+  .profundimetro summary:active {
+    transform: scale(0.97);
+  }
+
+  /* Flota sobre el botón, que así no se mueve al abrir. */
+  .profundimetro ul {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 0.5rem);
+    width: max-content;
+    max-width: min(18rem, 100vw - 2rem);
+    padding: 0.5rem;
+  }
+
+  .profundimetro a {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 0.5rem;
+    border-radius: 0.25rem;
+    /* Anillo por dentro y del color de su letra: el renglón actual es claro y los demás oscuros. */
+    --texto: currentColor;
+    outline-offset: -3px;
+  }
+
+  @media (hover: hover) {
+    .profundimetro a:hover {
+      background: rgb(242 251 250 / 0.12);
+    }
+  }
+
+  .profundimetro a[aria-current='true'] {
+    background: #f2fbfa;
+    color: #03192d;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .particulas {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .linea-agua {
+      animation: oleaje 14s linear infinite;
+    }
+
+    .rayos {
+      animation: luz 9s ease-in-out infinite alternate;
+    }
+
+    .profundimetro summary,
+    .profundimetro summary::before {
+      transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .profundimetro details[open] ul {
+      transform-origin: bottom right;
+      animation: subir 200ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+  }
+
+  /* Una onda completa mide 800 de 2400 unidades: un tercio del ancho enlaza sin salto. */
+  @keyframes oleaje {
+    to {
+      transform: translateX(-33.3333%);
+    }
+  }
+
+  @keyframes luz {
+    from {
+      opacity: 0.5;
+      transform: translateX(-3%) skewX(-3deg);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(3%) skewX(3deg);
+    }
+  }
+
+  @keyframes subir {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem) scale(0.97);
     }
   }
 }

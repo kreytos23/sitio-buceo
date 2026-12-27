@@ -5,6 +5,8 @@ import type { Textos } from '@/contenido/textos';
 import type { Idioma } from '@/dominio/idioma';
 import { formatearRango, type Campana } from '@/dominio/temporadas';
 import { enlaceWhatsApp } from '@/dominio/whatsapp';
+import { Particulas } from '@/movimiento/Particulas';
+import { Titulo } from '@/movimiento/Titulo';
 import { Estrato } from './Estrato';
 import { ESTRATOS } from './estratos';
 
@@ -23,7 +25,9 @@ export function Portada({ t, idioma, campana }: Props) {
             <span>{formatearRango(temporada.inicio, temporada.fin, idioma)}</span>
           </p>
         )}
-        <h1 className="titulo titulo-portada">{copia.titulo}</h1>
+        <Titulo como="h1" className="titulo titulo-portada">
+          {copia.titulo}
+        </Titulo>
         <p className="entrada">{copia.texto}</p>
         <a className="boton" href={enlaceWhatsApp(marca.telefono.valor, copia.mensaje)}>
           {t.comun.whatsapp}
@@ -64,6 +68,8 @@ export function LineaDeAgua({ t }: { t: Textos }) {
         preload
         className="foto-agua"
       />
+      <div className="rayos" aria-hidden="true" />
+      <Particulas />
     </div>
   );
 }

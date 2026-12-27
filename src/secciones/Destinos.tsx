@@ -1,5 +1,6 @@
 import { destinos } from '@/contenido';
 import type { Textos } from '@/contenido/textos';
+import { Titulo } from '@/movimiento/Titulo';
 import { Estrato } from './Estrato';
 
 type Id = keyof Textos['destinos']['lista'];
@@ -10,7 +11,7 @@ export function Destinos({ t }: { t: Textos }) {
   return (
     <Estrato id="destinos" metros={12}>
       <div className="contenedor">
-        <h2 className="titulo titulo-seccion">{t.destinos.titulo}</h2>
+        <Titulo className="titulo titulo-seccion">{t.destinos.titulo}</Titulo>
         <ul className="rutas">
           {confirmados.map(({ id }) => (
             <li key={id}>

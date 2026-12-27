@@ -3,6 +3,7 @@ import { temporadas } from '@/contenido';
 import { textos } from '@/contenido/textos';
 import { esIdioma } from '@/dominio/idioma';
 import { elegirCampana, hoyEnMexico } from '@/dominio/temporadas';
+import { Profundimetro } from '@/movimiento/Profundimetro';
 import { Destinos } from '@/secciones/Destinos';
 import { Encabezado } from '@/secciones/Encabezado';
 import { Tramo } from '@/secciones/Estrato';
@@ -28,6 +29,14 @@ export default async function Pagina({ params }: { params: Promise<{ idioma: str
         <Tramo desde={5} hasta={12} />
         <Destinos t={t} />
       </main>
+      <Profundimetro
+        etiqueta={t.comun.profundimetro}
+        paradas={[
+          { id: 'superficie', metros: 0, nombre: t.portada.seccion },
+          { id: 'experiencias', metros: 5, nombre: t.experiencias.titulo },
+          { id: 'destinos', metros: 12, nombre: t.destinos.titulo },
+        ]}
+      />
     </>
   );
 }
