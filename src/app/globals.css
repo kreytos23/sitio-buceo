@@ -283,6 +283,278 @@
     margin-top: clamp(2.5rem, 6vw, 4.5rem);
   }
 
+  /* La carta: en celular ilustra la lista; en pantalla ancha, es el selector. */
+  .atlas {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3rem);
+    margin-top: clamp(2rem, 5vw, 4rem);
+  }
+
+  .atlas > * {
+    min-width: 0;
+  }
+
+  .atlas .rutas {
+    margin-top: 0;
+  }
+
+  .carta {
+    position: relative;
+    /* `clip` y no `hidden`: enfocar un marcador no debe desplazar la carta por dentro. */
+    overflow: clip;
+    aspect-ratio: 1070 / 645;
+    border-radius: 0.5rem;
+  }
+
+  .carta-zoom {
+    position: absolute;
+    inset: 0;
+  }
+
+  .carta-mar {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .carta-mar use {
+    fill: none;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+
+  /* Las líneas finas entre tonos: las isóbatas de una carta. */
+  .isobata {
+    stroke: rgb(155 224 228 / 0.28);
+  }
+
+  .orilla {
+    stroke: rgb(201 242 241 / 0.7);
+    stroke-width: 3;
+  }
+
+  .tierra {
+    fill: #03233a;
+  }
+
+  .vecina {
+    fill: #052d48;
+  }
+
+  .carta-mar .islas {
+    fill: #03233a;
+    stroke: rgb(201 242 241 / 0.7);
+    stroke-width: 1.5;
+  }
+
+  .frontera {
+    fill: none;
+    stroke: rgb(201 242 241 / 0.4);
+    stroke-width: 1.5;
+    stroke-dasharray: 9 4 2 4;
+  }
+
+  .ruta {
+    fill: none;
+    stroke: #c9f2f1;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    opacity: 0.6;
+  }
+
+  /* En celular no hay marcador donde terminan: las pendientes no se trazan. */
+  .ruta-punteada {
+    display: none;
+    stroke-dasharray: 1 9;
+  }
+
+  .carta-nota {
+    margin-top: 0.75rem;
+    font-size: 0.8125rem;
+  }
+
+  .marcas {
+    display: none;
+  }
+
+  /* Un punto sin tamaño sobre la carta: el nombre se acomoda alrededor. */
+  .marca {
+    position: absolute;
+    width: 0;
+    height: 0;
+  }
+
+  .nombre {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    white-space: nowrap;
+    border-radius: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 650;
+    line-height: 1.2;
+    text-shadow:
+      0 0 3px #03233a,
+      0 0 6px #03233a;
+  }
+
+  /* El centro del punto cae a 11 px de las orillas del nombre: de ahí los -11 px. */
+  .punto {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+  }
+
+  .punto::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--texto);
+    border-radius: 50%;
+    background: var(--texto);
+    box-shadow: 0 0 0 2px #03233a;
+  }
+
+  .lado-abajo-derecha {
+    top: -11px;
+    left: -11px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .lado-abajo-derecha > :last-child {
+    margin-inline-start: 0.75rem;
+  }
+
+  /* El nombre a la altura del punto; el resto del área, hacia abajo. */
+  .lado-derecha {
+    top: -11px;
+    left: -11px;
+    align-items: flex-start;
+  }
+
+  .lado-derecha > :last-child {
+    margin-top: 0.125rem;
+  }
+
+  .lado-abajo {
+    top: -11px;
+    flex-direction: column;
+    transform: translateX(-50%);
+  }
+
+  .lado-arriba {
+    bottom: -11px;
+    flex-direction: column-reverse;
+    transform: translateX(-50%);
+  }
+
+  .lado-izquierda {
+    top: 0;
+    right: -11px;
+    flex-direction: row-reverse;
+    transform: translateY(-50%);
+  }
+
+  .temporada-destino {
+    font-weight: 650;
+  }
+
+  .rutas .etiqueta {
+    width: fit-content;
+  }
+
+  .rutas .por-confirmar h3 {
+    font-size: clamp(min(1.375rem, 7vw), 2.4vw, 1.75rem);
+  }
+
+  .rutas .acciones {
+    margin-top: 0.5rem;
+  }
+
+  @media (min-width: 64rem) {
+    /* La ficha al lado; con la letra muy grande baja sola en lugar de salirse. */
+    .atlas {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .atlas > :first-child {
+      flex: 2 1 30rem;
+    }
+
+    .atlas .rutas {
+      flex: 1 1 16rem;
+    }
+
+    .marcas,
+    .ruta-punteada {
+      display: block;
+    }
+
+    .rotulo {
+      display: none;
+    }
+
+    .marca {
+      transform: scale(calc(1 / var(--acercar)));
+    }
+
+    .nombre {
+      font-size: 0.875rem;
+    }
+
+    .marcas label {
+      cursor: pointer;
+    }
+
+    .marcas input:focus-visible + label {
+      outline: 3px solid var(--texto);
+      outline-offset: -2px;
+    }
+
+    /* Por confirmar: punto hueco. */
+    .sin-confirmar .punto::before {
+      background: #03233a;
+    }
+
+    /* El elegido cambia de forma y de tamaño, no solo de color. */
+    .marcas input:checked + label {
+      font-weight: 800;
+      text-decoration: underline 2px;
+      text-underline-offset: 0.3em;
+    }
+
+    .marcas input:checked + label .punto::before {
+      width: 14px;
+      height: 14px;
+      border-radius: 2px;
+      transform: rotate(45deg);
+    }
+
+    @supports selector(:has(*)) {
+      /* La regla que enseña la elegida la escribe Mapa.tsx. */
+      .atlas .rutas {
+        gap: 0;
+      }
+
+      .atlas .rutas > li {
+        display: none;
+      }
+
+      .rutas .por-confirmar h3,
+      .rutas h3 {
+        font-size: clamp(2rem, 3.4vw, 3.25rem);
+      }
+    }
+  }
+
   .bajo-titulo {
     margin-top: 1rem;
   }
@@ -496,6 +768,17 @@
     }
   }
 
+  /* Antes de que haya carta grande, los nombres bajan escalonados. */
+  @media (min-width: 48rem) and (max-width: 63.99rem) {
+    .rutas li:nth-child(3n + 2) {
+      margin-inline-start: 16%;
+    }
+
+    .rutas li:nth-child(3n) {
+      margin-inline-start: 32%;
+    }
+  }
+
   @media (min-width: 48rem) {
     .foto-agua {
       top: -61vw;
@@ -589,14 +872,6 @@
     .pasos li {
       grid-template-columns: 2fr 3fr;
       align-items: baseline;
-    }
-
-    .rutas li:nth-child(3n + 2) {
-      margin-inline-start: 16%;
-    }
-
-    .rutas li:nth-child(3n) {
-      margin-inline-start: 32%;
     }
   }
 

@@ -6,6 +6,9 @@ import type { Textos } from '@/contenido/textos';
  */
 export const VISTA = { x: -40, y: 0, ancho: 1070, alto: 645 };
 
+/** Cuánto se acerca la carta al elegir un destino. Los marcadores se escalan a la inversa. */
+export const ACERCAMIENTO = 1.14;
+
 /** El mar, del fondo a la costa. Cada franja es el trazo de la costa con un borde de ese ancho. */
 export const MAR = '#063a5c';
 export const FRANJAS = [
@@ -22,24 +25,27 @@ const tramo = (desde: string, hasta: string) => TIERRA.slice(TIERRA.indexOf(desd
 const NORTE = tramo('C622 245.8', 'Z');
 const SUR = tramo('C775.6 615.6', 'C893.9 492.9');
 
+/** Las dos fronteras, para trazarlas como en una carta. */
+export const FRONTERAS = [`M625.8 250${NORTE}`, `M773.1 616${SUR}`];
+
 /** Lo que sigue al norte y al sur, muy aproximado: sin ello México se lee como una isla. */
 export const VECINAS = [
-  `M625.8 250${NORTE}L-300 -40V-300H1400V60L960 112L834 129L685 136L613 188Z`,
-  `M773.1 616${SUR}L884 514L887 602L1000 604L1400 560V900H830Z`,
+  `${FRONTERAS[0]}L-300 -40V-300H1400V300H1120C1090 260 1070 220 1055 180C1040 135 1000 108 962 112C930 104 890 108 865 118C845 126 852 145 838 150C822 154 815 138 798 138C770 141 740 128 690 136C662 142 640 162 622 186C610 204 612 228 625.8 250Z`,
+  `${FRONTERAS[1]}C884 512 894 524 890 548C886 570 882 592 890 608C910 626 945 612 975 618C1012 624 1050 600 1100 610V900H830Z`,
 ];
 
 /** Islas Revillagigedo: tres puntos de tierra junto a su marcador. */
 export const ISLAS = [
-  { x: 224, y: 473, r: 5 },
-  { x: 196, y: 470, r: 3 },
-  { x: 232, y: 495, r: 3 },
+  { x: 236, y: 468, r: 5 },
+  { x: 188, y: 468, r: 3 },
+  { x: 204, y: 450, r: 3 },
 ];
 
 type Punto = {
   x: number;
   y: number;
   /** Hacia dónde queda el nombre respecto de su punto. */
-  lado: 'abajo' | 'abajo-derecha' | 'arriba' | 'izquierda';
+  lado: 'abajo' | 'abajo-derecha' | 'arriba' | 'derecha' | 'izquierda';
   /** Cuánto se corre la carta acercada, en % de su ancho y alto, sin perder ningún marcador. */
   mover: [number, number];
   /** Desde Zihuatanejo, la base. Ella no tiene. */
@@ -51,7 +57,7 @@ export const CARTA: Record<keyof Textos['destinos']['lista'], Punto> = {
   'cabo-pulmo': {
     x: 257.7,
     y: 333.2,
-    lado: 'abajo-derecha',
+    lado: 'derecha',
     mover: [1, 1],
     ruta: 'M493.5 519.5C440 560 320 470 258 333',
   },

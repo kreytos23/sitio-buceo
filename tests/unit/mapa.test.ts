@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import { destinos } from '@/contenido';
 import { textos } from '@/contenido/textos';
 import { ESTRATOS, SECCIONES } from '@/secciones/estratos';
-import { CARTA, FRANJAS, MAR, VISTA } from '@/secciones/mapa';
+import { CARTA, FRANJAS, MAR, VISTA } from '@/secciones/carta';
 import { contraste } from './contraste';
 
 const ids = destinos.map((d) => d.id);

@@ -306,8 +306,11 @@ for (const [idioma, width, height, letra] of [
     await page.setViewportSize({ width, height });
     await page.goto(`/${idioma}`);
     await page.addStyleTag({ content: `html { font-size: ${letra}px }` });
-    // Los enlaces dentro de una pregunta cerrada no se pueden enfocar.
-    const paradas = await page.locator('header a, main a:not(details a), main summary').count();
+    // No se enfoca lo oculto (preguntas cerradas, fichas sin elegir). El grupo de destinos es una parada.
+    const paradas = await page
+      .locator('header a, main a:not(details a), main summary, main input:checked')
+      .filter({ visible: true })
+      .count();
     const tapados: string[] = [];
     let recorridas = 0;
     // El primer Tab es «Ir al contenido»; después, todo lo que hay en la página, en orden.
