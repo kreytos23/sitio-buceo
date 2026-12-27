@@ -1,3 +1,4 @@
+import { avisos } from './avisos';
 import type { Textos } from './es';
 
 export const en: Textos = {
@@ -234,8 +235,8 @@ export const en: Textos = {
     corto:
       'David Hernández, {domicilio}, uses your name, email, phone and message only to reply to you. They are not used for advertising or sold. To limit their use, message him on WhatsApp.',
     completo: 'Read the full privacy notice.',
-    volver: 'Back to the home page',
-    whatsapp: 'Message David on WhatsApp',
+    volver: avisos.en.volver,
+    whatsapp: avisos.en.whatsapp,
     mensaje: 'Hi David, I would like to make a request about my personal data.',
     apartados: {
       responsable: {

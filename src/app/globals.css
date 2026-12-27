@@ -1019,6 +1019,53 @@
     margin-top: 3rem;
   }
 
+  /* 404 y error: el aire arriba y, hasta el final de la pantalla, el agua quieta. */
+  .pantalla-aviso {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    background: #0870a6;
+    overflow-wrap: break-word;
+  }
+
+  .pantalla-aviso .estrato {
+    padding-block: clamp(2rem, 8vh, 6rem);
+  }
+
+  .pantalla-aviso h1 {
+    margin-top: clamp(3rem, 10vh, 7rem);
+  }
+
+  .pantalla-aviso .entrada {
+    margin-top: 1.25rem;
+  }
+
+  .salidas-aviso {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+    margin-top: 2rem;
+  }
+
+  .salidas-aviso .boton {
+    cursor: pointer;
+  }
+
+  /* La onda es el borde inferior del aire, con el color con el que termina la superficie. */
+  .agua-quieta {
+    flex: 1;
+    min-height: 8rem;
+    background: linear-gradient(#0870a6, #042b47);
+  }
+
+  .agua-quieta svg {
+    display: block;
+    width: 100%;
+    height: clamp(1.5rem, 4vw, 3.5rem);
+    fill: #9be0e4;
+  }
+
   .privacidad {
     max-width: 56ch;
     margin-top: 1rem;

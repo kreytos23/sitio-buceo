@@ -1,18 +1,25 @@
 import type { Estado } from '@/dominio/temporadas';
-import { dato } from './dato';
+import type { Dato } from './dato';
+
+/*
+ * Sueltos además de en `marca`: los importan las pantallas de error, que corren en el navegador. En este
+ * archivo no se usa `dato()`: una llamada no se puede descartar al compilar y arrastraría lo sin confirmar.
+ */
+export const persona = 'David Hernández';
+export const telefono: Dato<string> = { valor: '+526241194020', estado: 'confirmado' };
 
 /** Único lugar con nombre, teléfono y redes: el nombre del negocio puede cambiar. */
 export const marca = {
-  persona: 'David Hernández',
-  negocio: dato('Pacific Dive Trips', 'pendiente'),
-  telefono: dato('+526241194020', 'confirmado'),
+  persona,
+  negocio: { valor: 'Pacific Dive Trips', estado: 'pendiente' } as Dato<string>,
+  telefono,
   /** Los textos describen su trabajo: David los lee y los aprueba antes del lanzamiento. */
   textosAprobados: { estado: 'pendiente' as Estado },
   /** Dirección pública de su ficha de Google: David la confirma antes de publicarla. */
-  domicilio: dato('Playa la Madera, 40894 Zihuatanejo, Guerrero', 'pendiente'),
+  domicilio: { valor: 'Playa la Madera, 40894 Zihuatanejo, Guerrero', estado: 'pendiente' } as Dato<string>,
   /** El texto legal del aviso de privacidad: David lo revisa antes del lanzamiento. */
   privacidadRevisada: { estado: 'pendiente' as Estado },
-  google: dato('https://maps.app.goo.gl/4kTtViFAXHiBMf2d8', 'confirmado'),
-  tiktok: dato('https://www.tiktok.com/@pacificdivetrips.com', 'confirmado'),
-  instagram: dato('https://www.instagram.com/pacificdivetrips/', 'confirmado'),
+  google: { valor: 'https://maps.app.goo.gl/4kTtViFAXHiBMf2d8', estado: 'confirmado' } as Dato<string>,
+  tiktok: { valor: 'https://www.tiktok.com/@pacificdivetrips.com', estado: 'confirmado' } as Dato<string>,
+  instagram: { valor: 'https://www.instagram.com/pacificdivetrips/', estado: 'confirmado' } as Dato<string>,
 };

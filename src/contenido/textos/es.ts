@@ -1,3 +1,5 @@
+import { avisos } from './avisos';
+
 /** Le habla de tú al visitante, sobre lo que puede vivir. Hechos concretos, sin cifras ni frases de folleto. */
 export const es = {
   meta: {
@@ -228,8 +230,8 @@ export const es = {
     corto:
       'David Hernández, {domicilio}, usa tu nombre, correo, teléfono y mensaje solo para responderte. No los usa para publicidad ni los vende. Para limitar su uso, escríbele por WhatsApp.',
     completo: 'Consulta el aviso de privacidad completo.',
-    volver: 'Volver a la portada',
-    whatsapp: 'Escribir a David por WhatsApp',
+    volver: avisos.es.volver,
+    whatsapp: avisos.es.whatsapp,
     mensaje: 'Hola David, quiero hacer una solicitud sobre mis datos personales.',
     apartados: {
       responsable: {
