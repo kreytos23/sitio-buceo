@@ -83,13 +83,15 @@ for (const ancho of [320, 375, 768, 1280, 1920, 2560]) {
   });
 }
 
-test('con la letra al doble el título no desborda en un celular', async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 800 });
-  await page.goto('/es');
-  await page.addStyleTag({ content: 'html { font-size: 32px }' });
-  const sobra = await page.locator('h1').evaluate((h1) => h1.getBoundingClientRect().right - innerWidth);
-  expect(sobra).toBeLessThanOrEqual(0);
-});
+for (const idioma of ['es', 'en']) {
+  test(`con la letra al doble nada desborda en un celular (${idioma})`, async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto(`/${idioma}`);
+    await page.addStyleTag({ content: 'html { font-size: 32px }' });
+    const ancho = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(ancho).toBeLessThanOrEqual(375);
+  });
+}
 
 test('«Ir al contenido» pasa del encabezado al botón de contacto, con foco visible', async ({ page }) => {
   await page.goto('/es');

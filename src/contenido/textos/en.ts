@@ -31,7 +31,7 @@ export const en: Textos = {
     'ballenas-zihuatanejo': {
       titulo: 'Come see whales in Zihuatanejo',
       texto:
-        "I'm David, a PADI diving instructor. Message me and I'll tell you which days I'm going out and if there's space.",
+        "I'm David, a PADI diving instructor. Message me and I'll tell you which days I'm going out to look for humpbacks and if there's space.",
       mensaje: 'Hi David, I found your website and would like to know about the whale tour in Zihuatanejo.',
     },
   },
@@ -51,7 +51,7 @@ export const en: Textos = {
       apnea: {
         nombre: 'Freediving',
         texto:
-          'We go down without a tank. The sea lions in Magdalena Bay come over on their own, as if they wanted to be in the picture.',
+          'We go down without a tank. The sea lions in Magdalena Bay always want to pose for the picture.',
       },
       nocturno: {
         nombre: 'Night diving',
@@ -69,11 +69,11 @@ export const en: Textos = {
       },
       'cabo-pulmo': {
         nombre: 'Cabo Pulmo',
-        texto: "It's a national park, and you can tell: there are fish everywhere.",
+        texto: 'We dive in the national park, in Baja California Sur.',
       },
       'bahia-magdalena': {
         nombre: 'Magdalena Bay',
-        texto: "I've been running safaris here for four years, during the sardine run.",
+        texto: 'This is where I run the safaris, during the sardine run.',
       },
       revillagigedo: { nombre: 'Revillagigedo', texto: 'Islands in open water, far from the coast.' },
       michoacan: { nombre: 'Michoacán', texto: 'Open Pacific coast.' },

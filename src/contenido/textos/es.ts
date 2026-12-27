@@ -49,8 +49,7 @@ export const es = {
       },
       apnea: {
         nombre: 'Apnea',
-        texto:
-          'Bajamos sin tanque. Los lobos marinos de Bahía Magdalena se acercan solos, como si quisieran salir en la foto.',
+        texto: 'Bajamos sin tanque. Los lobos marinos de Bahía Magdalena siempre quieren posar para la foto.',
       },
       nocturno: {
         nombre: 'Buceo nocturno',
@@ -68,11 +67,11 @@ export const es = {
       },
       'cabo-pulmo': {
         nombre: 'Cabo Pulmo',
-        texto: 'Es parque nacional y se nota: hay muchísimo pez.',
+        texto: 'Buceamos en el parque nacional, en Baja California Sur.',
       },
       'bahia-magdalena': {
         nombre: 'Bahía Magdalena',
-        texto: 'Llevo cuatro años haciendo safaris aquí, en la corrida de la sardina.',
+        texto: 'Aquí hago los safaris, durante la corrida de la sardina.',
       },
       revillagigedo: { nombre: 'Revillagigedo', texto: 'Islas en mar abierto, lejos de la costa.' },
       michoacan: { nombre: 'Michoacán', texto: 'Costa abierta al Pacífico.' },

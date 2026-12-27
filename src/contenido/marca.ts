@@ -9,8 +9,8 @@ export const marca = {
   negocio: dato('Pacific Dive Trips', 'pendiente'),
   telefono: dato('+526241194020', 'confirmado'),
   /** Los textos hablan en su nombre: David los lee y los aprueba antes del lanzamiento. */
-  textosAprobados: dato(false, 'pendiente'),
-  google: 'https://maps.app.goo.gl/4kTtViFAXHiBMf2d8',
-  tiktok: 'https://www.tiktok.com/@pacificdivetrips.com',
-  instagram: 'https://www.instagram.com/pacificdivetrips/',
+  textosAprobados: { estado: 'pendiente' as Estado },
+  google: dato('https://maps.app.goo.gl/4kTtViFAXHiBMf2d8', 'confirmado'),
+  tiktok: dato('https://www.tiktok.com/@pacificdivetrips.com', 'confirmado'),
+  instagram: dato('https://www.instagram.com/pacificdivetrips/', 'confirmado'),
 };

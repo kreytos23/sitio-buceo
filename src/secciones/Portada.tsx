@@ -30,12 +30,12 @@ export function Portada({ t, idioma, campana }: Props) {
         </a>
         <ul className="pruebas">
           <li>
-            <a className="enlace" href={marca.tiktok}>
+            <a className="enlace" href={marca.tiktok.valor}>
               {t.portada.videos}
             </a>
           </li>
           <li>
-            <a className="enlace" href={marca.google}>
+            <a className="enlace" href={marca.google.valor}>
               {t.portada.resenas}
             </a>
           </li>
