@@ -5,6 +5,9 @@ const centrar = (page: Page, selector: string) =>
 
 const profundimetro = (page: Page) => page.getByRole('navigation', { name: 'Profundidad y secciones' });
 
+/** Lo que marca el final de la página. */
+const FONDO = { metros: '18 m', nombre: 'Cursos PADI' };
+
 const abrirMenu = (page: Page) => profundimetro(page).locator('summary').click();
 
 /** Los 5 m avisan que el JavaScript ya midió la página: el «0 m» del inicio es el del servidor. */
@@ -61,8 +64,8 @@ for (const [width, height] of [
     const lectura = page.getByTestId('metros');
     const irA = (y: number) => page.evaluate((top) => scrollTo({ top, behavior: 'instant' }), y);
     await irA(1e6);
-    await expect(lectura).toHaveText('12 m');
-    await expect(profundimetro(page).locator('[aria-current="true"]')).toContainText('Destinos');
+    await expect(lectura).toHaveText(FONDO.metros);
+    await expect(profundimetro(page).locator('[aria-current="true"]')).toContainText(FONDO.nombre);
     await irA(0);
     await expect(lectura).toHaveText('0 m');
   });
@@ -78,7 +81,8 @@ test('la lectura llega al fondo aunque la página crezca después de cargar', as
       await new Promise(requestAnimationFrame);
     }
   });
-  await expect(page.getByTestId('metros')).toHaveText('12 m');
+  await expect(page.getByTestId('metros')).toHaveText(FONDO.metros);
+  await expect(profundimetro(page).locator('[aria-current="true"]')).toContainText(FONDO.nombre);
 });
 
 test('se abre con teclado, navega y señala la sección actual', async ({ page }) => {

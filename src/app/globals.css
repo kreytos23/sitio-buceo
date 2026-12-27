@@ -276,6 +276,80 @@
     margin-top: clamp(2.5rem, 6vw, 4.5rem);
   }
 
+  .bajo-titulo {
+    margin-top: 1rem;
+  }
+
+  /* En celular: la profundidad a la izquierda, su línea y el curso. Con letra muy grande, se apilan. */
+  .cursos {
+    display: grid;
+    gap: 3.5rem;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .cursos li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 1rem;
+    --escala: 0.5rem;
+  }
+
+  .curso-hondo {
+    order: -1;
+    width: min(5.25rem, 26vw);
+    font-size: min(2.75rem, 12vw);
+    font-stretch: var(--ancho-titulo);
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  .curso-hondo span {
+    display: block;
+    font-size: 1rem;
+    font-stretch: 100%;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .curso-cuerpo {
+    position: relative;
+    flex: 1 1 11rem;
+    min-width: 0;
+    padding-inline-start: 1.25rem;
+  }
+
+  .curso-cuerpo h3 {
+    font-stretch: var(--ancho-titulo);
+    font-size: clamp(min(1.5rem, 8vw), 2.4vw, 2rem);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .curso-cuerpo p {
+    max-width: 36ch;
+    margin-top: 0.5rem;
+  }
+
+  /* El largo de la línea es el dato: metros a escala. */
+  .curso-cuerpo::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2px;
+    height: calc(var(--metros) * var(--escala));
+    background: currentColor;
+    transform-origin: top;
+  }
+
+  .nota {
+    max-width: 56ch;
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+    font-size: 0.9375rem;
+  }
+
   /* En celular, las fotos pares se corren: el ritmo baja en zigzag sin partir la columna. */
   @media (max-width: 47.99rem) {
     .salidas li:nth-child(even) {
@@ -317,6 +391,54 @@
 
     .salidas li:nth-child(4n) img {
       aspect-ratio: 4 / 3;
+    }
+
+    /* Tres cabos que cuelgan del mismo punto, con columnas de distinto ancho. */
+    .cursos {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 3rem 2rem;
+      border-top: 1px solid rgb(242 251 250 / 0.35);
+    }
+
+    .cursos li {
+      flex: 4 1 12rem;
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      --escala: 0.6rem;
+    }
+
+    .cursos li:nth-child(2) {
+      flex: 4.5 1 13rem;
+    }
+
+    .cursos li:nth-child(3) {
+      flex: 5.5 1 14rem;
+    }
+
+    .cursos li::before {
+      content: '';
+      order: -2;
+      width: 2px;
+      height: calc(var(--metros) * var(--escala));
+      background: currentColor;
+      transform-origin: top;
+    }
+
+    .curso-hondo {
+      width: auto;
+      font-size: min(5rem, 7vw);
+    }
+
+    .curso-cuerpo {
+      flex: none;
+      padding-inline-start: 0;
+    }
+
+    .curso-cuerpo::before {
+      content: none;
     }
 
     .rutas li:nth-child(3n + 2) {
@@ -470,6 +592,15 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .curso-cuerpo::before,
+      .cursos li::before {
+        animation: cabo linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 40%;
+      }
+    }
+
     .linea-agua {
       animation: oleaje 14s linear infinite;
     }
@@ -504,6 +635,12 @@
     to {
       opacity: 1;
       transform: translateX(3%) skewX(3deg);
+    }
+  }
+
+  @keyframes cabo {
+    from {
+      transform: scaleY(0);
     }
   }
 

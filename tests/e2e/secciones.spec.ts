@@ -1,4 +1,4 @@
-import { expect, test, type Locator } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { marca } from '@/contenido/marca';
 
 const numero = marca.telefono.valor.slice(1);
@@ -81,3 +81,97 @@ for (const [idioma, etiqueta, nombres, mensaje] of [
     expect(await mensajeDe(enlaces.last())).toContain(mensaje);
   });
 }
+
+const cursosEsperados = {
+  es: {
+    cursos: [
+      ['Bautizo de buceo', 'del bautizo de buceo', 'Hasta 12 m', 'Desde los 10 años', '$1,900 MXN'],
+      ['Open Water Diver', 'del curso Open Water Diver', 'Hasta 18 m', 'Desde los 10 años', '$8,500 MXN'],
+      [
+        'Advanced Open Water',
+        'del curso Advanced Open Water',
+        'Hasta 30 m',
+        'Desde los 12 años',
+        '$7,500 MXN',
+      ],
+    ],
+    mensaje: (curso: string) =>
+      `Hola David, vi tu página y quiero información ${curso} en Zihuatanejo. ¿Qué fechas hay?`,
+    nota: 'Profundidad máxima de PADI para mayores de 15 años. Cursos y precios de ejemplo: David confirma la lista.',
+  },
+  en: {
+    cursos: [
+      [
+        'Discover Scuba Diving',
+        'the Discover Scuba Diving experience',
+        'Up to 12 m',
+        'Ages 10 and up',
+        '$1,900 MXN',
+      ],
+      ['Open Water Diver', 'the Open Water Diver course', 'Up to 18 m', 'Ages 10 and up', '$8,500 MXN'],
+      ['Advanced Open Water', 'the Advanced Open Water course', 'Up to 30 m', 'Ages 12 and up', '$7,500 MXN'],
+    ],
+    mensaje: (curso: string) =>
+      `Hi David, I saw your website and I'd like details about ${curso} in Zihuatanejo. What dates are available?`,
+    nota: 'PADI maximum depth for ages 15 and up. Sample courses and prices: David will confirm the list.',
+  },
+} as const;
+
+for (const idioma of ['es', 'en'] as const) {
+  test(`/${idioma}: cada curso dice hasta dónde baja, para quién es, cuánto cuesta y abre WhatsApp`, async ({
+    page,
+  }) => {
+    await page.goto(`/${idioma}`);
+    const { cursos, mensaje, nota } = cursosEsperados[idioma];
+    const { preguntar, ejemplo } = marco[idioma];
+    await expect(page.locator('#cursos').getByText(nota)).toBeVisible();
+    await expect(page.locator('#cursos li')).toHaveCount(3);
+    for (const [nombre, medio, hondo, edad, precio] of cursos) {
+      const curso = page
+        .locator('#cursos li')
+        .filter({ has: page.getByRole('heading', { name: nombre, exact: true }) });
+      for (const dato of [hondo, edad, precio, ejemplo]) await expect(curso).toContainText(dato);
+      const enlace = curso.getByRole('link', { name: `${preguntar}: ${nombre}`, exact: true });
+      expect(await mensajeDe(enlace)).toBe(mensaje(medio));
+    }
+  });
+}
+
+/** Alto de la línea de cada curso: es lo que cuelga, a escala. */
+const cabos = (page: Page) =>
+  page.locator('#cursos li').evaluateAll((lista) =>
+    lista.map((li) => {
+      const cuerpo = li.querySelector('.curso-cuerpo')!;
+      const enEscritorio = getComputedStyle(li, '::before').content !== 'none';
+      const linea = getComputedStyle(enEscritorio ? li : cuerpo, '::before');
+      return {
+        alto: parseFloat(linea.height),
+        arriba: li.getBoundingClientRect().top,
+        animacion: linea.animationName,
+      };
+    }),
+  );
+
+for (const ancho of [375, 1280]) {
+  test(`las líneas de los cursos miden en proporción a su profundidad (${ancho} px)`, async ({ page }) => {
+    await page.setViewportSize({ width: ancho, height: 900 });
+    await page.goto('/es');
+    const [bautizo, abierto, avanzado] = await cabos(page);
+    expect(bautizo!.alto).toBeGreaterThan(48);
+    expect(abierto!.alto / bautizo!.alto).toBeCloseTo(18 / 12, 2);
+    expect(avanzado!.alto / bautizo!.alto).toBeCloseTo(30 / 12, 2);
+    // En escritorio cuelgan del mismo punto; en celular van una tras otra.
+    if (ancho >= 768) expect(new Set([bautizo!.arriba, abierto!.arriba, avanzado!.arriba]).size).toBe(1);
+  });
+}
+
+test('la línea baja al entrar en pantalla', async ({ page }) => {
+  await page.goto('/es');
+  expect((await cabos(page)).map((c) => c.animacion)).toEqual(['cabo', 'cabo', 'cabo']);
+});
+
+test('con menos movimiento las líneas se ven completas', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/es');
+  expect((await cabos(page)).map((c) => c.animacion)).toEqual(['none', 'none', 'none']);
+});

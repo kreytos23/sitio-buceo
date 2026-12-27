@@ -22,6 +22,7 @@ export const en: Textos = {
     superficie: 'Surface',
     experiencias: 'Experiences',
     destinos: 'Destinations',
+    cursos: 'PADI courses',
   },
   portada: {
     activa: 'In season now',

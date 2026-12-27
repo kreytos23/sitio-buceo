@@ -21,6 +21,7 @@ export const es = {
     superficie: 'Superficie',
     experiencias: 'Experiencias',
     destinos: 'Destinos',
+    cursos: 'Cursos PADI',
   },
   portada: {
     activa: 'Temporada abierta',
