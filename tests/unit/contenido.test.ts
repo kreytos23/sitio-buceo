@@ -111,3 +111,8 @@ it('cada respuesta con dato de terceros enlaza a su fuente', () => {
   const conFuente = preguntas.filter((p) => 'fuente' in p);
   expect(ids(conFuente)).toEqual(['avion', 'empezar', 'nadar', 'salud']);
 });
+
+it('una cifra y su «m» no se separan en dos líneas', () => {
+  // Con espacio normal, la «m» puede quedar sola en el renglón siguiente.
+  expect(JSON.stringify(textos).match(/[^"]*[\d}] m\b[^"]*/g)).toBeNull();
+});

@@ -126,7 +126,7 @@ export const en: Textos = {
     texto: 'Each PADI certification lets you go a little deeper.',
     hasta: { antes: 'Up to', despues: 'm' },
     edad: { antes: 'Ages', despues: 'and up.' },
-    menores: 'Through age {edad}, {metros} m max.',
+    menores: 'Through age {edad}, {metros}\u00a0m max.',
     notaProfundidad: 'PADI maximum depth for ages 15 and up.',
     notaEjemplo: 'Sample courses and prices: David will confirm the list.',
     lista: {
