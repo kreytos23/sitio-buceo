@@ -11,10 +11,22 @@ export const es = {
     porConfirmar: 'Por confirmar',
     whatsapp: 'Reserva por WhatsApp',
     video: 'Ver el video',
+    preguntar: 'Pregunta por WhatsApp',
+    precioEjemplo: 'Precio de ejemplo',
+    fuente: 'Fuente',
     profundimetro: 'Profundidad y secciones',
   },
+  /** Nombres cortos del profundímetro. */
+  menu: {
+    superficie: 'Superficie',
+    experiencias: 'Experiencias',
+    destinos: 'Destinos',
+    cursos: 'Cursos PADI',
+    seguridad: 'David y seguridad',
+    resenas: 'Reseñas',
+    preguntas: 'Preguntas',
+  },
   portada: {
-    seccion: 'Superficie',
     activa: 'Temporada abierta',
     proxima: 'Próxima temporada',
     videos: 'Videos en TikTok',
@@ -43,21 +55,25 @@ export const es = {
         nombre: 'Safari marino',
         texto:
           'Sal a mar abierto en busca de delfines, lobos marinos y ballenas. Estos delfines cazaban en Bahía Magdalena.',
+        mensaje: 'Hola David, vi tu página y me interesa un safari marino. ¿Qué fechas y precios hay?',
       },
       buceo: {
         nombre: 'Buceo',
         texto:
           'Obtén tu certificación PADI o, si ya buceas, explora Zihuatanejo con un instructor. Esta raya águila apareció en pleno curso.',
+        mensaje: 'Hola David, vi tu página y me interesa bucear en Zihuatanejo. ¿Qué fechas y precios hay?',
       },
       apnea: {
         nombre: 'Apnea',
         texto:
           'Baja sin tanque, con una sola respiración. En Bahía Magdalena, los lobos marinos suelen posar para la cámara.',
+        mensaje: 'Hola David, vi tu página y me interesa la apnea. ¿Qué fechas y precios hay?',
       },
       nocturno: {
         nombre: 'Buceo nocturno',
         texto:
           'Toma una linterna y conoce el arrecife de noche, cuando salen otros animales. Este pez se grabó en Zihuatanejo.',
+        mensaje: 'Hola David, vi tu página y me interesa un buceo nocturno. ¿Qué fechas y precios hay?',
       },
     },
   },
@@ -80,6 +96,95 @@ export const es = {
       michoacan: { nombre: 'Michoacán', texto: 'Costa abierta al Pacífico.' },
       caribe: { nombre: 'Caribe mexicano', texto: 'Agua clara y cálida.' },
     },
+  },
+  cursos: {
+    titulo: 'Aprende a bucear en Zihuatanejo',
+    texto: 'Cada certificación PADI te permite bajar un poco más.',
+    hasta: { antes: 'Hasta', despues: 'm' },
+    edad: { antes: 'Desde los', despues: 'años.' },
+    menores: 'Hasta los {edad}, máximo {metros} m.',
+    notaProfundidad: 'Profundidad máxima de PADI para mayores de 15 años.',
+    notaEjemplo: 'Cursos y precios de ejemplo: David confirma la lista.',
+    lista: {
+      bautizo: {
+        nombre: 'Bautizo de buceo',
+        texto: 'Respira bajo el agua por primera vez, junto a un instructor. No es una certificación.',
+        mensaje:
+          'Hola David, vi tu página y quiero información del bautizo de buceo en Zihuatanejo. ¿Qué fechas hay?',
+      },
+      'open-water': {
+        nombre: 'Open Water Diver',
+        texto: 'Tu primera certificación. Al terminar puedes bucear con un compañero certificado.',
+        mensaje:
+          'Hola David, vi tu página y quiero información del curso Open Water Diver en Zihuatanejo. ¿Qué fechas hay?',
+      },
+      advanced: {
+        nombre: 'Advanced Open Water',
+        texto: 'Para quien ya es Open Water y quiere bajar más, con práctica de buceo profundo y navegación.',
+        mensaje:
+          'Hola David, vi tu página y quiero información del curso Advanced Open Water en Zihuatanejo. ¿Qué fechas hay?',
+      },
+    },
+  },
+  seguridad: {
+    titulo: 'Baja con un instructor PADI',
+    texto:
+      'David Hernández da cursos en Zihuatanejo y organiza safaris marinos en Bahía Magdalena. En un curso PADI, el cuidado empieza antes de tocar el agua.',
+    pasos: {
+      salud: {
+        titulo: 'Primero, tu salud',
+        texto:
+          'Respondes un cuestionario médico. Según tus respuestas, puede hacer falta la autorización de un médico.',
+      },
+      practica: {
+        titulo: 'Después, aguas tranquilas',
+        texto: 'Practicas cada ejercicio en una alberca o en aguas protegidas antes de salir al mar.',
+      },
+      limite: { titulo: 'Siempre, un límite', texto: 'Tu certificación marca hasta dónde puedes bajar.' },
+    },
+    instagram: 'Conoce a David en Instagram',
+    pendientes: {
+      instructor: 'número de instructor',
+      seguro: 'seguro',
+      auxilios: 'primeros auxilios y oxígeno a bordo',
+      grupos: 'tamaño de los grupos',
+    },
+  },
+  resenas: {
+    titulo: 'Lo que cuentan quienes ya salieron con David',
+    texto: 'Las opiniones completas están en Google Maps, tal como las escribió cada persona.',
+    enlace: 'Leer las reseñas en Google',
+  },
+  preguntas: {
+    titulo: 'Antes de entrar al agua',
+    lista: {
+      empezar: {
+        pregunta: 'Nunca he buceado. ¿Puedo empezar?',
+        respuesta:
+          'Sí. Un bautizo de buceo no pide experiencia ni certificación: bajas con un instructor y sin pasar de 12 metros. La edad mínima es de 10 años.',
+      },
+      nadar: {
+        pregunta: '¿Tengo que saber nadar?',
+        respuesta:
+          'Para certificarte como Open Water, sí. PADI pide nadar 200 metros sin parar y flotar durante 10 minutos.',
+      },
+      salud: {
+        pregunta: '¿Y si tengo una condición médica?',
+        respuesta:
+          'Antes del curso respondes un cuestionario de salud. Según tus respuestas, puede que necesites la autorización de un médico. Durante el embarazo no se debe bucear.',
+      },
+      avion: {
+        pregunta: '¿Cuándo puedo volar después de bucear?',
+        respuesta:
+          'DAN, organización dedicada a la seguridad de los buzos, recomienda esperar al menos 12 horas después de una sola inmersión y al menos 18 si hiciste varias.',
+      },
+      ballenas: {
+        pregunta: '¿Es seguro que voy a ver ballenas?',
+        respuesta:
+          'Nadie puede prometerlo: son animales libres. Se buscan desde la lancha, durante su temporada.',
+      },
+    },
+    pendientes: { llevar: 'qué llevar', clima: 'cambios por mal clima' },
   },
   fotos: {
     portada: 'Ballena jorobada nadando bajo la superficie',

@@ -149,7 +149,7 @@ test('la consola queda limpia', async ({ page }) => {
   page.on('console', (m) => ['error', 'warning'].includes(m.type()) && mensajes.push(m.text()));
   page.on('pageerror', (e) => mensajes.push(e.message));
   await page.goto('/es');
-  await page.locator('#destinos').scrollIntoViewIfNeeded();
+  for (const seccion of await page.locator('main section').all()) await seccion.scrollIntoViewIfNeeded();
   await page.waitForLoadState('networkidle');
   expect(mensajes).toEqual([]);
 });

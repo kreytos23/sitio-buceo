@@ -1,7 +1,5 @@
 import type { Estado } from '@/dominio/temporadas';
-
-type Dato<T> = { valor: T; estado: Estado };
-const dato = <T>(valor: T, estado: Estado): Dato<T> => ({ valor, estado });
+import { dato } from './dato';
 
 /** Único lugar con nombre, teléfono y redes: el nombre del negocio puede cambiar. */
 export const marca = {

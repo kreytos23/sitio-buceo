@@ -3,8 +3,10 @@ import { describe, expect, it } from 'vitest';
 import * as contenido from '@/contenido';
 import { textos } from '@/contenido/textos';
 import { erroresDeLanzamiento } from '@/dominio/lanzamiento';
+import { SECCIONES } from '@/secciones/estratos';
 
-const { destinos, experiencias, fotos, marca, temporadas } = contenido;
+const { cursos, destinos, experiencias, fotos, marca, preguntas, resenas, seguridad, temporadas } = contenido;
+const ids = (lista: readonly { id: string }[]) => lista.map((x) => x.id).sort();
 
 function hojas(valor: unknown, ruta = ''): [string, unknown][] {
   if (typeof valor !== 'object' || valor === null) return [[ruta, valor]];
@@ -23,6 +25,22 @@ describe('textos', () => {
         .map(([ruta]) => ruta)
         .sort();
     expect(claves(textos.en)).toEqual(claves(textos.es));
+  });
+
+  it.each(['es', 'en'] as const)('"%s" nombra en el menú cada sección, y solo esas', (idioma) => {
+    expect(Object.keys(textos[idioma].menu ?? {})).toEqual(Object.keys(SECCIONES));
+  });
+
+  it.each(['es', 'en'] as const)('"%s" cubre cada curso, pregunta y pendiente', (idioma) => {
+    const t = textos[idioma];
+    expect(Object.keys(t.cursos.lista).sort()).toEqual(ids(cursos));
+    expect(Object.keys(t.seguridad.pendientes).sort()).toEqual(ids(seguridad));
+    expect([...Object.keys(t.preguntas.lista), ...Object.keys(t.preguntas.pendientes)].sort()).toEqual(
+      ids(preguntas),
+    );
+    expect(Object.keys(t.preguntas.pendientes).sort()).toEqual(
+      ids(preguntas.filter((p) => p.estado === 'pendiente')),
+    );
   });
 
   it.each(['es', 'en'] as const)('"%s" cubre cada temporada, destino, experiencia y foto', (idioma) => {
@@ -63,4 +81,27 @@ it('la marca solo se escribe en marca.ts', () => {
 it('el candado revisa el contenido real', () => {
   const sinNombre = { ...contenido, marca: { ...marca, negocio: { ...marca.negocio, estado: 'pendiente' } } };
   expect(erroresDeLanzamiento(sinNombre)).toContain('marca.negocio (pendiente)');
+});
+
+it('el candado detecta precios, cursos, reseñas, pendientes de seguridad y preguntas sin confirmar', () => {
+  expect(erroresDeLanzamiento(contenido)).toEqual(
+    expect.arrayContaining([
+      'experiencias.safari.precio (ejemplo)',
+      'cursos.bautizo (ejemplo)',
+      'resenas (pendiente)',
+      'seguridad.seguro (pendiente)',
+      'preguntas.llevar (pendiente)',
+    ]),
+  );
+});
+
+it('cada curso va más hondo que el anterior', () => {
+  const metros = cursos.map((c) => c.metros);
+  expect(metros).toEqual([12, 18, 30]);
+});
+
+it('cada respuesta con dato de terceros enlaza a su fuente', () => {
+  const conFuente = preguntas.filter((p) => 'fuente' in p);
+  expect(ids(conFuente)).toEqual(['avion', 'empezar', 'nadar', 'salud']);
+  expect(resenas.lista).toEqual([]);
 });
