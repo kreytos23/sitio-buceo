@@ -18,5 +18,33 @@ export const resenas: { estado: Estado; lista: Resena[] } = {
       idioma: 'es',
       enlace: 'https://www.google.com/maps/contrib/112116696291266817790/place/ChIJJT3Hy_53NIQRcYsuWBXxclY',
     },
+    {
+      autor: 'Ferdinand Hinterholzer',
+      texto:
+        'Excelente experiencia. El trato fue muy cálido y profesional, y la información que brindan durante el recorrido hizo el avistamiento aún más especial. Se nota que conocen y respetan el mar. Muy recomendable para ver ballenas en Zihuatanejo de forma responsable.',
+      idioma: 'es',
+      enlace: 'https://www.google.com/maps/contrib/112931647687545453590/place/ChIJJT3Hy_53NIQRcYsuWBXxclY',
+    },
+    {
+      autor: 'Carlos Rivera Alvarez Morphy',
+      texto:
+        'Extraordinaria experiencia para certificarme como Open Water. David y equipo tuvieron una atención de primera, buen equipo y siempre la mejor disposición.\nLo recomiendo ampliamente para certificación o buceo recreativo.',
+      idioma: 'es',
+      enlace: 'https://www.google.com/maps/contrib/110253991118175532094/place/ChIJJT3Hy_53NIQRcYsuWBXxclY',
+    },
+    {
+      autor: 'debbie and ken Bail',
+      texto:
+        'Unforgettable ocean safari to the Mag Bay Sardine run with Pacific Dive Trips!\nOur guide David was super knowledgeable, our captain was top-notch, and the entire trip felt safe and well-run from start to finish. The boat was perfect, the food was great, and the accommodations hit the mark. Watching bait balls in action and swimming alongside sea lions , dolphins, and marlin made this the best experience ever! I am looking forward to to another Pacific Dive Trips',
+      idioma: 'en',
+      enlace: 'https://www.google.com/maps/contrib/104976160169865021136/place/ChIJJT3Hy_53NIQRcYsuWBXxclY',
+    },
+    {
+      autor: 'Kelly Fish',
+      texto:
+        "I completed my Advanced Diver and Rescue Diver courses under Davy's instruction. He is a thorough and excellent diving pro. I've been on dozens of dives with him , day and night, and he makes it safe and fun. I highly recommend him for divers of any level !",
+      idioma: 'en',
+      enlace: 'https://www.google.com/maps/contrib/115870802670068634465/place/ChIJJT3Hy_53NIQRcYsuWBXxclY',
+    },
   ],
 };
