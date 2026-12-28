@@ -12,7 +12,7 @@ const medidas = (i: number) => {
   const columnas = COLUMNAS[i % COLUMNAS.length]!;
   // En celular las pares van corridas y son más angostas.
   const celular = i % 2 ? '76vw' : '92vw';
-  return `(min-width: 87rem) ${Math.ceil(columnas * 6.8)}rem, (min-width: 48rem) ${Math.ceil(columnas * 7.7)}vw, ${celular}`;
+  return `(min-width: 98rem) ${Math.ceil(columnas * 7.65)}rem, (min-width: 48rem) ${Math.ceil(columnas * 7.7)}vw, ${celular}`;
 };
 
 export function Experiencias({ t, idioma }: { t: Textos; idioma: Idioma }) {

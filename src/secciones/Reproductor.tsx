@@ -1,5 +1,6 @@
 'use client';
 
+import { IconBrandInstagram, IconPlayerPlayFilled } from '@tabler/icons-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Textos } from '@/contenido/textos';
 import { useConScript } from './useConScript';
@@ -72,10 +73,12 @@ export function Reproductor({ reel, pie, origen, textos, children }: Props) {
             aria-label={`${textos.reproducir}: ${pie}`}
             onClick={() => setPidio(true)}
           >
+            <IconPlayerPlayFilled aria-hidden="true" />
             {textos.reproducir}
           </button>
         )}
-        <a className="enlace" href={origen} aria-label={`${textos.abrir}: ${pie}`}>
+        <a className="enlace con-icono" href={origen} aria-label={`${textos.abrir}: ${pie}`}>
+          <IconBrandInstagram aria-hidden="true" />
           {textos.abrir}
         </a>
       </div>

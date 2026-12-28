@@ -8,7 +8,13 @@ import { Resenas } from '@/secciones/Resenas';
 const datos = vi.hoisted(() => ({
   estado: 'confirmado',
   lista: [
-    { autor: 'Persona de prueba', texto: 'Texto de prueba', idioma: 'en', enlace: 'https://example.com/r' },
+    {
+      autor: 'Persona de prueba',
+      texto: 'Texto de prueba',
+      idioma: 'en',
+      enlace: 'https://example.com/r',
+      tema: 'ballenas',
+    },
   ],
 }));
 vi.mock('@/contenido/resenas', () => ({ resenas: datos }));
