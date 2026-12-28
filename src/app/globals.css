@@ -762,6 +762,299 @@
     margin-bottom: 1.25rem;
   }
 
+  .mandos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .filtro {
+    display: none;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .flechas {
+    display: none;
+    gap: 0.5rem;
+    margin-inline-start: auto;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .flechas:not([hidden]) {
+      display: flex;
+    }
+  }
+
+  .flechas button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgb(242 251 250 / 0.55);
+    border-radius: 0.5rem;
+    cursor: pointer;
+  }
+
+  .flechas button::before {
+    content: '';
+    width: 0.6rem;
+    height: 0.6rem;
+    border: solid;
+    border-width: 0 2px 2px 0;
+    transform: translateX(-0.15rem) rotate(-45deg);
+  }
+
+  .flechas button:first-child::before {
+    transform: translateX(0.15rem) rotate(135deg);
+  }
+
+  .flechas button[aria-disabled='true'] {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  /* Sin `:has()` no filtraría: mejor no ofrecerlo. */
+  @supports selector(:has(*)) {
+    .filtro {
+      display: flex;
+    }
+
+    .galeria:has(#lugar-baja:checked) [data-lugar='zihuatanejo'],
+    .galeria:has(#lugar-zihuatanejo:checked) [data-lugar='baja'] {
+      display: none;
+    }
+  }
+
+  .filtro label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 1rem;
+    border: 1px solid rgb(242 251 250 / 0.55);
+    border-radius: 0.5rem;
+    cursor: pointer;
+  }
+
+  .filtro input:checked + label {
+    border-color: var(--texto);
+    background: var(--texto);
+    color: var(--hondura);
+    font-weight: 700;
+  }
+
+  .filtro input:focus-visible + label {
+    outline: 3px solid var(--texto);
+    outline-offset: 2px;
+  }
+
+  .privacidad {
+    max-width: 56ch;
+    margin-top: 1rem;
+    font-size: 0.9375rem;
+  }
+
+  /* A sangre: empieza alineado con el texto y termina en el borde de la pantalla. */
+  .carril {
+    --sangria: max(clamp(1rem, 4vw, 4rem), (100% - 80rem) / 2);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--sangria);
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    /* La barra queda a la vista: con ratón es la forma de recorrerlo. */
+    scrollbar-width: thin;
+    scrollbar-color: rgb(242 251 250 / 0.5) transparent;
+    outline-offset: -3px;
+  }
+
+  .carril ul {
+    display: flex;
+    align-items: flex-end;
+    gap: 1.25rem;
+    width: max-content;
+    padding: 0.5rem var(--sangria) 1rem;
+  }
+
+  /* Anchos distintos con la misma proporción dan las alturas distintas. El tope en svh: que la ficha quepa. */
+  .carril li {
+    width: min(var(--ancho), var(--tope), var(--corto));
+    min-width: 13rem;
+    scroll-snap-align: center;
+    --ancho: 22rem;
+    --tope: 80vw;
+    --corto: 40svh;
+  }
+
+  .carril li:nth-child(5n + 2) {
+    --ancho: 18rem;
+    --tope: 66vw;
+    --corto: 33svh;
+  }
+
+  .carril li:nth-child(5n + 3) {
+    --ancho: 20.5rem;
+    --tope: 74vw;
+    --corto: 37svh;
+  }
+
+  .carril li:nth-child(5n + 4) {
+    --ancho: 17rem;
+    --tope: 62vw;
+    --corto: 31svh;
+  }
+
+  .carril li:nth-child(5n) {
+    --ancho: 19.5rem;
+    --tope: 70vw;
+    --corto: 35svh;
+  }
+
+  .marco {
+    position: relative;
+    /* `clip` y no `hidden`: no debe contar como contenedor con desplazamiento. */
+    overflow: clip;
+    aspect-ratio: 9 / 16;
+    border-radius: 0.5rem;
+    background: var(--hondura);
+  }
+
+  /* Con medidas de contenedor, el haz y su imagen se dimensionan contra la foto. */
+  .linterna {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    container-type: size;
+    background: #1f74b0;
+  }
+
+  .linterna img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100cqw;
+    height: 100cqh;
+    max-width: none;
+    object-fit: cover;
+  }
+
+  /* A 30 m solo queda el azul: la foto en grises multiplicada por el color del agua. */
+  .apagada {
+    filter: grayscale(1) contrast(1.15);
+    mix-blend-mode: multiply;
+  }
+
+  .luz {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  /* El haz: un círculo de borde suave. Se mueve con `transform`; la máscara no cambia. */
+  .linterna[data-luz='haz'] .luz {
+    inset: 0 auto auto 0;
+    width: 80cqw;
+    height: 80cqw;
+    mask-image: radial-gradient(closest-side, #000 55%, transparent);
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+
+  .linterna[data-luz='haz'][data-encendida] .luz {
+    opacity: 1;
+  }
+
+  /* Al pasar por el centro del carril recupera el color. Sin soporte, se queda a color. */
+  @supports (animation-timeline: view(inline)) {
+    .linterna[data-luz='toque'] .luz {
+      animation: revelar linear both;
+      animation-timeline: view(inline);
+      animation-range: cover;
+    }
+  }
+
+  /* Con teclado o con un toque, la foto entera. Gana a lo que el haz dejó escrito en el nodo. */
+  .carril li:focus-within .linterna[data-luz] .luz {
+    width: 100cqw;
+    height: 100cqh;
+    mask-image: none;
+    opacity: 1;
+    transform: none !important;
+    animation: none;
+    transition: opacity 200ms ease;
+  }
+
+  .carril li:focus-within .linterna[data-luz] .luz img {
+    transform: none !important;
+  }
+
+  @keyframes revelar {
+    0%,
+    100% {
+      opacity: 0;
+    }
+
+    30%,
+    70% {
+      opacity: 1;
+    }
+  }
+
+  .pie {
+    margin-top: 0.75rem;
+    font-weight: 650;
+    line-height: 1.3;
+    /* Dos renglones siempre: los botones quedan a la misma altura. */
+    min-height: 2.6em;
+  }
+
+  .marco iframe {
+    width: 100%;
+    height: 100%;
+    /* Mientras Instagram no pinta nada, el hueco se sigue viendo. */
+    border: 1px solid rgb(242 251 250 / 0.35);
+    border-radius: 0.5rem;
+    /* Por dentro: el marco recorta lo que salga. */
+    outline-offset: -3px;
+  }
+
+  /* Encima del video, que mientras no llega está en blanco o vacío. */
+  .estado-video {
+    position: absolute;
+    inset: auto 0.75rem 0.75rem;
+    padding: 0.625rem 0.75rem;
+    border-radius: 0.5rem;
+    background: var(--hondura);
+    color: var(--espuma);
+    font-size: 0.9375rem;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .estado-video:empty {
+    padding: 0;
+  }
+
+  /* Siempre uno bajo otro: si unas fichas partieran el renglón y otras no, las fotos se desalinearían. */
+  .carril .acciones {
+    flex-direction: column;
+    align-items: flex-start;
+    row-gap: 0.25rem;
+    margin-top: 0.5rem;
+  }
+
+  /* Sin coral: el acento es para escribirle a David, y aquí habría cinco. */
+  .reproducir {
+    min-height: 44px;
+    padding-inline: 1rem;
+    border: 1px solid rgb(242 251 250 / 0.55);
+    border-radius: 0.5rem;
+    font-weight: 650;
+    cursor: pointer;
+  }
+
   /* En celular, las fotos pares se corren: el ritmo baja en zigzag sin partir la columna. */
   @media (max-width: 47.99rem) {
     .salidas li:nth-child(even) {

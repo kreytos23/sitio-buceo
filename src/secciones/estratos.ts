@@ -68,6 +68,7 @@ export const SECCIONES = {
   destinos: 12,
   cursos: 18,
   seguridad: 25,
+  galeria: 30,
   resenas: 40,
   // El ascenso final: la única vez que la luz regresa.
   preguntas: 5,

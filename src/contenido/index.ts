@@ -7,3 +7,4 @@ export { preguntas } from './preguntas';
 export { resenas } from './resenas';
 export { seguridad } from './seguridad';
 export { temporadas } from './temporadas';
+export { videos } from './videos';
