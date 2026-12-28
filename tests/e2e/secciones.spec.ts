@@ -313,7 +313,7 @@ test.describe('secciones sin JavaScript', () => {
   });
 });
 
-test('la lectura baja sección por sección y vuelve a 5 m en el ascenso', async ({ page }) => {
+test('la lectura baja sección por sección y sube en el ascenso hasta la superficie', async ({ page }) => {
   await page.goto('/es');
   const lectura = page.getByTestId('metros');
   const actual = page.getByRole('navigation').locator('[aria-current="true"]');
@@ -323,6 +323,7 @@ test('la lectura baja sección por sección y vuelve a 5 m en el ascenso', async
     ['galeria', '30 m', 'Galería'],
     ['resenas', '40 m', 'Reseñas'],
     ['preguntas', '5 m', 'Preguntas'],
+    ['contacto', '0 m', 'Contacto'],
   ] as const) {
     // El principio de la sección a media pantalla: ahí es donde se lee.
     await page.locator(`#${id}`).evaluate((el) => {
@@ -333,13 +334,14 @@ test('la lectura baja sección por sección y vuelve a 5 m en el ascenso', async
   }
 });
 
-test('el tramo del ascenso mide el doble: la luz regresa despacio', async ({ page }) => {
+test('los dos tramos del ascenso miden el doble: la luz regresa despacio', async ({ page }) => {
   await page.goto('/es');
   const altos = await page
     .locator('.tramo')
     .evaluateAll((tramos) => tramos.map((t) => t.getBoundingClientRect().height));
-  expect(altos).toHaveLength(6);
-  expect(altos.at(-1)! / altos[0]!).toBeCloseTo(2, 2);
+  expect(altos).toHaveLength(7);
+  for (const alto of altos.slice(-2)) expect(alto / altos[0]!).toBeCloseTo(2, 2);
+  for (const alto of altos.slice(0, -2)) expect(alto).toBe(altos[0]);
 });
 
 for (const ancho of [320, 375, 768, 1280]) {

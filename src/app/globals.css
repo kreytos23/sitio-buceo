@@ -704,11 +704,6 @@
     margin-inline-start: 6%;
   }
 
-  .preguntas {
-    /* Es el final de la página: lo último no puede quedar bajo el profundímetro. */
-    padding-bottom: calc(var(--franja) + 3rem);
-  }
-
   .columna {
     max-width: 44rem;
   }
@@ -848,6 +843,180 @@
   .filtro input:focus-visible + label {
     outline: 3px solid var(--texto);
     outline-offset: 2px;
+  }
+
+  .contacto {
+    /* Sobre el aire claro el coral de acción no basta como letra: el error usa un rojo más hondo. */
+    --error: #8a1c0a;
+    /* Es el final de la página: lo último no puede quedar bajo el profundímetro. */
+    padding-bottom: calc(var(--franja) + 2rem);
+  }
+
+  /* `minmax(0, …)`: los campos traen un ancho propio que, con letra grande, ensancharía la columna. */
+  .contacto-rejilla,
+  .contacto-directo,
+  .formulario,
+  .campo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contacto-rejilla {
+    display: grid;
+    gap: 3.5rem clamp(3rem, 6vw, 6rem);
+  }
+
+  .contacto-directo {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 1.5rem;
+  }
+
+  .contacto .titulo-seccion {
+    font-size: clamp(min(2.25rem, 11vw), 4.4vw, 4rem);
+  }
+
+  /* El camino directo pesa más que el formulario: más alto, más grande y con el coral. */
+  .boton-grande {
+    justify-content: center;
+    max-width: 100%;
+    min-height: 4.5rem;
+    padding-inline: 2.5rem;
+    font-size: 1.375rem;
+    text-align: center;
+  }
+
+  .formulario {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 36rem;
+  }
+
+  .campo {
+    display: grid;
+    gap: 0.375rem;
+  }
+
+  .campo label {
+    font-weight: 650;
+  }
+
+  .campo :is(input, select, textarea) {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.625rem 0.75rem;
+    border: 1px solid var(--texto);
+    border-radius: 0.5rem;
+    background: var(--espuma);
+    color: var(--texto);
+    /* Nunca menos de 16 px: Safari haría zoom al enfocar. */
+    font-size: max(1rem, 16px);
+  }
+
+  .campo textarea {
+    min-height: 9rem;
+    resize: vertical;
+  }
+
+  .campo [aria-invalid='true'] {
+    border: 2px solid var(--error);
+  }
+
+  .ayuda,
+  .error {
+    font-size: 0.9375rem;
+  }
+
+  .error {
+    color: var(--error);
+    font-weight: 650;
+  }
+
+  /* Ancho fijo: «Enviando…» no encoge el botón. */
+  .boton-secundario {
+    justify-content: center;
+    justify-self: start;
+    min-width: min(14rem, 100%);
+    border: 2px solid var(--texto);
+    background: none;
+    color: var(--texto);
+    cursor: pointer;
+  }
+
+  .boton-secundario:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+
+  .resultado {
+    padding: 0.875rem 1rem;
+    border: 2px solid var(--texto);
+    border-radius: 0.5rem;
+    background: var(--espuma);
+    font-weight: 650;
+  }
+
+  .resultado[role='alert'] {
+    border-color: var(--error);
+  }
+
+  .aviso-corto {
+    font-size: 0.9375rem;
+  }
+
+  /* Dentro de un párrafo la etiqueta se parte con el renglón: una caja quedaría rota. */
+  p .etiqueta {
+    padding: 0;
+    border-width: 0 0 1px;
+    border-style: dashed;
+    border-radius: 0;
+    font-size: inherit;
+  }
+
+  .pie-sitio {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 2rem;
+    margin-top: clamp(4rem, 8vw, 6rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--texto);
+  }
+
+  .pie-sitio ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.5rem;
+  }
+
+  .legal {
+    padding-bottom: clamp(4rem, 10vw, 9rem);
+    overflow-wrap: break-word;
+  }
+
+  .legal .contenedor > p {
+    margin-top: 1rem;
+  }
+
+  .legal h2 {
+    margin-top: 3rem;
+    font-size: clamp(min(1.375rem, 7vw), 2.2vw, 1.75rem);
+    font-stretch: 112%;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .legal section p {
+    max-width: 62ch;
+    margin-top: 0.75rem;
+  }
+
+  .legal nav {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.75rem;
+    margin-top: 3rem;
   }
 
   .privacidad {
@@ -1070,6 +1239,18 @@
 
     .rutas li:nth-child(3n) {
       margin-inline-start: 32%;
+    }
+  }
+
+  @media (max-width: 47.99rem) {
+    .boton-grande {
+      justify-self: stretch;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .contacto-rejilla {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     }
   }
 
@@ -1349,6 +1530,10 @@
 
     .rayos {
       animation: luz 9s ease-in-out infinite alternate;
+    }
+
+    .resultado {
+      animation: aparecer 200ms var(--frenar);
     }
 
     .profundimetro summary,

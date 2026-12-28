@@ -6,7 +6,7 @@ const centrar = (page: Page, selector: string) =>
 const profundimetro = (page: Page) => page.getByRole('navigation', { name: 'Profundidad y secciones' });
 
 /** Lo que marca el final de la página. */
-const FONDO = { metros: '5 m', nombre: 'Preguntas' };
+const FONDO = { metros: '0 m', nombre: 'Contacto' };
 
 const abrirMenu = (page: Page) => profundimetro(page).locator('summary').click();
 
@@ -309,7 +309,9 @@ for (const [idioma, width, height, letra] of [
     // No se enfoca lo oculto (preguntas cerradas, fichas sin elegir). El grupo de destinos es una parada.
     const paradas = await page
       .locator(
-        'header a, main a:not(details a), main button, main summary, main input:checked, main [tabindex="0"]',
+        'header a, main a:not(details a), main button, main summary, main input:checked, main [tabindex="0"], ' +
+          // Los campos del formulario; el campo trampa está oculto y no cuenta.
+          'main form :is(input:not([type="radio"]), select, textarea)',
       )
       .filter({ visible: true })
       .count();

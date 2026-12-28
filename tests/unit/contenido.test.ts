@@ -83,7 +83,7 @@ it('el candado revisa el contenido real', () => {
   expect(erroresDeLanzamiento(sinNombre)).toContain('marca.negocio (pendiente)');
 });
 
-it('el candado detecta precios, cursos, reseñas, pendientes de seguridad y preguntas sin confirmar', () => {
+it('el candado detecta precios, cursos, reseñas, seguridad, preguntas y privacidad sin confirmar', () => {
   expect(erroresDeLanzamiento(contenido)).toEqual(
     expect.arrayContaining([
       'experiencias.safari.precio (ejemplo)',
@@ -91,6 +91,8 @@ it('el candado detecta precios, cursos, reseñas, pendientes de seguridad y preg
       'resenas (pendiente)',
       'seguridad.seguro (pendiente)',
       'preguntas.llevar (pendiente)',
+      'marca.domicilio (pendiente)',
+      'marca.privacidadRevisada (pendiente)',
     ]),
   );
 });
