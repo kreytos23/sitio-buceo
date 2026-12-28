@@ -903,8 +903,27 @@
     background: none;
   }
 
-  .tema {
+  /* El dorado con que Google pinta las suyas: solo aquí, para que se lean como reseña. */
+  .estrellas {
+    display: flex;
+    gap: 0.125rem;
     margin-bottom: 0.75rem;
+    color: #fbbc04;
+  }
+
+  .estrellas svg {
+    width: 1.25em;
+    height: 1.25em;
+  }
+
+  .etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .tema {
     color: #9be0e4;
     font-weight: 650;
   }
@@ -989,7 +1008,13 @@
     max-width: 48ch;
   }
 
-  .dudas details > :last-child {
+  .respuesta {
+    /* Se recorta solo a lo alto: a los lados asoma el contorno del enlace enfocado. */
+    min-height: 0;
+    overflow-y: clip;
+  }
+
+  .respuesta > :last-child {
     margin-bottom: 1.25rem;
   }
 
@@ -1869,8 +1894,29 @@
       transition: transform 160ms var(--frenar);
     }
 
+    .dudas {
+      --abrir: 320ms ease;
+    }
+
     .dudas summary::after {
-      transition: transform 160ms var(--frenar);
+      transition: transform var(--abrir);
+    }
+
+    /* La otra excepción a «solo transform y opacity»: lo de abajo tiene que bajar con la respuesta. */
+    .dudas details::details-content {
+      display: grid;
+      /* De 0fr a 1fr y no de 0 a `auto`: Safari y Firefox no saben animar hasta `auto`. */
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition:
+        grid-template-rows var(--abrir),
+        opacity var(--abrir),
+        content-visibility var(--abrir) allow-discrete;
+    }
+
+    .dudas details[open]::details-content {
+      grid-template-rows: 1fr;
+      opacity: 1;
     }
 
     .profundimetro details[open] ul {

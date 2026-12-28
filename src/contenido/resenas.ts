@@ -9,6 +9,10 @@ type Resena = {
   enlace: string;
   /** De qué salida o curso habla, según lo que cuenta. */
   tema: keyof Textos['resenas']['temas'];
+  /** Las que dio en Google, vistas en su reseña el 28 de diciembre de 2026. */
+  estrellas: 1 | 2 | 3 | 4 | 5;
+  /** Dónde fue. Solo si lo dice la reseña o lo confirma quien la escribió o David. */
+  lugar?: keyof Textos['destinos']['lista'];
 };
 
 /**
@@ -26,6 +30,8 @@ export const resenas: { estado: Estado; lista: Resena[] } = {
       idioma: 'es',
       enlace: 'https://www.google.com/maps/contrib/112116696291266817790/place/ChIJJT3Hy_53NIQRcYsuWBXxclY',
       tema: 'principiantes',
+      estrellas: 5,
+      lugar: 'zihuatanejo',
     },
     {
       autor: 'Ferdinand Hinterholzer',
@@ -34,6 +40,8 @@ export const resenas: { estado: Estado; lista: Resena[] } = {
       idioma: 'es',
       enlace: 'https://www.google.com/maps/contrib/112931647687545453590/place/ChIJJT3Hy_53NIQRcYsuWBXxclY',
       tema: 'ballenas',
+      estrellas: 5,
+      lugar: 'zihuatanejo',
     },
     {
       autor: 'Carlos Rivera Alvarez Morphy',
@@ -42,6 +50,8 @@ export const resenas: { estado: Estado; lista: Resena[] } = {
       idioma: 'es',
       enlace: 'https://www.google.com/maps/contrib/110253991118175532094/place/ChIJJT3Hy_53NIQRcYsuWBXxclY',
       tema: 'open-water',
+      estrellas: 5,
+      lugar: 'zihuatanejo',
     },
     {
       autor: 'debbie and ken Bail',
@@ -50,6 +60,8 @@ export const resenas: { estado: Estado; lista: Resena[] } = {
       idioma: 'en',
       enlace: 'https://www.google.com/maps/contrib/104976160169865021136/place/ChIJJT3Hy_53NIQRcYsuWBXxclY',
       tema: 'sardina',
+      estrellas: 5,
+      lugar: 'bahia-magdalena',
     },
     {
       autor: 'Kelly Fish',
@@ -58,6 +70,8 @@ export const resenas: { estado: Estado; lista: Resena[] } = {
       idioma: 'en',
       enlace: 'https://www.google.com/maps/contrib/115870802670068634465/place/ChIJJT3Hy_53NIQRcYsuWBXxclY',
       tema: 'avanzados',
+      estrellas: 5,
+      lugar: 'zihuatanejo',
     },
   ],
 };

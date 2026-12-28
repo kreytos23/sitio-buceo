@@ -200,9 +200,10 @@ export const en: Textos = {
     titulo: 'What people say after a trip with David',
     texto: 'Full Google reviews, in the language they were written in. Each name links to the original.',
     enlace: 'Read all the reviews on Google',
+    estrellas: '{n} out of 5 stars on Google',
     temas: {
       principiantes: 'Beginner class',
-      ballenas: 'Whales in Zihuatanejo',
+      ballenas: 'Whale watching',
       'open-water': 'Open Water certification',
       sardina: 'Sardine run',
       avanzados: 'Advanced and Rescue courses',
