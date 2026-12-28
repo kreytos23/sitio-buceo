@@ -306,6 +306,8 @@ for (const [idioma, width, height, letra] of [
     await page.setViewportSize({ width, height });
     await page.goto(`/${idioma}`);
     await page.addStyleTag({ content: `html { font-size: ${letra}px }` });
+    // Las flechas de la galería salen al final, ya medido el carril: contar antes deja paradas fuera.
+    await expect(page.locator('.flechas')).not.toHaveAttribute('hidden');
     // No se enfoca lo oculto (preguntas cerradas, fichas sin elegir). El grupo de destinos es una parada.
     const paradas = await page
       .locator(
