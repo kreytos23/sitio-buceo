@@ -76,7 +76,6 @@ El plan gratuito de Resend admite 100 correos al día: quien abuse del formulari
 - Si hoy ofrece Revillagigedo, Michoacán y el Caribe mexicano.
 - Número de instructor, seguro, primeros auxilios y oxígeno a bordo, tamaño de los grupos.
 - Qué llevar y qué pasa con mal clima.
-- Permiso de quienes escribieron las reseñas que se citan.
 - Nombre del negocio y domicilio.
 - Aprobar los textos y revisar el aviso de privacidad.
 - Año en que empezó los safaris en Bahía Magdalena.

@@ -7,7 +7,7 @@ import { Flechas } from './Flechas';
 import { Reproductor } from './Reproductor';
 
 /** Igual que los anchos de `.carril > li` en globals.css. Las dos capas la comparten: una sola descarga. */
-const MEDIDAS = '(min-width: 48rem) 22rem, 80vw';
+const MEDIDAS = '(min-width: 100rem) 27rem, (min-width: 48rem) 22rem, 80vw';
 
 const LUGARES = ['todos', 'baja', 'zihuatanejo'] as const;
 

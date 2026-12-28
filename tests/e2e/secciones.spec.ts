@@ -156,43 +156,71 @@ for (const idioma of ['es', 'en'] as const) {
   });
 }
 
-/** Alto de la línea de cada curso: es lo que cuelga, a escala. */
+/** Los tres cabos del dibujo: el largo de cada uno es la profundidad de su curso, a escala. */
 const cabos = (page: Page) =>
-  page.locator('#cursos li').evaluateAll((lista) =>
-    lista.map((li) => {
-      const cuerpo = li.querySelector('.curso-cuerpo')!;
-      const enEscritorio = getComputedStyle(li, '::before').content !== 'none';
-      const linea = getComputedStyle(enEscritorio ? li : cuerpo, '::before');
+  page.locator('#cursos .cabo').evaluateAll((lista) =>
+    lista.map((cabo) => {
+      const linea = getComputedStyle(cabo, '::before');
+      const buzo = cabo.querySelector('.buzo')!;
       return {
         alto: parseFloat(linea.height),
-        arriba: li.getBoundingClientRect().top,
-        animacion: linea.animationName,
+        arriba: cabo.getBoundingClientRect().top,
+        izquierda: cabo.getBoundingClientRect().left,
+        texto: buzo.textContent,
+        animaciones: [linea.animationName, getComputedStyle(buzo).animationName],
       };
     }),
   );
 
-for (const ancho of [375, 1280]) {
-  test(`las líneas de los cursos miden en proporción a su profundidad (${ancho} px)`, async ({ page }) => {
+for (const ancho of [320, 375, 1280, 1920]) {
+  test(`los buzos cuelgan en proporción a la profundidad de su curso (${ancho} px)`, async ({ page }) => {
     await page.setViewportSize({ width: ancho, height: 900 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/es');
     const [bautizo, abierto, avanzado] = await cabos(page);
+    expect([bautizo!.texto, abierto!.texto, avanzado!.texto]).toEqual(['12 m', '18 m', '30 m']);
     expect(bautizo!.alto).toBeGreaterThan(48);
     expect(abierto!.alto / bautizo!.alto).toBeCloseTo(18 / 12, 2);
     expect(avanzado!.alto / bautizo!.alto).toBeCloseTo(30 / 12, 2);
-    // En escritorio cuelgan del mismo punto; en celular van una tras otra.
-    if (ancho >= 768) expect(new Set([bautizo!.arriba, abierto!.arriba, avanzado!.arriba]).size).toBe(1);
+    // Los tres salen de la misma superficie.
+    expect(new Set([bautizo!.arriba, abierto!.arriba, avanzado!.arriba]).size).toBe(1);
+
+    // Cada rótulo cabe en el dibujo y no pisa el cabo de al lado.
+    const fuera = await page.locator('#cursos .corte').evaluate((corte) => {
+      const marco = corte.getBoundingClientRect();
+      const lista = [...corte.querySelectorAll('.cabo')];
+      return lista.filter((cabo, i) => {
+        const buzo = cabo.querySelector('.buzo')!.getBoundingClientRect();
+        const limite = lista[i + 1]?.getBoundingClientRect().left ?? marco.right;
+        return buzo.right > limite || buzo.bottom > marco.bottom;
+      }).length;
+    });
+    expect(fuera).toBe(0);
+
+    // En escritorio cada curso queda debajo de su buzo.
+    if (ancho >= 768) {
+      const cursos = await page
+        .locator('#cursos li')
+        .evaluateAll((lista) => lista.map((li) => Math.round(li.getBoundingClientRect().left)));
+      expect(cursos).toEqual([bautizo, abierto, avanzado].map((c) => Math.round(c!.izquierda)));
+    }
   });
 }
 
-test('la línea baja al entrar en pantalla', async ({ page }) => {
+test('el cabo y su buzo bajan al entrar en pantalla', async ({ page }) => {
   await page.goto('/es');
-  expect((await cabos(page)).map((c) => c.animacion)).toEqual(['cabo', 'cabo', 'cabo']);
+  expect((await cabos(page)).map((c) => c.animaciones)).toEqual(Array(3).fill(['cabo', 'bajar']));
 });
 
-test('con menos movimiento las líneas se ven completas', async ({ page }) => {
+test('con menos movimiento los cabos se ven completos', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/es');
-  expect((await cabos(page)).map((c) => c.animacion)).toEqual(['none', 'none', 'none']);
+  expect((await cabos(page)).map((c) => c.animaciones)).toEqual(Array(3).fill(['none', 'none']));
+});
+
+test('lo que cuenta el dibujo de los cursos no se anuncia dos veces', async ({ page }) => {
+  await page.goto('/es');
+  await expect(page.locator('#cursos .corte')).toHaveAttribute('aria-hidden', 'true');
 });
 
 for (const [idioma, caso] of [

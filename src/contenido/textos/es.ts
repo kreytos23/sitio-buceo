@@ -196,6 +196,13 @@ export const es = {
     texto:
       'Reseñas completas de Google, en el idioma en que se escribieron. Cada nombre lleva a la original.',
     enlace: 'Leer todas las reseñas en Google',
+    temas: {
+      principiantes: 'Clase para principiantes',
+      ballenas: 'Ballenas en Zihuatanejo',
+      'open-water': 'Certificación Open Water',
+      sardina: 'Corrida de la sardina',
+      avanzados: 'Cursos Advanced y Rescue',
+    },
   },
   contacto: {
     titulo: 'Cuéntale a David qué quieres hacer',
