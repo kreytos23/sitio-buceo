@@ -5,7 +5,7 @@ import { textos } from '@/contenido/textos';
 import { erroresDeLanzamiento } from '@/dominio/lanzamiento';
 import { SECCIONES } from '@/secciones/estratos';
 
-const { cursos, destinos, experiencias, fotos, marca, preguntas, seguridad, temporadas } = contenido;
+const { cursos, destinos, experiencias, fotos, marca, preguntas, resenas, seguridad, temporadas } = contenido;
 const ids = (lista: readonly { id: string }[]) => lista.map((x) => x.id).sort();
 
 function hojas(valor: unknown, ruta = ''): [string, unknown][] {
@@ -110,6 +110,18 @@ it('cada curso va más hondo que el anterior', () => {
 it('cada respuesta con dato de terceros enlaza a su fuente', () => {
   const conFuente = preguntas.filter((p) => 'fuente' in p);
   expect(ids(conFuente)).toEqual(['avion', 'empezar', 'nadar', 'salud']);
+});
+
+it('cada reseña enlaza a la original de su autor en la ficha de Google', () => {
+  const enlaces = resenas.lista.map((r) => r.enlace);
+  expect(enlaces).not.toHaveLength(0);
+  expect(new Set(enlaces).size).toBe(enlaces.length);
+  // El identificador del final es el de la ficha de David: sin él se abre el perfil de la persona.
+  for (const enlace of enlaces) {
+    expect(enlace).toMatch(
+      /^https:\/\/www\.google\.com\/maps\/contrib\/\d+\/place\/ChIJJT3Hy_53NIQRcYsuWBXxclY$/,
+    );
+  }
 });
 
 it('una cifra y su «m» no se separan en dos líneas', () => {
