@@ -71,10 +71,16 @@ it('la marca solo se escribe en marca.ts', () => {
   const prohibidos = [marca.negocio.valor, marca.telefono.valor.replace('+52', ''), 'pacificdivetrips'].map(
     compacto,
   );
+  // Una reseña se cita literal: si nombra al negocio, se queda así aunque el nombre cambie.
+  const citas = resenas.lista.map((r) => r.texto.replaceAll('\n', '\\n'));
+  const sinCitas = (codigo: string) => citas.reduce((resto, cita) => resto.replace(cita, ''), codigo);
   const culpables = globSync('src/**/*.{ts,tsx}')
     .map((ruta) => ruta.replaceAll('\\', '/'))
     .filter((ruta) => ruta !== 'src/contenido/marca.ts')
-    .filter((ruta) => prohibidos.some((texto) => compacto(readFileSync(ruta, 'utf8')).includes(texto)));
+    .filter((ruta) => {
+      const codigo = compacto(sinCitas(readFileSync(ruta, 'utf8')));
+      return prohibidos.some((texto) => codigo.includes(texto));
+    });
   expect(culpables).toEqual([]);
 });
 
