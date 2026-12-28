@@ -51,6 +51,10 @@
     background: linear-gradient(var(--inicio), var(--fin));
   }
 
+  .ascenso {
+    height: clamp(16rem, 56vh, 36rem);
+  }
+
   .titulo {
     font-stretch: var(--ancho-titulo);
     font-weight: 750;
@@ -120,6 +124,8 @@
 
   .barra {
     display: flex;
+    flex-wrap: wrap;
+    column-gap: 1rem;
     justify-content: space-between;
     align-items: center;
     padding-block: 0.75rem;
@@ -222,13 +228,45 @@
 
   .salidas h3 {
     margin-top: 1rem;
-    font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+    font-size: clamp(min(1.5rem, 9vw), 2.6vw, 2.25rem);
   }
 
   .salidas p,
   .rutas p {
     max-width: 42ch;
     margin-top: 0.375rem;
+  }
+
+  .precio {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.75rem;
+    margin-top: 0.75rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* La cifra no se parte; la etiqueta sí puede. */
+  .precio > span:first-child {
+    white-space: nowrap;
+  }
+
+  .etiqueta {
+    padding-inline: 0.5rem;
+    border: 1px solid;
+    border-radius: 0.25rem;
+    font-size: 0.8125rem;
+  }
+
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.5rem;
+  }
+
+  /* El acento no llega a 4.5:1 como letra en todas las profundidades: se distingue por el peso. */
+  .preguntar {
+    font-weight: 700;
   }
 
   .rutas {
@@ -245,10 +283,1021 @@
     margin-top: clamp(2.5rem, 6vw, 4.5rem);
   }
 
+  /* La carta: en celular ilustra la lista; en pantalla ancha, es el selector. */
+  .atlas {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3rem);
+    margin-top: clamp(2rem, 5vw, 4rem);
+  }
+
+  .atlas > * {
+    min-width: 0;
+  }
+
+  .atlas .rutas {
+    margin-top: 0;
+  }
+
+  .carta {
+    position: relative;
+    /* `clip` y no `hidden`: enfocar un marcador no debe desplazar la carta por dentro. */
+    overflow: clip;
+    aspect-ratio: 1070 / 645;
+    border-radius: 0.5rem;
+  }
+
+  .carta-zoom {
+    position: absolute;
+    inset: 0;
+  }
+
+  .carta-mar {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .carta-mar use {
+    fill: none;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+
+  /* Las líneas finas entre tonos: las isóbatas de una carta. */
+  .isobata {
+    stroke: rgb(155 224 228 / 0.28);
+  }
+
+  .orilla {
+    stroke: rgb(201 242 241 / 0.7);
+    stroke-width: 3;
+  }
+
+  .tierra {
+    fill: #03233a;
+  }
+
+  .vecina {
+    fill: #052d48;
+  }
+
+  .carta-mar .islas {
+    fill: #03233a;
+    stroke: rgb(201 242 241 / 0.7);
+    stroke-width: 1.5;
+  }
+
+  .frontera {
+    fill: none;
+    stroke: rgb(201 242 241 / 0.4);
+    stroke-width: 1.5;
+    stroke-dasharray: 9 4 2 4;
+  }
+
+  .ruta {
+    fill: none;
+    stroke: #c9f2f1;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    opacity: 0.6;
+  }
+
+  /* En celular no hay marcador donde terminan: las pendientes no se trazan. */
+  .ruta-punteada {
+    display: none;
+    stroke-dasharray: 1 9;
+  }
+
+  .carta-nota {
+    margin-top: 0.75rem;
+    font-size: 0.8125rem;
+  }
+
+  .marcas {
+    display: none;
+  }
+
+  /* Un punto sin tamaño sobre la carta: el nombre se acomoda alrededor. */
+  .marca {
+    position: absolute;
+    width: 0;
+    height: 0;
+  }
+
+  .nombre {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    white-space: nowrap;
+    border-radius: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 650;
+    line-height: 1.2;
+    text-shadow:
+      0 0 3px #03233a,
+      0 0 6px #03233a;
+  }
+
+  /* El centro del punto cae a 11 px de las orillas del nombre: de ahí los -11 px. */
+  .punto {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+  }
+
+  .punto::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--texto);
+    border-radius: 50%;
+    background: var(--texto);
+    box-shadow: 0 0 0 2px #03233a;
+  }
+
+  .lado-abajo-derecha {
+    top: -11px;
+    left: -11px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .lado-abajo-derecha > :last-child {
+    margin-inline-start: 0.75rem;
+  }
+
+  /* El nombre a la altura del punto; el resto del área, hacia abajo. */
+  .lado-derecha {
+    top: -11px;
+    left: -11px;
+    align-items: flex-start;
+  }
+
+  .lado-derecha > :last-child {
+    margin-top: 0.125rem;
+  }
+
+  .lado-abajo {
+    top: -11px;
+    flex-direction: column;
+    transform: translateX(-50%);
+  }
+
+  .lado-arriba {
+    bottom: -11px;
+    flex-direction: column-reverse;
+    transform: translateX(-50%);
+  }
+
+  .lado-izquierda {
+    top: 0;
+    right: -11px;
+    flex-direction: row-reverse;
+    transform: translateY(-50%);
+  }
+
+  .temporada-destino {
+    font-weight: 650;
+  }
+
+  .rutas .etiqueta {
+    width: fit-content;
+  }
+
+  .rutas .por-confirmar h3 {
+    font-size: clamp(min(1.375rem, 7vw), 2.4vw, 1.75rem);
+  }
+
+  .rutas .acciones {
+    margin-top: 0.5rem;
+  }
+
+  @media (min-width: 64rem) {
+    /* La ficha al lado; con la letra muy grande baja sola en lugar de salirse. */
+    .atlas {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .atlas > :first-child {
+      flex: 2 1 30rem;
+    }
+
+    .atlas .rutas {
+      flex: 1 1 16rem;
+    }
+
+    .marcas,
+    .ruta-punteada {
+      display: block;
+    }
+
+    .rotulo {
+      display: none;
+    }
+
+    .marca {
+      transform: scale(calc(1 / var(--acercar)));
+    }
+
+    .nombre {
+      font-size: 0.875rem;
+    }
+
+    .marcas label {
+      cursor: pointer;
+    }
+
+    .marcas input:focus-visible + label {
+      /* Por fuera: hacia dentro cruzaría las letras. */
+      outline: 3px solid var(--texto);
+      outline-offset: 2px;
+    }
+
+    /* Por confirmar: punto hueco. */
+    .sin-confirmar .punto::before {
+      background: #03233a;
+    }
+
+    /* El elegido cambia de forma y de tamaño, no solo de color. */
+    .marcas input:checked + label {
+      font-weight: 800;
+      text-decoration: underline 2px;
+      text-underline-offset: 0.3em;
+    }
+
+    .marcas input:checked + label .punto::before {
+      width: 14px;
+      height: 14px;
+      border-radius: 2px;
+      transform: rotate(45deg);
+    }
+
+    @supports selector(:has(*)) {
+      /* La regla que enseña la elegida la escribe Mapa.tsx. */
+      .atlas .rutas {
+        gap: 0;
+      }
+
+      .atlas .rutas > li {
+        display: none;
+      }
+
+      .rutas .por-confirmar h3,
+      .rutas h3 {
+        font-size: clamp(2rem, 3.4vw, 3.25rem);
+      }
+    }
+  }
+
+  .bajo-titulo {
+    margin-top: 1rem;
+  }
+
+  /* En celular: la profundidad a la izquierda, su línea y el curso. Con letra muy grande, se apilan. */
+  .cursos {
+    display: grid;
+    gap: 3.5rem;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .cursos li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 1rem;
+    --escala: 0.5rem;
+  }
+
+  .curso-hondo {
+    order: -1;
+    width: min(6rem, 30vw);
+    white-space: nowrap;
+    font-size: min(2.5rem, 11vw);
+    font-stretch: var(--ancho-titulo);
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  .curso-hondo span {
+    display: block;
+    font-size: 1rem;
+    font-stretch: 100%;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .curso-cuerpo {
+    position: relative;
+    flex: 1 1 11rem;
+    min-width: 0;
+    padding-inline-start: 1.25rem;
+  }
+
+  .curso-cuerpo h3 {
+    font-stretch: var(--ancho-titulo);
+    font-size: clamp(min(1.5rem, 8vw), 2.4vw, 2rem);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .curso-cuerpo p {
+    max-width: 36ch;
+    margin-top: 0.5rem;
+  }
+
+  /* El largo de la línea es el dato: metros a escala. */
+  .curso-cuerpo::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2px;
+    height: calc(var(--metros) * var(--escala));
+    background: currentColor;
+    transform-origin: top;
+  }
+
+  .nota {
+    max-width: 56ch;
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+    font-size: 0.9375rem;
+  }
+
+  /* Se lee como carta: texto grande y, debajo, los pasos en renglones. */
+  .lectura {
+    max-width: 52rem;
+  }
+
+  .grande {
+    max-width: 30ch;
+    margin-top: clamp(2rem, 5vw, 3rem);
+    font-size: clamp(min(1.5rem, 7vw), 3vw, 2rem);
+    line-height: 1.3;
+    text-wrap: pretty;
+  }
+
+  .pasos {
+    margin-top: clamp(3rem, 7vw, 5rem);
+  }
+
+  .pasos li {
+    display: grid;
+    gap: 0.5rem 2rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid rgb(242 251 250 / 0.3);
+  }
+
+  .pasos h3 {
+    font-stretch: var(--ancho-titulo);
+    font-size: clamp(min(1.375rem, 7vw), 2.2vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  .pasos p {
+    max-width: 48ch;
+  }
+
+  /* A 40 m casi no hay luz: el vacío es la composición. */
+  .fondo {
+    padding-block: clamp(8rem, 22vw, 18rem);
+  }
+
+  .fondo .titulo-seccion {
+    max-width: 18ch;
+    font-size: clamp(min(3.5rem, 15vw), 11vw, 9rem);
+  }
+
+  .fondo .entrada {
+    margin-top: 2rem;
+  }
+
+  .citas {
+    display: grid;
+    gap: 3rem;
+    margin-block: 4rem 2rem;
+  }
+
+  .citas blockquote p {
+    display: -webkit-box;
+    max-width: 40ch;
+    overflow: hidden;
+    font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  /* Sangrías distintas: voces sueltas, no una lista de fichas. */
+  .citas li:nth-child(3n + 2) {
+    margin-inline-start: 12%;
+  }
+
+  .citas li:nth-child(3n) {
+    margin-inline-start: 6%;
+  }
+
+  .columna {
+    max-width: 44rem;
+  }
+
+  .dudas {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .dudas details {
+    border-top: 1px solid rgb(242 251 250 / 0.35);
+  }
+
+  .dudas summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    min-height: 44px;
+    /* El margen derecho es el sitio de las esquinas de la flecha girada. */
+    padding: 1.25rem 0.25rem 1.25rem 0;
+    font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+    font-weight: 650;
+    line-height: 1.3;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .dudas summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .dudas summary::after {
+    content: '';
+    flex: none;
+    width: 0.6rem;
+    height: 0.6rem;
+    border: solid;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+
+  .dudas details[open] summary::after {
+    transform: rotate(225deg);
+  }
+
+  .dudas p {
+    max-width: 48ch;
+  }
+
+  .dudas details > :last-child {
+    margin-bottom: 1.25rem;
+  }
+
+  .mandos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .filtro {
+    display: none;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .flechas {
+    display: none;
+    gap: 0.5rem;
+    margin-inline-start: auto;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .flechas:not([hidden]) {
+      display: flex;
+    }
+  }
+
+  .flechas button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgb(242 251 250 / 0.55);
+    border-radius: 0.5rem;
+    cursor: pointer;
+  }
+
+  .flechas button::before {
+    content: '';
+    width: 0.6rem;
+    height: 0.6rem;
+    border: solid;
+    border-width: 0 2px 2px 0;
+    transform: translateX(-0.15rem) rotate(-45deg);
+  }
+
+  .flechas button:first-child::before {
+    transform: translateX(0.15rem) rotate(135deg);
+  }
+
+  .flechas button[aria-disabled='true'] {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  /* Sin `:has()` no filtraría: mejor no ofrecerlo. */
+  @supports selector(:has(*)) {
+    .filtro {
+      display: flex;
+    }
+
+    .galeria:has(#lugar-baja:checked) [data-lugar='zihuatanejo'],
+    .galeria:has(#lugar-zihuatanejo:checked) [data-lugar='baja'] {
+      display: none;
+    }
+  }
+
+  .filtro label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 1rem;
+    border: 1px solid rgb(242 251 250 / 0.55);
+    border-radius: 0.5rem;
+    cursor: pointer;
+  }
+
+  .filtro input:checked + label {
+    border-color: var(--texto);
+    background: var(--texto);
+    color: var(--hondura);
+    font-weight: 700;
+  }
+
+  .filtro input:focus-visible + label {
+    outline: 3px solid var(--texto);
+    outline-offset: 2px;
+  }
+
+  .contacto {
+    /* Sobre el aire claro el coral de acción no basta como letra: el error usa un rojo más hondo. */
+    --error: #8a1c0a;
+    /* Es el final de la página: lo último no puede quedar bajo el profundímetro. */
+    padding-bottom: calc(var(--franja) + 2rem);
+  }
+
+  /* `minmax(0, …)`: los campos traen un ancho propio que, con letra grande, ensancharía la columna. */
+  .contacto-rejilla,
+  .contacto-directo,
+  .formulario,
+  .campo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contacto-rejilla {
+    display: grid;
+    gap: 3.5rem clamp(3rem, 6vw, 6rem);
+  }
+
+  .contacto-directo {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 1.5rem;
+  }
+
+  .contacto .titulo-seccion {
+    font-size: clamp(min(2.25rem, 11vw), 4.4vw, 4rem);
+  }
+
+  /* El camino directo pesa más que el formulario: más alto, más grande y con el coral. */
+  .boton-grande {
+    justify-content: center;
+    max-width: 100%;
+    min-height: 4.5rem;
+    padding-inline: 2.5rem;
+    font-size: 1.375rem;
+    text-align: center;
+  }
+
+  .formulario {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 36rem;
+  }
+
+  .campo {
+    display: grid;
+    gap: 0.375rem;
+  }
+
+  .campo label {
+    font-weight: 650;
+  }
+
+  .campo :is(input, select, textarea) {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.625rem 0.75rem;
+    border: 1px solid var(--texto);
+    border-radius: 0.5rem;
+    background: var(--espuma);
+    color: var(--texto);
+    /* Nunca menos de 16 px: Safari haría zoom al enfocar. */
+    font-size: max(1rem, 16px);
+  }
+
+  .campo textarea {
+    min-height: 9rem;
+    resize: vertical;
+  }
+
+  .campo [aria-invalid='true'] {
+    border: 2px solid var(--error);
+  }
+
+  .ayuda,
+  .error {
+    font-size: 0.9375rem;
+  }
+
+  .error {
+    color: var(--error);
+    font-weight: 650;
+  }
+
+  /* Ancho fijo: «Enviando…» no encoge el botón. */
+  .boton-secundario {
+    justify-content: center;
+    justify-self: start;
+    min-width: min(14rem, 100%);
+    border: 2px solid var(--texto);
+    background: none;
+    color: var(--texto);
+    cursor: pointer;
+  }
+
+  .boton-secundario:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+
+  .resultado {
+    padding: 0.875rem 1rem;
+    border: 2px solid var(--texto);
+    border-radius: 0.5rem;
+    background: var(--espuma);
+    font-weight: 650;
+  }
+
+  .resultado[role='alert'] {
+    border-color: var(--error);
+  }
+
+  .aviso-corto {
+    font-size: 0.9375rem;
+  }
+
+  /* Dentro de un párrafo la etiqueta se parte con el renglón: una caja quedaría rota. */
+  p .etiqueta {
+    padding: 0;
+    border-width: 0 0 1px;
+    border-style: dashed;
+    border-radius: 0;
+    font-size: inherit;
+  }
+
+  .pie-sitio {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 2rem;
+    margin-top: clamp(4rem, 8vw, 6rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--texto);
+  }
+
+  .pie-sitio ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.5rem;
+  }
+
+  .legal {
+    padding-bottom: clamp(4rem, 10vw, 9rem);
+    overflow-wrap: break-word;
+  }
+
+  .legal .contenedor > p {
+    margin-top: 1rem;
+  }
+
+  .legal h2 {
+    margin-top: 3rem;
+    font-size: clamp(min(1.375rem, 7vw), 2.2vw, 1.75rem);
+    font-stretch: 112%;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .legal section p {
+    max-width: 62ch;
+    margin-top: 0.75rem;
+  }
+
+  .legal nav {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.75rem;
+    margin-top: 3rem;
+  }
+
+  /* 404 y error: el aire arriba y, hasta el final de la pantalla, el agua quieta. */
+  .pantalla-aviso {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    background: #0870a6;
+    overflow-wrap: break-word;
+  }
+
+  .pantalla-aviso .estrato {
+    padding-block: clamp(2rem, 8vh, 6rem);
+  }
+
+  .pantalla-aviso h1 {
+    margin-top: clamp(3rem, 10vh, 7rem);
+  }
+
+  .pantalla-aviso .entrada {
+    margin-top: 1.25rem;
+  }
+
+  .salidas-aviso {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+    margin-top: 2rem;
+  }
+
+  .salidas-aviso .boton {
+    cursor: pointer;
+  }
+
+  /* La onda es el borde inferior del aire, con el color con el que termina la superficie. */
+  .agua-quieta {
+    flex: 1;
+    min-height: 8rem;
+    background: linear-gradient(#0870a6, #042b47);
+  }
+
+  .agua-quieta svg {
+    display: block;
+    width: 100%;
+    height: clamp(1.5rem, 4vw, 3.5rem);
+    fill: #9be0e4;
+  }
+
+  .privacidad {
+    max-width: 56ch;
+    margin-top: 1rem;
+    font-size: 0.9375rem;
+  }
+
+  /* A sangre: empieza alineado con el texto y termina en el borde de la pantalla. */
+  .carril {
+    --sangria: max(clamp(1rem, 4vw, 4rem), (100% - 80rem) / 2);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--sangria);
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    /* La barra queda a la vista: con ratón es la forma de recorrerlo. */
+    scrollbar-width: thin;
+    scrollbar-color: rgb(242 251 250 / 0.5) transparent;
+    outline-offset: -3px;
+  }
+
+  .carril ul {
+    display: flex;
+    align-items: flex-end;
+    gap: 1.25rem;
+    width: max-content;
+    padding: 0.5rem var(--sangria) 1rem;
+  }
+
+  /* Anchos distintos con la misma proporción dan las alturas distintas. El tope en svh: que la ficha quepa. */
+  .carril li {
+    width: min(var(--ancho), var(--tope), var(--corto));
+    min-width: 13rem;
+    scroll-snap-align: center;
+    --ancho: 22rem;
+    --tope: 80vw;
+    --corto: 40svh;
+  }
+
+  .carril li:nth-child(5n + 2) {
+    --ancho: 18rem;
+    --tope: 66vw;
+    --corto: 33svh;
+  }
+
+  .carril li:nth-child(5n + 3) {
+    --ancho: 20.5rem;
+    --tope: 74vw;
+    --corto: 37svh;
+  }
+
+  .carril li:nth-child(5n + 4) {
+    --ancho: 17rem;
+    --tope: 62vw;
+    --corto: 31svh;
+  }
+
+  .carril li:nth-child(5n) {
+    --ancho: 19.5rem;
+    --tope: 70vw;
+    --corto: 35svh;
+  }
+
+  .marco {
+    position: relative;
+    /* `clip` y no `hidden`: no debe contar como contenedor con desplazamiento. */
+    overflow: clip;
+    aspect-ratio: 9 / 16;
+    border-radius: 0.5rem;
+    background: var(--hondura);
+  }
+
+  /* Con medidas de contenedor, el haz y su imagen se dimensionan contra la foto. */
+  .linterna {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    container-type: size;
+    background: #1f74b0;
+  }
+
+  .linterna img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100cqw;
+    height: 100cqh;
+    max-width: none;
+    object-fit: cover;
+  }
+
+  /* A 30 m solo queda el azul: la foto en grises multiplicada por el color del agua. */
+  .apagada {
+    filter: grayscale(1) contrast(1.15);
+    mix-blend-mode: multiply;
+  }
+
+  .luz {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  /* El haz: un círculo de borde suave. Se mueve con `transform`; la máscara no cambia. */
+  .linterna[data-luz='haz'] .luz {
+    inset: 0 auto auto 0;
+    width: 80cqw;
+    height: 80cqw;
+    mask-image: radial-gradient(closest-side, #000 55%, transparent);
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+
+  .linterna[data-luz='haz'][data-encendida] .luz {
+    opacity: 1;
+  }
+
+  /* Al pasar por el centro del carril recupera el color. Sin soporte, se queda a color. */
+  @supports (animation-timeline: view(inline)) {
+    .linterna[data-luz='toque'] .luz {
+      animation: revelar linear both;
+      animation-timeline: view(inline);
+      animation-range: cover;
+    }
+  }
+
+  /* Con teclado o con un toque, la foto entera. Gana a lo que el haz dejó escrito en el nodo. */
+  .carril li:focus-within .linterna[data-luz] .luz {
+    width: 100cqw;
+    height: 100cqh;
+    mask-image: none;
+    opacity: 1;
+    transform: none !important;
+    animation: none;
+    transition: opacity 200ms ease;
+  }
+
+  .carril li:focus-within .linterna[data-luz] .luz img {
+    transform: none !important;
+  }
+
+  @keyframes revelar {
+    0%,
+    100% {
+      opacity: 0;
+    }
+
+    30%,
+    70% {
+      opacity: 1;
+    }
+  }
+
+  .pie {
+    margin-top: 0.75rem;
+    font-weight: 650;
+    line-height: 1.3;
+    /* Dos renglones siempre: los botones quedan a la misma altura. */
+    min-height: 2.6em;
+  }
+
+  .marco iframe {
+    width: 100%;
+    height: 100%;
+    /* Mientras Instagram no pinta nada, el hueco se sigue viendo. */
+    border: 1px solid rgb(242 251 250 / 0.35);
+    border-radius: 0.5rem;
+    /* Por dentro: el marco recorta lo que salga. */
+    outline-offset: -3px;
+  }
+
+  /* Encima del video, que mientras no llega está en blanco o vacío. */
+  .estado-video {
+    position: absolute;
+    inset: auto 0.75rem 0.75rem;
+    padding: 0.625rem 0.75rem;
+    border-radius: 0.5rem;
+    background: var(--hondura);
+    color: var(--espuma);
+    font-size: 0.9375rem;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .estado-video:empty {
+    padding: 0;
+  }
+
+  /* Siempre uno bajo otro: si unas fichas partieran el renglón y otras no, las fotos se desalinearían. */
+  .carril .acciones {
+    flex-direction: column;
+    align-items: flex-start;
+    row-gap: 0.25rem;
+    margin-top: 0.5rem;
+  }
+
+  /* Sin coral: el acento es para escribirle a David, y aquí habría cinco. */
+  .reproducir {
+    min-height: 44px;
+    padding-inline: 1rem;
+    border: 1px solid rgb(242 251 250 / 0.55);
+    border-radius: 0.5rem;
+    font-weight: 650;
+    cursor: pointer;
+  }
+
   /* En celular, las fotos pares se corren: el ritmo baja en zigzag sin partir la columna. */
   @media (max-width: 47.99rem) {
     .salidas li:nth-child(even) {
       margin-inline-start: 18%;
+    }
+  }
+
+  /* Antes de que haya carta grande, los nombres bajan escalonados. */
+  @media (min-width: 48rem) and (max-width: 63.99rem) {
+    .rutas li:nth-child(3n + 2) {
+      margin-inline-start: 16%;
+    }
+
+    .rutas li:nth-child(3n) {
+      margin-inline-start: 32%;
+    }
+  }
+
+  @media (max-width: 47.99rem) {
+    .boton-grande {
+      justify-self: stretch;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .contacto-rejilla {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     }
   }
 
@@ -288,12 +1337,63 @@
       aspect-ratio: 4 / 3;
     }
 
-    .rutas li:nth-child(3n + 2) {
-      margin-inline-start: 16%;
+    /* Tres cabos que cuelgan del mismo punto, con columnas de distinto ancho. */
+    .cursos {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 3rem 2rem;
+      border-top: 1px solid rgb(242 251 250 / 0.35);
     }
 
-    .rutas li:nth-child(3n) {
-      margin-inline-start: 32%;
+    .cursos li {
+      flex: 4 1 12rem;
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      --escala: 0.6rem;
+    }
+
+    .cursos li:nth-child(2) {
+      flex: 4.5 1 13rem;
+    }
+
+    .cursos li:nth-child(3) {
+      flex: 5.5 1 14rem;
+    }
+
+    .cursos li::before {
+      content: '';
+      order: -2;
+      width: 2px;
+      height: calc(var(--metros) * var(--escala));
+      background: currentColor;
+      transform-origin: top;
+    }
+
+    .curso-hondo {
+      width: auto;
+      font-size: min(5rem, 7vw);
+    }
+
+    .curso-cuerpo {
+      flex: none;
+      padding-inline-start: 0;
+    }
+
+    .curso-cuerpo::before {
+      content: none;
+    }
+
+    /* A la derecha: el título anterior y este no empiezan en el mismo eje. */
+    .lectura {
+      margin-inline-start: auto;
+      margin-inline-end: max(4vw, (100% - 80rem) / 2);
+    }
+
+    .pasos li {
+      grid-template-columns: 2fr 3fr;
+      align-items: baseline;
     }
   }
 
@@ -323,6 +1423,57 @@
     width: 100%;
     height: 100%;
     mask-image: linear-gradient(#000 75%, transparent);
+  }
+
+  /* Sobre la foto, bajo la onda: a la mano de lo que se mueve y lejos de las acciones de la portada. */
+  .pausa {
+    position: absolute;
+    top: clamp(2.5rem, 6vw, 5rem);
+    right: clamp(1rem, 4vw, 4rem);
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 44px;
+    padding-inline: 0.875rem;
+    border: 1px solid #6fa3b5;
+    border-radius: 0.5rem;
+    background: var(--hondura);
+    color: var(--espuma);
+    font-size: 0.875rem;
+    cursor: pointer;
+    /* Por dentro y del color de su letra: la foto de alrededor no garantiza contraste. */
+    --texto: currentColor;
+    outline-offset: -5px;
+  }
+
+  .pausa::before {
+    content: '';
+    width: 0.625rem;
+    height: 0.75rem;
+    border-inline: 3px solid;
+  }
+
+  /* Encendido: se invierte y enseña la flecha de seguir. */
+  .pausa[aria-pressed='true'] {
+    background: var(--espuma);
+    color: var(--hondura);
+  }
+
+  .pausa[aria-pressed='true']::before {
+    width: 0;
+    height: 0;
+    border-block: 0.375rem solid transparent;
+    border-inline-start: 0.625rem solid;
+    border-inline-end: 0;
+  }
+
+  .pausa:active {
+    transform: scale(0.97);
+  }
+
+  .agua:has(.pausa[aria-pressed='true']) :is(.linea-agua, .rayos) {
+    animation-play-state: paused;
   }
 
   .profundimetro {
@@ -414,8 +1565,8 @@
     }
   }
 
-  /* El idioma no tiene metros: se alinea con los nombres. */
-  .profundimetro a[hreflang] {
+  /* El idioma y WhatsApp no tienen metros: se alinean con los nombres. */
+  .profundimetro li:not(:has(span)) a {
     grid-template-columns: 1fr;
     padding-inline-start: 3.5rem;
   }
@@ -433,12 +1584,45 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .particulas {
+    .particulas,
+    .pausa {
       display: none;
     }
   }
 
   @media (prefers-reduced-motion: no-preference) {
+    .carta-zoom {
+      transition: transform 600ms var(--frenar);
+    }
+
+    @supports (animation-timeline: view()) {
+      /* La línea de tiempo es la de la carta entera: un trazo suelto no tiene caja que medir. */
+      .carta-mar {
+        view-timeline-name: --carta;
+      }
+
+      /* La excepción a «solo transform y opacity»: un trazo pequeño que se dibuja. */
+      .ruta-firme {
+        stroke-dasharray: 1;
+        animation: trazar linear both;
+        animation-timeline: --carta;
+        animation-range: entry 20% cover 45%;
+      }
+
+      .ruta-punteada {
+        animation: aparecer linear both;
+        animation-timeline: --carta;
+        animation-range: entry 20% cover 45%;
+      }
+
+      .curso-cuerpo::before,
+      .cursos li::before {
+        animation: cabo linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 40%;
+      }
+    }
+
     .linea-agua {
       animation: oleaje 14s linear infinite;
     }
@@ -447,8 +1631,17 @@
       animation: luz 9s ease-in-out infinite alternate;
     }
 
+    .resultado {
+      animation: aparecer 200ms var(--frenar);
+    }
+
     .profundimetro summary,
-    .profundimetro summary::before {
+    .profundimetro summary::before,
+    .pausa {
+      transition: transform 160ms var(--frenar);
+    }
+
+    .dudas summary::after {
       transition: transform 160ms var(--frenar);
     }
 
@@ -473,6 +1666,24 @@
     to {
       opacity: 1;
       transform: translateX(3%) skewX(3deg);
+    }
+  }
+
+  @keyframes trazar {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+
+  @keyframes aparecer {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes cabo {
+    from {
+      transform: scaleY(0);
     }
   }
 

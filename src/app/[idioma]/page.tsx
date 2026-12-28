@@ -1,20 +1,38 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { temporadas } from '@/contenido';
+import { marca, temporadas } from '@/contenido';
 import { textos } from '@/contenido/textos';
 import { esIdioma } from '@/dominio/idioma';
 import { elegirCampana, hoyEnMexico } from '@/dominio/temporadas';
+import { enlaceWhatsApp } from '@/dominio/whatsapp';
 import { Profundimetro } from '@/movimiento/Profundimetro';
+import { Contacto } from '@/secciones/Contacto';
+import { Cursos } from '@/secciones/Cursos';
 import { Destinos } from '@/secciones/Destinos';
 import { Encabezado } from '@/secciones/Encabezado';
 import { Tramo } from '@/secciones/Estrato';
 import { Experiencias } from '@/secciones/Experiencias';
+import { Galeria } from '@/secciones/Galeria';
 import { SECCIONES, type Seccion } from '@/secciones/estratos';
 import { LineaDeAgua, Portada } from '@/secciones/Portada';
+import { Preguntas } from '@/secciones/Preguntas';
+import { Resenas } from '@/secciones/Resenas';
+import { Seguridad } from '@/secciones/Seguridad';
+import { metadatos } from './metadatos';
 
 // La campaña depende de la fecha: se regenera cada hora.
 export const revalidate = 3600;
 
-const parada = (id: Seccion, nombre: string) => ({ id, nombre, metros: SECCIONES[id] });
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ idioma: string }>;
+}): Promise<Metadata> {
+  const { idioma } = await params;
+  if (!esIdioma(idioma)) return {};
+  const { titulo, descripcion } = textos[idioma].meta;
+  return metadatos(idioma, '', titulo, descripcion);
+}
 
 export default async function Pagina({ params }: { params: Promise<{ idioma: string }> }) {
   const { idioma } = await params;
@@ -28,19 +46,32 @@ export default async function Pagina({ params }: { params: Promise<{ idioma: str
       <main id="contenido">
         <Portada t={t} idioma={idioma} campana={elegirCampana(temporadas, hoy)} />
         <LineaDeAgua t={t} />
-        <Experiencias t={t} />
+        <Experiencias t={t} idioma={idioma} />
         <Tramo desde="experiencias" hasta="destinos" />
-        <Destinos t={t} />
+        <Destinos t={t} idioma={idioma} hoy={hoy} />
+        <Tramo desde="destinos" hasta="cursos" />
+        <Cursos t={t} idioma={idioma} />
+        <Tramo desde="cursos" hasta="seguridad" />
+        <Seguridad t={t} />
+        <Tramo desde="seguridad" hasta="galeria" />
+        <Galeria t={t} />
+        <Tramo desde="galeria" hasta="resenas" />
+        <Resenas t={t} />
+        <Tramo desde="resenas" hasta="preguntas" />
+        <Preguntas t={t} />
+        <Tramo desde="preguntas" hasta="contacto" />
+        <Contacto t={t} idioma={idioma} />
       </main>
       <Profundimetro
         etiqueta={t.comun.profundimetro}
         idioma={idioma}
         otroIdioma={t.comun.otroIdioma}
-        paradas={[
-          parada('superficie', t.portada.seccion),
-          parada('experiencias', t.experiencias.titulo),
-          parada('destinos', t.destinos.titulo),
-        ]}
+        paradas={(Object.keys(SECCIONES) as Seccion[]).map((id) => ({
+          id,
+          nombre: t.menu[id],
+          metros: SECCIONES[id],
+        }))}
+        whatsapp={enlaceWhatsApp(marca.telefono.valor, t.general.mensaje)}
       />
     </>
   );

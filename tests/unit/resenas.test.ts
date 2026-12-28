@@ -1,0 +1,30 @@
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { expect, it, vi } from 'vitest';
+import { textos } from '@/contenido/textos';
+import { Resenas } from '@/secciones/Resenas';
+
+// Hoy no hay reseñas: aquí se sustituyen para ver cómo se mostrarán cuando las haya.
+const datos = vi.hoisted(() => ({
+  estado: 'confirmado',
+  lista: [
+    { autor: 'Persona de prueba', texto: 'Texto de prueba', idioma: 'en', enlace: 'https://example.com/r' },
+  ],
+}));
+vi.mock('@/contenido/resenas', () => ({ resenas: datos }));
+
+const pintar = () => renderToStaticMarkup(createElement(Resenas, { t: textos.es }));
+
+it('cada reseña confirmada es una cita en su idioma, con su autor enlazado', () => {
+  datos.estado = 'confirmado';
+  const html = pintar();
+  expect(html).toContain(
+    '<blockquote lang="en" cite="https://example.com/r"><p>Texto de prueba</p></blockquote>',
+  );
+  expect(html).toContain('href="https://example.com/r">Persona de prueba</a>');
+});
+
+it.each(['ejemplo', 'pendiente'])('una reseña con estado %s no se muestra', (estado) => {
+  datos.estado = estado;
+  expect(pintar()).not.toContain('Texto de prueba');
+});

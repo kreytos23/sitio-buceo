@@ -1,0 +1,13 @@
+# Un PR por semana y por tipo, con todo junto.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+    groups:
+      dependencias: { patterns: ['*'] }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    groups:
+      acciones: { patterns: ['*'] }

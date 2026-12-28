@@ -1,3 +1,5 @@
+import { avisos } from './avisos';
+
 /** Le habla de tú al visitante, sobre lo que puede vivir. Hechos concretos, sin cifras ni frases de folleto. */
 export const es = {
   meta: {
@@ -11,15 +13,30 @@ export const es = {
     porConfirmar: 'Por confirmar',
     whatsapp: 'Reserva por WhatsApp',
     video: 'Ver el video',
+    preguntar: 'Pregunta por WhatsApp',
+    precioEjemplo: 'Precio de ejemplo',
+    fuente: 'Fuente',
     profundimetro: 'Profundidad y secciones',
   },
+  /** Nombres cortos del profundímetro. */
+  menu: {
+    superficie: 'Superficie',
+    experiencias: 'Experiencias',
+    destinos: 'Destinos',
+    cursos: 'Cursos PADI',
+    seguridad: 'David y seguridad',
+    galeria: 'Galería',
+    resenas: 'Reseñas',
+    preguntas: 'Preguntas',
+    contacto: 'Contacto',
+  },
   portada: {
-    seccion: 'Superficie',
     activa: 'Temporada abierta',
     proxima: 'Próxima temporada',
     videos: 'Videos en TikTok',
     resenas: 'Reseñas en Google',
     foto: 'Ballena jorobada en Baja California Sur',
+    pausa: 'Pausar movimiento',
   },
   general: {
     titulo: 'Bucea en el Pacífico mexicano',
@@ -29,6 +46,7 @@ export const es = {
   },
   campanas: {
     'ballenas-zihuatanejo': {
+      ficha: 'Ballenas: {rango}',
       titulo: 'Ven a ver ballenas en Zihuatanejo',
       texto:
         'Cada invierno, las jorobadas llegan a la costa de Guerrero. Sal a buscarlas con el instructor PADI David Hernández.',
@@ -43,43 +61,270 @@ export const es = {
         nombre: 'Safari marino',
         texto:
           'Sal a mar abierto en busca de delfines, lobos marinos y ballenas. Estos delfines cazaban en Bahía Magdalena.',
+        mensaje: 'Hola David, vi tu página y me interesa un safari marino. ¿Qué fechas y precios hay?',
       },
       buceo: {
         nombre: 'Buceo',
         texto:
           'Obtén tu certificación PADI o, si ya buceas, explora Zihuatanejo con un instructor. Esta raya águila apareció en pleno curso.',
+        mensaje: 'Hola David, vi tu página y me interesa bucear en Zihuatanejo. ¿Qué fechas y precios hay?',
       },
       apnea: {
         nombre: 'Apnea',
         texto:
           'Baja sin tanque, con una sola respiración. En Bahía Magdalena, los lobos marinos suelen posar para la cámara.',
+        mensaje: 'Hola David, vi tu página y me interesa la apnea. ¿Qué fechas y precios hay?',
       },
       nocturno: {
         nombre: 'Buceo nocturno',
         texto:
           'Toma una linterna y conoce el arrecife de noche, cuando salen otros animales. Este pez se grabó en Zihuatanejo.',
+        mensaje: 'Hola David, vi tu página y me interesa un buceo nocturno. ¿Qué fechas y precios hay?',
       },
     },
   },
   destinos: {
     titulo: '¿A dónde quieres ir?',
+    leyenda: 'Elige un destino',
+    nota: 'Mapa ilustrativo. No sirve para navegar.',
+    fechas: 'Fechas por confirmar',
+    porConfirmar: 'Destino por confirmar',
+    ubicacion: 'Ver en Google Maps',
+    mensaje: 'Hola David, vi tu página y me interesa ir {hacia}. ¿Qué fechas hay?',
+    mensajePendiente: 'Hola David, vi tu página. ¿Tienes salidas {hacia}?',
     lista: {
       zihuatanejo: {
         nombre: 'Zihuatanejo',
+        hacia: 'a Zihuatanejo',
         texto: 'Toma aquí tu curso PADI y, en temporada, sal a ver ballenas.',
       },
       'cabo-pulmo': {
         nombre: 'Cabo Pulmo',
+        hacia: 'a Cabo Pulmo',
         texto: 'Bucea dentro de un parque nacional, en Baja California Sur.',
       },
       'bahia-magdalena': {
         nombre: 'Bahía Magdalena',
+        hacia: 'a Bahía Magdalena',
         texto: 'Sal de safari marino durante la corrida de la sardina.',
       },
-      revillagigedo: { nombre: 'Revillagigedo', texto: 'Islas en mar abierto, lejos de la costa.' },
-      michoacan: { nombre: 'Michoacán', texto: 'Costa abierta al Pacífico.' },
-      caribe: { nombre: 'Caribe mexicano', texto: 'Agua clara y cálida.' },
+      revillagigedo: {
+        nombre: 'Revillagigedo',
+        hacia: 'a Revillagigedo',
+        texto: 'Islas en mar abierto, lejos de la costa.',
+      },
+      michoacan: { nombre: 'Michoacán', hacia: 'a Michoacán', texto: 'Costa abierta al Pacífico.' },
+      caribe: { nombre: 'Caribe mexicano', hacia: 'al Caribe mexicano', texto: 'Agua clara y cálida.' },
     },
+  },
+  cursos: {
+    titulo: 'Aprende a bucear en Zihuatanejo',
+    texto: 'Cada certificación PADI te permite bajar un poco más.',
+    hasta: { antes: 'Hasta', despues: 'm' },
+    edad: { antes: 'Desde los', despues: 'años.' },
+    menores: 'Hasta los {edad}, máximo {metros}\u00a0m.',
+    notaProfundidad: 'Profundidad máxima de PADI para mayores de 15 años.',
+    notaEjemplo: 'Cursos y precios de ejemplo: David confirma la lista.',
+    lista: {
+      bautizo: {
+        nombre: 'Bautizo de buceo',
+        texto: 'Respira bajo el agua por primera vez, junto a un instructor. No es una certificación.',
+        mensaje:
+          'Hola David, vi tu página y quiero información del bautizo de buceo en Zihuatanejo. ¿Qué fechas hay?',
+      },
+      'open-water': {
+        nombre: 'Open Water Diver',
+        texto: 'Tu primera certificación. Al terminar puedes bucear con un compañero certificado.',
+        mensaje:
+          'Hola David, vi tu página y quiero información del curso Open Water Diver en Zihuatanejo. ¿Qué fechas hay?',
+      },
+      advanced: {
+        nombre: 'Advanced Open Water',
+        texto: 'Para quien ya es Open Water y quiere bajar más, con práctica de buceo profundo y navegación.',
+        mensaje:
+          'Hola David, vi tu página y quiero información del curso Advanced Open Water en Zihuatanejo. ¿Qué fechas hay?',
+      },
+    },
+  },
+  seguridad: {
+    titulo: 'Baja con un instructor PADI',
+    texto:
+      'David Hernández da cursos en Zihuatanejo y organiza safaris marinos en Bahía Magdalena. En un curso PADI, el cuidado empieza antes de tocar el agua.',
+    pasos: {
+      salud: {
+        titulo: 'Primero, tu salud',
+        texto:
+          'Respondes un cuestionario médico. Según tus respuestas, puede hacer falta la autorización de un médico.',
+      },
+      practica: {
+        titulo: 'Después, aguas tranquilas',
+        texto: 'Practicas cada ejercicio en una alberca o en aguas protegidas antes de salir al mar.',
+      },
+      limite: { titulo: 'Siempre, un límite', texto: 'Tu certificación marca hasta dónde puedes bajar.' },
+    },
+    instagram: 'Conoce a David en Instagram',
+    pendientes: {
+      instructor: 'número de instructor',
+      seguro: 'seguro',
+      auxilios: 'primeros auxilios y oxígeno a bordo',
+      grupos: 'tamaño de los grupos',
+    },
+  },
+  galeria: {
+    titulo: 'Así se ve bajo el agua',
+    texto: 'A 30 metros casi todo se ve azul. Acerca una luz y el color regresa.',
+    leyenda: 'Elige un lugar',
+    lugares: { todos: 'Todos', baja: 'Baja California Sur', zihuatanejo: 'Zihuatanejo' },
+    carril: 'Videos de las salidas',
+    anteriores: 'Videos anteriores',
+    siguientes: 'Videos siguientes',
+    reproducir: 'Reproducir video',
+    cargando: 'Cargando el video…',
+    lento: 'El video está tardando. Puedes verlo en Instagram.',
+    abrir: 'Abrir en Instagram',
+    aviso: 'Al reproducir un video, Instagram recibe datos de tu visita.',
+    pies: {
+      portada: 'Ballena jorobada, Baja California Sur',
+      safari: 'Delfines de cacería, Bahía Magdalena',
+      buceo: 'Raya águila, Zihuatanejo',
+      apnea: 'Lobo marino, Bahía Magdalena',
+      nocturno: 'Buceo nocturno, Zihuatanejo',
+    },
+  },
+  resenas: {
+    titulo: 'Lo que cuentan quienes ya salieron con David',
+    texto: 'Las opiniones completas están en Google Maps, tal como las escribió cada persona.',
+    enlace: 'Leer las reseñas en Google',
+  },
+  contacto: {
+    titulo: 'Cuéntale a David qué quieres hacer',
+    texto: 'WhatsApp es el camino más directo. Si prefieres el correo, usa el formulario.',
+    nombre: 'Nombre',
+    correo: 'Correo electrónico',
+    telefono: 'Teléfono (opcional)',
+    interes: '¿Qué te interesa?',
+    cursos: 'Cursos PADI',
+    nose: 'Todavía no lo sé',
+    mensaje: 'Mensaje',
+    ayuda: 'Cuántas personas son, qué fechas tienen y si ya bucean. No incluyas información médica.',
+    enviar: 'Enviar mensaje',
+    enviando: 'Enviando…',
+    errores: {
+      nombre: 'Escribe tu nombre.',
+      correo: 'Escribe un correo completo, como nombre@ejemplo.com.',
+      telefono: 'Usa solo números, espacios, paréntesis, guiones y el signo +.',
+      interes: 'Elige una opción de la lista.',
+      mensaje: 'Escribe tu mensaje.',
+      largo: 'Es demasiado largo: el máximo es de {n} caracteres.',
+    },
+    enviado: 'Mensaje enviado. La respuesta llegará a tu correo.',
+    fallo: 'No se pudo enviar. Tu mensaje sigue aquí: inténtalo de nuevo o mándalo por WhatsApp.',
+    continuar: 'Mandarlo por WhatsApp',
+  },
+  privacidad: {
+    enlace: 'Aviso de privacidad',
+    titulo: 'Aviso de privacidad',
+    descripcion: 'Qué pasa con los datos que envías por el formulario de este sitio.',
+    fecha: 'Última actualización: 27 de diciembre de 2026.',
+    domicilio: 'con domicilio en {valor}',
+    domicilioPendiente: 'con domicilio por confirmar',
+    corto:
+      'David Hernández, {domicilio}, usa tu nombre, correo, teléfono y mensaje solo para responderte. No los usa para publicidad ni los vende. Para limitar su uso, escríbele por WhatsApp.',
+    completo: 'Consulta el aviso de privacidad completo.',
+    volver: avisos.es.volver,
+    whatsapp: avisos.es.whatsapp,
+    mensaje: 'Hola David, quiero hacer una solicitud sobre mis datos personales.',
+    apartados: {
+      responsable: {
+        titulo: 'Quién responde por tus datos',
+        parrafos: [
+          'David Hernández, {domicilio}, es responsable de los datos personales que envías con el formulario de este sitio.',
+        ],
+      },
+      datos: {
+        titulo: 'Qué datos se recaban',
+        parrafos: [
+          'Tu nombre, tu correo electrónico, tu teléfono si decides darlo, la experiencia que te interesa y lo que escribas en el mensaje.',
+          'No se piden datos sensibles: no incluyas información médica.',
+        ],
+      },
+      finalidad: {
+        titulo: 'Para qué se usan',
+        parrafos: [
+          'Solo para responder tu solicitud. No hay ninguna finalidad adicional: no se usan para publicidad ni se venden.',
+        ],
+      },
+      destinatarios: {
+        titulo: 'Quién los recibe',
+        parrafos: [
+          'David y, mientras el sitio está en pruebas, la persona que lo administra.',
+          'Resend entrega el correo y Vercel aloja el sitio. Actúan como encargados y sus servidores están fuera de México. Vercel puede registrar datos técnicos de tu visita, como la dirección IP.',
+        ],
+      },
+      plazo: {
+        titulo: 'Cuánto tiempo se guardan',
+        parrafos: [
+          'El sitio no guarda copia. Resend conserva el mensaje 30 días. En el correo de quien lo recibe queda mientras se atiende tu solicitud.',
+        ],
+      },
+      derechos: {
+        titulo: 'Cómo ejercer tus derechos',
+        parrafos: [
+          'Puedes limitar el uso de tus datos, revocar tu consentimiento o ejercer tus derechos de acceso, rectificación, cancelación y oposición.',
+          'Pídelo por WhatsApp o por correo, con el formulario de contacto de este sitio.',
+          'Tu solicitud debe decir tu nombre y cómo contactarte, qué datos son y qué derecho quieres ejercer, con un documento que acredite tu identidad. Puedes mandar el documento por WhatsApp o al responder el correo que recibas.',
+          'Recibirás respuesta en un máximo de 20 días y, si procede, se cumple en los 15 días siguientes. No tiene costo.',
+        ],
+      },
+      autoridad: {
+        titulo: 'A qué autoridad acudir',
+        parrafos: [
+          'Si consideras que no se respetó tu derecho a la protección de datos personales, puedes acudir a la Secretaría Anticorrupción y Buen Gobierno.',
+        ],
+      },
+      terceros: {
+        titulo: 'Videos, cookies y analítica',
+        parrafos: [
+          'Instagram recibe datos de tu visita solo si reproduces uno de sus videos.',
+          'Este sitio no usa cookies propias ni analítica.',
+        ],
+      },
+      cambios: {
+        titulo: 'Cambios a este aviso',
+        parrafos: ['Los cambios se publican en esta página con su fecha de actualización.'],
+      },
+    },
+  },
+  preguntas: {
+    titulo: 'Antes de entrar al agua',
+    lista: {
+      empezar: {
+        pregunta: 'Nunca he buceado. ¿Puedo empezar?',
+        respuesta:
+          'Sí. Un bautizo de buceo no pide experiencia ni certificación: bajas con un instructor y sin pasar de 12 metros. La edad mínima es de 10 años.',
+      },
+      nadar: {
+        pregunta: '¿Tengo que saber nadar?',
+        respuesta:
+          'Para certificarte como Open Water, sí. PADI pide nadar 200 metros sin parar y flotar durante 10 minutos.',
+      },
+      salud: {
+        pregunta: '¿Y si tengo una condición médica?',
+        respuesta:
+          'Antes del curso respondes un cuestionario de salud. Según tus respuestas, puede que necesites la autorización de un médico. Durante el embarazo no se debe bucear.',
+      },
+      avion: {
+        pregunta: '¿Cuándo puedo volar después de bucear?',
+        respuesta:
+          'DAN, organización dedicada a la seguridad de los buzos, recomienda esperar al menos 12 horas después de una sola inmersión y al menos 18 si hiciste varias.',
+      },
+      ballenas: {
+        pregunta: '¿Es seguro que voy a ver ballenas?',
+        respuesta:
+          'Nadie puede prometerlo: son animales libres. Se buscan desde la lancha, durante su temporada.',
+      },
+    },
+    pendientes: { llevar: 'qué llevar', clima: 'cambios por mal clima' },
   },
   fotos: {
     portada: 'Ballena jorobada nadando bajo la superficie',

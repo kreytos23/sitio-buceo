@@ -1,7 +1,9 @@
 import Image from 'next/image';
 import { experiencias, fotos } from '@/contenido';
 import type { Textos } from '@/contenido/textos';
+import type { Idioma } from '@/dominio/idioma';
 import { Titulo } from '@/movimiento/Titulo';
+import { Precio, Preguntar } from './Contratar';
 import { Estrato } from './Estrato';
 
 /** Columnas de 12 que ocupa cada foto en escritorio, igual que `.salidas` en globals.css. */
@@ -13,14 +15,14 @@ const medidas = (i: number) => {
   return `(min-width: 87rem) ${Math.ceil(columnas * 6.8)}rem, (min-width: 48rem) ${Math.ceil(columnas * 7.7)}vw, ${celular}`;
 };
 
-export function Experiencias({ t }: { t: Textos }) {
+export function Experiencias({ t, idioma }: { t: Textos; idioma: Idioma }) {
   return (
     <Estrato id="experiencias">
       <div className="contenedor">
         <Titulo className="titulo titulo-seccion">{t.experiencias.titulo}</Titulo>
-        <ul className="salidas">
-          {experiencias.map(({ id }, i) => {
-            const { nombre, texto } = t.experiencias.lista[id];
+        <ul className="salidas" role="list">
+          {experiencias.map(({ id, precio }, i) => {
+            const { nombre, texto, mensaje } = t.experiencias.lista[id];
             const foto = fotos[id];
             return (
               <li key={id}>
@@ -33,9 +35,13 @@ export function Experiencias({ t }: { t: Textos }) {
                 />
                 <h3>{nombre}</h3>
                 <p>{texto}</p>
-                <a className="enlace" href={foto.origen} aria-label={`${t.comun.video}: ${nombre}`}>
-                  {t.comun.video}
-                </a>
+                <Precio pesos={precio.valor} estado={precio.estado} t={t} idioma={idioma} />
+                <div className="acciones">
+                  <a className="enlace" href={foto.origen} aria-label={`${t.comun.video}: ${nombre}`}>
+                    {t.comun.video}
+                  </a>
+                  <Preguntar nombre={nombre} mensaje={mensaje} t={t} />
+                </div>
               </li>
             );
           })}

@@ -4,6 +4,10 @@ import { defineConfig } from 'vitest/config';
 process.env.TZ = 'Pacific/Honolulu';
 
 export default defineConfig({
-  resolve: { tsconfigPaths: true },
+  resolve: {
+    tsconfigPaths: true,
+    // Next resuelve `server-only` al compilar, sin instalarlo; fuera de Next se le señala el vacío.
+    alias: { 'server-only': 'next/dist/compiled/server-only/empty.js' },
+  },
   test: { include: ['tests/unit/**/*.test.ts'], environment: 'node' },
 });

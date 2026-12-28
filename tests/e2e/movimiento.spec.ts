@@ -5,6 +5,9 @@ const centrar = (page: Page, selector: string) =>
 
 const profundimetro = (page: Page) => page.getByRole('navigation', { name: 'Profundidad y secciones' });
 
+/** Lo que marca el final de la página. */
+const FONDO = { metros: '0 m', nombre: 'Contacto' };
+
 const abrirMenu = (page: Page) => profundimetro(page).locator('summary').click();
 
 /** Los 5 m avisan que el JavaScript ya midió la página: el «0 m» del inicio es el del servidor. */
@@ -61,8 +64,8 @@ for (const [width, height] of [
     const lectura = page.getByTestId('metros');
     const irA = (y: number) => page.evaluate((top) => scrollTo({ top, behavior: 'instant' }), y);
     await irA(1e6);
-    await expect(lectura).toHaveText('12 m');
-    await expect(profundimetro(page).locator('[aria-current="true"]')).toContainText('¿A dónde quieres ir?');
+    await expect(lectura).toHaveText(FONDO.metros);
+    await expect(profundimetro(page).locator('[aria-current="true"]')).toContainText(FONDO.nombre);
     await irA(0);
     await expect(lectura).toHaveText('0 m');
   });
@@ -78,7 +81,8 @@ test('la lectura llega al fondo aunque la página crezca después de cargar', as
       await new Promise(requestAnimationFrame);
     }
   });
-  await expect(page.getByTestId('metros')).toHaveText('12 m');
+  await expect(page.getByTestId('metros')).toHaveText(FONDO.metros);
+  await expect(profundimetro(page).locator('[aria-current="true"]')).toContainText(FONDO.nombre);
 });
 
 test('se abre con teclado, navega y señala la sección actual', async ({ page }) => {
@@ -86,9 +90,9 @@ test('se abre con teclado, navega y señala la sección actual', async ({ page }
   const aparato = profundimetro(page);
   await aparato.locator('summary').focus();
   await page.keyboard.press('Enter');
-  await aparato.getByRole('link', { name: /A dónde quieres ir/ }).click();
+  await aparato.getByRole('link', { name: /Destinos/ }).click();
   await expect(page).toHaveURL('/es#destinos');
-  await expect(aparato.locator('[aria-current="true"]')).toContainText('¿A dónde quieres ir?');
+  await expect(aparato.locator('[aria-current="true"]')).toContainText('Destinos');
 });
 
 test('al abrirse, el botón se queda bajo el dedo', async ({ page }) => {
@@ -302,22 +306,39 @@ for (const [idioma, width, height, letra] of [
     await page.setViewportSize({ width, height });
     await page.goto(`/${idioma}`);
     await page.addStyleTag({ content: `html { font-size: ${letra}px }` });
-    const enlaces = await page.locator('header a, main a').count();
+    // No se enfoca lo oculto (preguntas cerradas, fichas sin elegir). El grupo de destinos es una parada.
+    const paradas = await page
+      .locator(
+        'header a, main a:not(details a), main button, main summary, main input:checked, main [tabindex="0"], ' +
+          // Los campos del formulario; el campo trampa está oculto y no cuenta.
+          'main form :is(input:not([type="radio"]), select, textarea)',
+      )
+      .filter({ visible: true })
+      .count();
     const tapados: string[] = [];
-    // El primer Tab es «Ir al contenido»; después, todos los enlaces de la página en orden.
+    let recorridas = 0;
+    // El primer Tab es «Ir al contenido»; después, todo lo que hay en la página, en orden.
     await page.keyboard.press('Tab');
-    for (let i = 0; i < enlaces; i++) {
+    for (; recorridas <= paradas; recorridas++) {
       await page.keyboard.press('Tab');
-      const tapado = await page.evaluate(() => {
-        const enlace = document.activeElement!;
-        const a = enlace.getBoundingClientRect();
+      const { fin, tapado } = await page.evaluate(() => {
+        const foco = document.activeElement!;
+        const a = foco.getBoundingClientRect();
         const b = document.querySelector('.profundimetro')!.getBoundingClientRect();
         const seCruzan = a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
-        return seCruzan ? (enlace.getAttribute('aria-label') ?? enlace.textContent) : null;
+        return {
+          fin: foco.closest('.profundimetro') !== null,
+          // El carril ocupa todo el ancho: el aparato cubre una esquina, no lo tapa. Sus enlaces sí cuentan.
+          tapado:
+            seCruzan && !foco.matches('[role="region"]')
+              ? (foco.getAttribute('aria-label') ?? foco.textContent)
+              : null,
+        };
       });
+      if (fin) break;
       if (tapado) tapados.push(tapado);
     }
-    await page.keyboard.press('Tab');
+    expect(recorridas).toBe(paradas);
     await expect(page.locator('.profundimetro summary')).toBeFocused();
     expect(tapados).toEqual([]);
   });
@@ -336,14 +357,19 @@ test('al salir con el teclado, el menú abierto se cierra y no tapa la página',
   await expect(superficie).toBeHidden();
 });
 
-test('con la letra al doble el menú abierto cabe en un celular', async ({ page }) => {
+test('con la letra al doble se alcanza todo el menú en un celular', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
   await page.goto('/es');
   await page.addStyleTag({ content: 'html { font-size: 32px }' });
   const aparato = profundimetro(page);
   await abrirMenu(page);
-  for (const enlace of await aparato.getByRole('link').all())
-    await expect(enlace).toBeInViewport({ ratio: 1 });
+  // La lista ya no cabe entera: se desplaza, y cada enlace se alcanza con el dedo.
+  await expect(aparato.locator('ul')).toBeInViewport({ ratio: 1 });
+  for (const enlace of await aparato.getByRole('link').all()) {
+    await enlace.scrollIntoViewIfNeeded();
+    // 0.99: al desplazar por fracciones de píxel, el navegador deja décimas fuera.
+    await expect(enlace).toBeInViewport({ ratio: 0.99 });
+  }
 });
 
 test('con zoom de 400 % se alcanza todo el menú', async ({ page }) => {
@@ -364,7 +390,7 @@ test.describe('sin JavaScript', () => {
   test('los títulos se ven y el profundímetro es un menú', async ({ page }) => {
     await page.goto('/es');
     await expect(page.getByRole('heading', { name: 'Elige tu experiencia en el mar' })).toBeVisible();
-    const destinos = profundimetro(page).getByRole('link', { name: /A dónde quieres ir/ });
+    const destinos = profundimetro(page).getByRole('link', { name: /Destinos/ });
     await expect(destinos).toBeHidden();
     await abrirMenu(page);
     await destinos.click();

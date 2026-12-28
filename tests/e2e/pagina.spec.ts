@@ -22,7 +22,8 @@ for (const [idioma, caso] of Object.entries(casos)) {
   test(`/${idioma} muestra la campaña y lleva a WhatsApp`, async ({ page }) => {
     await page.goto(`/${idioma}`);
     await expect(page.getByRole('heading', { level: 1, name: caso.titulo })).toBeVisible();
-    await expect(page.getByText(caso.fechas)).toBeVisible();
+    // Exacto: la ficha de Zihuatanejo repite las fechas dentro de «Ballenas: …».
+    await expect(page.getByText(caso.fechas, { exact: true })).toBeVisible();
     const enlace = page.getByRole('link', { name: caso.boton }).first();
     const url = new URL((await enlace.getAttribute('href')) ?? '');
     expect(url.origin + url.pathname).toBe(`https://wa.me/${marca.telefono.valor.slice(1)}`);
@@ -47,7 +48,8 @@ test.describe('sin JavaScript', () => {
       'Elige tu experiencia en el mar',
       'Safari marino',
       '¿A dónde quieres ir?',
-      'Cabo Pulmo',
+      // En escritorio solo está a la vista la ficha elegida.
+      'Zihuatanejo',
     ]) {
       await expect(page.getByRole('heading', { name: nombre, exact: true })).toBeVisible();
     }
@@ -55,11 +57,10 @@ test.describe('sin JavaScript', () => {
 });
 
 test('los destinos sin confirmar lo dicen', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
   await page.goto('/es');
-  const pendientes = page.locator('#destinos').getByText('Por confirmar');
-  await expect(pendientes).toHaveCount(1);
-  for (const nombre of ['Revillagigedo', 'Michoacán', 'Caribe mexicano'])
-    await expect(pendientes).toContainText(nombre);
+  const pendientes = page.locator('#destinos li', { hasText: 'Destino por confirmar' });
+  await expect(pendientes.getByRole('heading')).toHaveText(['Revillagigedo', 'Michoacán', 'Caribe mexicano']);
 });
 
 for (const ancho of [320, 375, 768, 1280, 1920, 2560]) {
@@ -100,7 +101,8 @@ test('«Ir al contenido» pasa del encabezado al botón de contacto, con foco vi
   await expect(page.getByRole('link', { name: 'Ir al contenido' })).toBeFocused();
   await page.keyboard.press('Enter');
   await page.keyboard.press('Tab');
-  const boton = page.getByRole('link', { name: 'Reserva por WhatsApp' });
+  // El de la portada: al final, la sección de contacto repite el enlace.
+  const boton = page.locator('#superficie').getByRole('link', { name: 'Reserva por WhatsApp' });
   await expect(boton).toBeFocused();
   // El anillo se dibuja sobre el fondo de la sección: usa el color de su texto, que ya contrasta.
   const [anillo, texto] = await boton.evaluate((el) => [
@@ -112,8 +114,11 @@ test('«Ir al contenido» pasa del encabezado al botón de contacto, con foco vi
 
 test('cada foto carga y tiene texto alternativo', async ({ page }) => {
   await page.goto('/es');
-  const fotos = page.locator('main img');
-  await expect(fotos).toHaveCount(5);
+  // La portada, las cuatro experiencias y las cinco de la galería.
+  const fotos = page.locator('main img:not([alt=""])');
+  await expect(fotos).toHaveCount(10);
+  // La capa azul de la galería repite la foto: no se anuncia dos veces.
+  await expect(page.locator('main img[alt=""][aria-hidden="true"]')).toHaveCount(5);
   for (const foto of await fotos.all()) {
     await foto.scrollIntoViewIfNeeded();
     await expect(foto).toHaveAttribute('alt', /.{10,}/);
@@ -149,7 +154,21 @@ test('la consola queda limpia', async ({ page }) => {
   page.on('console', (m) => ['error', 'warning'].includes(m.type()) && mensajes.push(m.text()));
   page.on('pageerror', (e) => mensajes.push(e.message));
   await page.goto('/es');
-  await page.locator('#destinos').scrollIntoViewIfNeeded();
+  for (const seccion of await page.locator('main section').all()) await seccion.scrollIntoViewIfNeeded();
   await page.waitForLoadState('networkidle');
   expect(mensajes).toEqual([]);
+});
+
+test('las listas sin viñetas siguen siendo listas para Safari', async ({ page }) => {
+  await page.goto('/es');
+  // Safari deja de anunciar como lista la que lleva `list-style: none`, salvo dentro de un <nav>.
+  const sinPapel = () =>
+    page.locator('ul, ol').evaluateAll((listas) =>
+      listas
+        .filter((l) => getComputedStyle(l).listStyleType === 'none' && !l.closest('nav'))
+        .filter((l) => l.getAttribute('role') !== 'list')
+        .map((l) => l.outerHTML.slice(0, 80)),
+    );
+  await expect.poll(() => page.locator('ul, ol').count()).toBeGreaterThan(5);
+  expect(await sinPapel()).toEqual([]);
 });

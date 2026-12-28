@@ -23,8 +23,20 @@ it('encuentra lo que falta a cualquier nivel y dice dónde', () => {
   ]);
 });
 
-it('no reporta nada si todo está confirmado', () => {
-  expect(erroresDeLanzamiento({ telefono: { estado: 'confirmado' } })).toEqual([]);
+const correo = { RESEND_API_KEY: 're_inventada', CONTACTO_DESTINO: 'destino@example.com' };
+
+it('no reporta nada si todo está confirmado y el correo configurado', () => {
+  expect(erroresDeLanzamiento({ telefono: { estado: 'confirmado' } }, correo)).toEqual([]);
+});
+
+it('impide lanzar con un formulario que no puede enviar, sin enseñar ningún valor', () => {
+  expect(erroresDeLanzamiento({}, {})).toEqual([
+    'Falta la variable RESEND_API_KEY',
+    'Falta la variable CONTACTO_DESTINO',
+  ]);
+  expect(erroresDeLanzamiento({}, { ...correo, CONTACTO_DESTINO: '' })).toEqual([
+    'Falta la variable CONTACTO_DESTINO',
+  ]);
 });
 
 afterEach(() => vi.unstubAllEnvs());
@@ -39,7 +51,9 @@ it.each([
 });
 
 it('impide lanzar con una fecha de prueba', () => {
-  expect(erroresDeLanzamiento({}, '2027-01-15')).toEqual(['SITIO_FECHA_PRUEBA está definida (2027-01-15)']);
+  expect(erroresDeLanzamiento({}, { ...correo, SITIO_FECHA_PRUEBA: '2027-01-15' })).toEqual([
+    'SITIO_FECHA_PRUEBA está definida (2027-01-15)',
+  ]);
 });
 
 it('la compilación para publicar pasa por el candado', { timeout: 60_000 }, () => {
