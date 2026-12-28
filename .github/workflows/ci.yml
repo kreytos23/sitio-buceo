@@ -61,13 +61,13 @@ jobs:
       - name: Avanzar produccion y esperar a Vercel
         run: |
           api="repos/$GITHUB_REPOSITORY"
-          # El mismo commit ya tiene un estado «Vercel», el de su vista previa: vale uno posterior.
-          previo="$(gh api "$api/commits/$GITHUB_SHA/statuses" --jq '[.[] | select(.context == "Vercel") | .id] | max // 0')"
+          # El mismo commit tiene una vista previa, que también informa como «Vercel»: se descarta por su dirección.
+          previas="$(gh api "$api/commits/$GITHUB_SHA/statuses" --jq '[.[] | select(.context == "Vercel") | .target_url]')"
           # Sin `force`: aprobar una corrida vieja no devuelve el sitio a una versión anterior.
           gh api -X PATCH "$api/git/refs/heads/produccion" -f sha="$GITHUB_SHA" -F force=false --silent
           for _ in $(seq 60); do
             sleep 10
-            estado="$(gh api "$api/commits/$GITHUB_SHA/statuses" --jq "[.[] | select(.context == \"Vercel\" and .id > $previo)] | max_by(.id) | .state // \"pending\"")"
+            estado="$(gh api "$api/commits/$GITHUB_SHA/statuses" --jq "[.[] | select(.context == \"Vercel\" and (.target_url | IN($previas[]) | not))] | max_by(.id) | .state // \"pending\"")"
             case "$estado" in
               success) echo 'Publicado.'; exit 0 ;;
               failure | error) echo '::error::Vercel no pudo publicar.'; exit 1 ;;
