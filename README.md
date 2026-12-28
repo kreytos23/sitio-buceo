@@ -59,7 +59,11 @@ Con `SITIO_PUBLICO=si` se quita el `noindex`, `robots.txt` anuncia el mapa del s
 
 ## Publicación
 
-Vercel. `vercel.json` declara el framework y una visita diaria a `/es` y `/en` para que la campaña de temporada cambie aunque no haya público.
+1. Un PR se mezcla en `main` con las pruebas en verde. Vercel crea una vista previa; el sitio no cambia.
+2. Las pruebas corren otra vez sobre `main`. Si pasan, el trabajo `publicar` de la pestaña Actions queda en espera: **Review deployments → production → Approve and deploy**.
+3. Al aprobar avanza la rama `produccion`, que es la que publica Vercel. Nadie más debe escribir en ella.
+
+`vercel.json` declara el framework y una visita diaria a `/es` y `/en` para que la campaña de temporada cambie aunque no haya público.
 
 Las cabeceras de seguridad están en `next.config.ts`. Si se añade un tercero (script, imagen, iframe o conexión), hay que declararlo ahí. Un archivo nuevo en `public/` fuera de `fotos/` se añade al `matcher` de `src/proxy.ts`. Hay pruebas para las dos cosas.
 
