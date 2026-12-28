@@ -5,9 +5,10 @@ on:
   push:
     branches: [main]
 
+# En main cada commit va por su cuenta: uno en espera de aprobación no detiene al siguiente.
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+  group: ci-${{ github.ref == 'refs/heads/main' && github.sha || github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -44,3 +45,35 @@ jobs:
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with: { name: reporte-e2e, path: playwright-report, retention-days: 7 }
+
+  # Vercel publica la rama `produccion`, que solo avanza aquí: con las pruebas en verde y la aprobación
+  # que pide el entorno `production`.
+  publicar:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [calidad, e2e]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: { name: production, url: 'https://sitio-buceo.vercel.app' }
+    permissions: { contents: write, statuses: read }
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Avanzar produccion y esperar a Vercel
+        run: |
+          api="repos/$GITHUB_REPOSITORY"
+          # El mismo commit tiene una vista previa, que también informa como «Vercel»: se descarta por su dirección.
+          previas="$(gh api "$api/commits/$GITHUB_SHA/statuses" --jq '[.[] | select(.context == "Vercel") | .target_url]')"
+          # Sin `force`: aprobar una corrida vieja no devuelve el sitio a una versión anterior.
+          gh api -X PATCH "$api/git/refs/heads/produccion" -f sha="$GITHUB_SHA" -F force=false --silent
+          for _ in $(seq 60); do
+            sleep 10
+            estado="$(gh api "$api/commits/$GITHUB_SHA/statuses" --jq "[.[] | select(.context == \"Vercel\" and (.target_url | IN($previas[]) | not))] | max_by(.id) | .state // \"pending\"")"
+            case "$estado" in
+              success) echo 'Publicado.'; exit 0 ;;
+              failure | error) echo '::error::Vercel no pudo publicar.'; exit 1 ;;
+            esac
+          done
+          echo '::error::La rama avanzó, pero Vercel no confirmó la publicación en 10 minutos.'
+          exit 1
+      - name: El sitio responde
+        run: curl -fsS --retry 5 --retry-all-errors -o /dev/null https://sitio-buceo.vercel.app/es
