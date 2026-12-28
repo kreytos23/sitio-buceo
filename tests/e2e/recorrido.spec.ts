@@ -147,6 +147,10 @@ for (const pregunta of ['¿Tengo que saber nadar?', '¿Es seguro que voy a ver b
     expect(cerrar).toEqual(cerrar.toSorted((a, b) => b - a));
     expect(new Set(cerrar).size).toBeGreaterThan(5);
     expect(cerrar.at(-1)).toBeCloseTo(cerrada, 0);
+    // Cerrada no queda al alcance del teclado ni del lector de pantalla.
+    await expect(
+      page.locator('#preguntas details', { hasText: pregunta }).getByRole('paragraph'),
+    ).toBeHidden();
   });
 }
 

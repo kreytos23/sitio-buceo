@@ -1919,6 +1919,27 @@
       opacity: 1;
     }
 
+    /*
+     * Al cerrar, Safari deja de dibujar la respuesta en el acto, sin esperar a la transición. Ahí se
+     * esconde con `visibility`, que sí espera y también la saca del teclado y del lector de pantalla.
+     * Chrome, reconocido por `interpolate-size`, sigue como estaba: así su buscador encuentra y abre
+     * las respuestas cerradas.
+     */
+    @supports not (interpolate-size: allow-keywords) {
+      .dudas details::details-content {
+        content-visibility: visible;
+        visibility: hidden;
+        transition:
+          grid-template-rows var(--abrir),
+          opacity var(--abrir),
+          visibility var(--abrir);
+      }
+
+      .dudas details[open]::details-content {
+        visibility: visible;
+      }
+    }
+
     .profundimetro details[open] ul {
       transform-origin: bottom right;
       animation: subir 200ms var(--frenar);
