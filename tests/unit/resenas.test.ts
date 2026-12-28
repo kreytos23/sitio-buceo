@@ -14,6 +14,8 @@ const datos = vi.hoisted(() => ({
       idioma: 'en',
       enlace: 'https://example.com/r',
       tema: 'ballenas',
+      estrellas: 4,
+      lugar: 'zihuatanejo' as string | undefined,
     },
   ],
 }));
@@ -28,6 +30,19 @@ it('cada reseña confirmada es una cita en su idioma, con su autor enlazado', ()
     '<blockquote lang="en" cite="https://example.com/r"><p>Texto de prueba</p></blockquote>',
   );
   expect(html).toContain('href="https://example.com/r">Persona de prueba</a>');
+});
+
+it('lleva las estrellas que dio esa persona, también para quien no las ve', () => {
+  datos.estado = 'confirmado';
+  const [, estrellas] = pintar().match(/role="img" aria-label="4 de 5 estrellas en Google">(.*?)<\/p>/)!;
+  expect(estrellas!.match(/<svg/g)).toHaveLength(4);
+});
+
+it('dice el lugar solo si se sabe', () => {
+  datos.estado = 'confirmado';
+  expect(pintar()).toContain('Zihuatanejo');
+  datos.lista[0]!.lugar = undefined;
+  expect(pintar()).not.toContain('class="lugar');
 });
 
 it.each(['ejemplo', 'pendiente'])('una reseña con estado %s no se muestra', (estado) => {

@@ -19,12 +19,14 @@ export function Preguntas({ t }: { t: Textos }) {
           {respondidas.map(({ id, pregunta, respuesta, fuente }) => (
             <details key={id}>
               <summary>{pregunta}</summary>
-              <p>{respuesta}</p>
-              {fuente && (
-                <a className="enlace" href={fuente} aria-label={`${t.comun.fuente}: ${pregunta}`}>
-                  {t.comun.fuente}
-                </a>
-              )}
+              <div className="respuesta">
+                <p>{respuesta}</p>
+                {fuente && (
+                  <a className="enlace" href={fuente} aria-label={`${t.comun.fuente}: ${pregunta}`}>
+                    {t.comun.fuente}
+                  </a>
+                )}
+              </div>
             </details>
           ))}
         </div>

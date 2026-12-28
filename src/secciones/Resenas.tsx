@@ -4,7 +4,9 @@ import {
   IconCertificate,
   IconFish,
   IconLifebuoy,
+  IconMapPin,
   IconScubaMask,
+  IconStarFilled,
 } from '@tabler/icons-react';
 import Image from 'next/image';
 import { fotos, marca, resenas } from '@/contenido';
@@ -34,14 +36,31 @@ export function Resenas({ t }: { t: Textos }) {
         <Titulo className="titulo titulo-seccion">{t.resenas.titulo}</Titulo>
         <p className="entrada">{t.resenas.texto}</p>
         <ul className="citas" role="list">
-          {citas.map(({ autor, texto, idioma, enlace, tema }) => {
+          {citas.map(({ autor, texto, idioma, enlace, tema, estrellas, lugar }) => {
             const Icono = ICONOS[tema];
             return (
               <li key={enlace}>
-                <p className="tema">
-                  <Icono aria-hidden="true" />
-                  {t.resenas.temas[tema]}
+                <p
+                  className="estrellas"
+                  role="img"
+                  aria-label={t.resenas.estrellas.replace('{n}', String(estrellas))}
+                >
+                  {Array.from({ length: estrellas }, (_, i) => (
+                    <IconStarFilled key={i} aria-hidden="true" />
+                  ))}
                 </p>
+                <div className="etiquetas">
+                  <p className="tema">
+                    <Icono aria-hidden="true" />
+                    {t.resenas.temas[tema]}
+                  </p>
+                  {lugar && (
+                    <p className="lugar con-icono">
+                      <IconMapPin aria-hidden="true" />
+                      {t.destinos.lista[lugar].nombre}
+                    </p>
+                  )}
+                </div>
                 <blockquote lang={idioma} cite={enlace}>
                   <p>{texto}</p>
                 </blockquote>

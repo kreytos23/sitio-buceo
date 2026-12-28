@@ -109,3 +109,53 @@ for (const idioma of ['es', 'en'] as const) {
     expect(problemas).toEqual([]);
   });
 }
+
+/** Abre o cierra una pregunta y anota el alto de la sección en cada cuadro, hasta medio segundo quieta. */
+const alternar = (page: Page, pregunta: string) =>
+  page.locator('#preguntas details', { hasText: pregunta }).evaluate(async (details) => {
+    // La sección y no la pregunta: un margen que se sale de ella también empuja lo de abajo.
+    const seccion = details.closest('section')!;
+    const altos = [seccion.getBoundingClientRect().height];
+    // Lento a propósito: con la máquina cargada también quedan cuadros intermedios.
+    details.closest<HTMLElement>('.dudas')!.style.setProperty('--abrir', '1500ms linear');
+    details.querySelector('summary')!.click();
+    let quieta = performance.now();
+    while (performance.now() - quieta < 500) {
+      await new Promise(requestAnimationFrame);
+      const alto = seccion.getBoundingClientRect().height;
+      if (alto !== altos.at(-1)) quieta = performance.now();
+      altos.push(alto);
+    }
+    return altos;
+  });
+
+// Una con enlace a su fuente y otra sin él: terminan distinto y ninguna debe dar un salto.
+for (const pregunta of ['¿Tengo que saber nadar?', '¿Es seguro que voy a ver ballenas?']) {
+  test(`la respuesta se despliega y se recoge poco a poco: ${pregunta}`, async ({ page }) => {
+    await page.goto('/es');
+    const abrir = await alternar(page, pregunta);
+    const cerrada = abrir[0]!;
+    const abierta = abrir.at(-1)!;
+    expect(abierta).toBeGreaterThan(cerrada + 20);
+    expect(abrir).toEqual(abrir.toSorted((a, b) => a - b));
+    expect(new Set(abrir).size).toBeGreaterThan(5);
+    // Al terminar no brinca: el último cambio es del tamaño de los demás.
+    const pasos = [...new Set(abrir)].map((alto, i, lista) => alto - (lista[i - 1] ?? alto));
+    expect(pasos.at(-1)).toBeLessThanOrEqual(Math.max(...pasos.slice(0, -1)) + 1);
+
+    const cerrar = await alternar(page, pregunta);
+    expect(cerrar).toEqual(cerrar.toSorted((a, b) => b - a));
+    expect(new Set(cerrar).size).toBeGreaterThan(5);
+    expect(cerrar.at(-1)).toBeCloseTo(cerrada, 0);
+    // Cerrada no queda al alcance del teclado ni del lector de pantalla.
+    await expect(
+      page.locator('#preguntas details', { hasText: pregunta }).getByRole('paragraph'),
+    ).toBeHidden();
+  });
+}
+
+test('con menos movimiento la respuesta aparece sin transición', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/es');
+  expect(new Set(await alternar(page, '¿Tengo que saber nadar?')).size).toBe(2);
+});
