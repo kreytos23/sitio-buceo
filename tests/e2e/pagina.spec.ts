@@ -22,7 +22,8 @@ for (const [idioma, caso] of Object.entries(casos)) {
   test(`/${idioma} muestra la campaña y lleva a WhatsApp`, async ({ page }) => {
     await page.goto(`/${idioma}`);
     await expect(page.getByRole('heading', { level: 1, name: caso.titulo })).toBeVisible();
-    await expect(page.getByText(caso.fechas)).toBeVisible();
+    // Exacto: la ficha de Zihuatanejo repite las fechas dentro de «Ballenas: …».
+    await expect(page.getByText(caso.fechas, { exact: true })).toBeVisible();
     const enlace = page.getByRole('link', { name: caso.boton }).first();
     const url = new URL((await enlace.getAttribute('href')) ?? '');
     expect(url.origin + url.pathname).toBe(`https://wa.me/${marca.telefono.valor.slice(1)}`);
@@ -47,7 +48,8 @@ test.describe('sin JavaScript', () => {
       'Elige tu experiencia en el mar',
       'Safari marino',
       '¿A dónde quieres ir?',
-      'Cabo Pulmo',
+      // En escritorio solo está a la vista la ficha elegida.
+      'Zihuatanejo',
     ]) {
       await expect(page.getByRole('heading', { name: nombre, exact: true })).toBeVisible();
     }
@@ -55,11 +57,10 @@ test.describe('sin JavaScript', () => {
 });
 
 test('los destinos sin confirmar lo dicen', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
   await page.goto('/es');
-  const pendientes = page.locator('#destinos').getByText('Por confirmar');
-  await expect(pendientes).toHaveCount(1);
-  for (const nombre of ['Revillagigedo', 'Michoacán', 'Caribe mexicano'])
-    await expect(pendientes).toContainText(nombre);
+  const pendientes = page.locator('#destinos li', { hasText: 'Destino por confirmar' });
+  await expect(pendientes.getByRole('heading')).toHaveText(['Revillagigedo', 'Michoacán', 'Caribe mexicano']);
 });
 
 for (const ancho of [320, 375, 768, 1280, 1920, 2560]) {
