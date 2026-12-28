@@ -198,8 +198,8 @@ export const en: Textos = {
   },
   resenas: {
     titulo: 'What people say after a trip with David',
-    texto: 'The full reviews are on Google Maps, just as each person wrote them.',
-    enlace: 'Read the reviews on Google',
+    texto: 'Full Google reviews, in the language they were written in. Each name links to the original.',
+    enlace: 'Read all the reviews on Google',
   },
   contacto: {
     titulo: "Tell David what you'd like to do",

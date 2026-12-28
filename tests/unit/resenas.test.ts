@@ -4,7 +4,7 @@ import { expect, it, vi } from 'vitest';
 import { textos } from '@/contenido/textos';
 import { Resenas } from '@/secciones/Resenas';
 
-// Hoy no hay reseñas: aquí se sustituyen para ver cómo se mostrarán cuando las haya.
+// Se sustituyen las reales para probar cada estado sin depender de cuáles estén publicadas.
 const datos = vi.hoisted(() => ({
   estado: 'confirmado',
   lista: [

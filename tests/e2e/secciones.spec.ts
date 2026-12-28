@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { marca } from '@/contenido/marca';
+import { resenas } from '@/contenido/resenas';
 
 const numero = marca.telefono.valor.slice(1);
 
@@ -232,23 +233,36 @@ for (const [idioma, titulo, texto, nombre] of [
   [
     'es',
     'Lo que cuentan quienes ya salieron con David',
-    'Las opiniones completas están en Google Maps, tal como las escribió cada persona.',
-    'Leer las reseñas en Google',
+    'Reseñas completas de Google, en el idioma en que se escribieron. Cada nombre lleva a la original.',
+    'Leer todas las reseñas en Google',
   ],
   [
     'en',
     'What people say after a trip with David',
-    'The full reviews are on Google Maps, just as each person wrote them.',
-    'Read the reviews on Google',
+    'Full Google reviews, in the language they were written in. Each name links to the original.',
+    'Read all the reviews on Google',
   ],
 ] as const) {
-  test(`/${idioma}: sin reseñas no quedan huecos y se enlaza a Google`, async ({ page }) => {
+  test(`/${idioma}: las reseñas se leen completas y enlazan a la original en Google`, async ({ page }) => {
     await page.goto(`/${idioma}`);
     const seccion = page.locator('#resenas');
     await expect(seccion.getByRole('heading')).toHaveText(titulo);
     await expect(seccion.getByText(texto)).toBeVisible();
     await expect(seccion.getByRole('link', { name: nombre })).toHaveAttribute('href', marca.google.valor);
-    await expect(seccion.locator('ul, blockquote')).toHaveCount(0);
+    const citas = seccion.locator('blockquote');
+    await expect(citas).toHaveCount(resenas.lista.length);
+    for (const [i, { autor, texto: cita, idioma: lengua, enlace }] of resenas.lista.entries()) {
+      await expect(citas.nth(i)).toHaveAttribute('lang', lengua);
+      // Con sus saltos de línea a la vista y sin recortar ningún renglón.
+      expect(await citas.nth(i).innerText()).toBe(cita);
+      expect(
+        await citas
+          .nth(i)
+          .locator('p')
+          .evaluate((p) => p.scrollHeight - p.clientHeight),
+      ).toBeLessThanOrEqual(1);
+      await expect(seccion.getByRole('link', { name: autor })).toHaveAttribute('href', enlace);
+    }
   });
 }
 

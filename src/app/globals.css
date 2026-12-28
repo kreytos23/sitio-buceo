@@ -687,21 +687,23 @@
   }
 
   .citas blockquote p {
-    display: -webkit-box;
-    max-width: 40ch;
-    overflow: hidden;
-    font-size: clamp(1.25rem, 2.2vw, 1.75rem);
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
+    max-width: 58ch;
+    font-size: clamp(1.125rem, 1.8vw, 1.5rem);
+    line-height: 1.6;
+    text-wrap: pretty;
+    /* Los párrafos de quien la escribió. */
+    white-space: pre-line;
   }
 
   /* Sangrías distintas: voces sueltas, no una lista de fichas. */
-  .citas li:nth-child(3n + 2) {
-    margin-inline-start: 12%;
-  }
+  @media (min-width: 48rem) {
+    .citas li:nth-child(3n + 2) {
+      margin-inline-start: 24%;
+    }
 
-  .citas li:nth-child(3n) {
-    margin-inline-start: 6%;
+    .citas li:nth-child(3n) {
+      margin-inline-start: 12%;
+    }
   }
 
   .columna {

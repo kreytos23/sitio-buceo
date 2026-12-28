@@ -193,8 +193,9 @@ export const es = {
   },
   resenas: {
     titulo: 'Lo que cuentan quienes ya salieron con David',
-    texto: 'Las opiniones completas están en Google Maps, tal como las escribió cada persona.',
-    enlace: 'Leer las reseñas en Google',
+    texto:
+      'Reseñas completas de Google, en el idioma en que se escribieron. Cada nombre lleva a la original.',
+    enlace: 'Leer todas las reseñas en Google',
   },
   contacto: {
     titulo: 'Cuéntale a David qué quieres hacer',
