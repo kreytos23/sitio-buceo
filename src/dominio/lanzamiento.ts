@@ -17,8 +17,17 @@ export function sinConfirmar(valor: unknown, ruta = ''): string[] {
   return [...propio, ...internos];
 }
 
-export function erroresDeLanzamiento(contenido: unknown, fechaPrueba?: string): string[] {
+/** Sin ellas el formulario de contacto responde siempre que no se pudo enviar. */
+const NECESARIAS = ['RESEND_API_KEY', 'CONTACTO_DESTINO'];
+
+/** De las variables solo dice el nombre: el registro de compilación lo lee más gente. */
+export function erroresDeLanzamiento(
+  contenido: unknown,
+  entorno: Readonly<Record<string, string | undefined>>,
+): string[] {
   const errores = sinConfirmar(contenido);
+  for (const nombre of NECESARIAS) if (!entorno[nombre]) errores.push(`Falta la variable ${nombre}`);
+  const fechaPrueba = entorno.SITIO_FECHA_PRUEBA;
   if (fechaPrueba) errores.push(`SITIO_FECHA_PRUEBA está definida (${fechaPrueba})`);
   return errores;
 }

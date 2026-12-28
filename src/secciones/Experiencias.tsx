@@ -20,7 +20,7 @@ export function Experiencias({ t, idioma }: { t: Textos; idioma: Idioma }) {
     <Estrato id="experiencias">
       <div className="contenedor">
         <Titulo className="titulo titulo-seccion">{t.experiencias.titulo}</Titulo>
-        <ul className="salidas">
+        <ul className="salidas" role="list">
           {experiencias.map(({ id, precio }, i) => {
             const { nombre, texto, mensaje } = t.experiencias.lista[id];
             const foto = fotos[id];

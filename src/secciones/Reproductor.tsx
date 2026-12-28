@@ -1,18 +1,11 @@
 'use client';
 
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Textos } from '@/contenido/textos';
+import { useConScript } from './useConScript';
 
 /** Lo que se espera a Instagram antes de avisar. */
 const ESPERA_MS = 8000;
-
-/** `false` en el servidor y sin JavaScript: el botón solo existe donde puede hacer algo. */
-const useConScript = () =>
-  useSyncExternalStore(
-    () => () => {},
-    () => true,
-    () => false,
-  );
 
 type Props = {
   reel: string;

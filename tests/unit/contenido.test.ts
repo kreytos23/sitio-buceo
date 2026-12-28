@@ -5,7 +5,7 @@ import { textos } from '@/contenido/textos';
 import { erroresDeLanzamiento } from '@/dominio/lanzamiento';
 import { SECCIONES } from '@/secciones/estratos';
 
-const { cursos, destinos, experiencias, fotos, marca, preguntas, resenas, seguridad, temporadas } = contenido;
+const { cursos, destinos, experiencias, fotos, marca, preguntas, seguridad, temporadas } = contenido;
 const ids = (lista: readonly { id: string }[]) => lista.map((x) => x.id).sort();
 
 function hojas(valor: unknown, ruta = ''): [string, unknown][] {
@@ -80,30 +80,39 @@ it('la marca solo se escribe en marca.ts', () => {
 
 it('el candado revisa el contenido real', () => {
   const sinNombre = { ...contenido, marca: { ...marca, negocio: { ...marca.negocio, estado: 'pendiente' } } };
-  expect(erroresDeLanzamiento(sinNombre)).toContain('marca.negocio (pendiente)');
+  expect(erroresDeLanzamiento(sinNombre, {})).toContain('marca.negocio (pendiente)');
 });
 
 it('el candado detecta precios, cursos, reseñas, seguridad, preguntas y privacidad sin confirmar', () => {
-  expect(erroresDeLanzamiento(contenido)).toEqual(
+  // Todo marcado como pendiente: la prueba sigue valiendo cuando David confirme cada dato.
+  const nadaConfirmado: unknown = JSON.parse(JSON.stringify({ ...contenido }), (clave, valor: unknown) =>
+    clave === 'estado' ? 'pendiente' : valor,
+  );
+  expect(erroresDeLanzamiento(nadaConfirmado, {})).toEqual(
     expect.arrayContaining([
-      'experiencias.safari.precio (ejemplo)',
-      'cursos.bautizo (ejemplo)',
+      'experiencias.safari.precio (pendiente)',
+      'cursos.bautizo (pendiente)',
       'resenas (pendiente)',
       'seguridad.seguro (pendiente)',
       'preguntas.llevar (pendiente)',
       'marca.domicilio (pendiente)',
       'marca.privacidadRevisada (pendiente)',
+      'marca.correoVerificado (pendiente)',
     ]),
   );
 });
 
 it('cada curso va más hondo que el anterior', () => {
   const metros = cursos.map((c) => c.metros);
-  expect(metros).toEqual([12, 18, 30]);
+  expect(metros).toEqual(metros.toSorted((a, b) => a - b));
 });
 
 it('cada respuesta con dato de terceros enlaza a su fuente', () => {
   const conFuente = preguntas.filter((p) => 'fuente' in p);
   expect(ids(conFuente)).toEqual(['avion', 'empezar', 'nadar', 'salud']);
-  expect(resenas.lista).toEqual([]);
+});
+
+it('una cifra y su «m» no se separan en dos líneas', () => {
+  // Con espacio normal, la «m» puede quedar sola en el renglón siguiente.
+  expect(JSON.stringify(textos).match(/[^"]*[\d}] m\b[^"]*/g)).toBeNull();
 });

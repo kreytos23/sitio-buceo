@@ -10,7 +10,7 @@ export function Seguridad({ t }: { t: Textos }) {
       <div className="contenedor lectura">
         <Titulo className="titulo titulo-seccion">{t.seguridad.titulo}</Titulo>
         <p className="grande">{t.seguridad.texto}</p>
-        <ol className="pasos">
+        <ol className="pasos" role="list">
           {Object.entries(t.seguridad.pasos).map(([id, { titulo, texto }]) => (
             <li key={id}>
               <h3>{titulo}</h3>

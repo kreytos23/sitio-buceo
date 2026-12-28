@@ -1,3 +1,5 @@
+import { avisos } from './avisos';
+
 /** Le habla de tú al visitante, sobre lo que puede vivir. Hechos concretos, sin cifras ni frases de folleto. */
 export const es = {
   meta: {
@@ -34,6 +36,7 @@ export const es = {
     videos: 'Videos en TikTok',
     resenas: 'Reseñas en Google',
     foto: 'Ballena jorobada en Baja California Sur',
+    pausa: 'Pausar movimiento',
   },
   general: {
     titulo: 'Bucea en el Pacífico mexicano',
@@ -43,6 +46,7 @@ export const es = {
   },
   campanas: {
     'ballenas-zihuatanejo': {
+      ficha: 'Ballenas: {rango}',
       titulo: 'Ven a ver ballenas en Zihuatanejo',
       texto:
         'Cada invierno, las jorobadas llegan a la costa de Guerrero. Sal a buscarlas con el instructor PADI David Hernández.',
@@ -83,7 +87,6 @@ export const es = {
     titulo: '¿A dónde quieres ir?',
     leyenda: 'Elige un destino',
     nota: 'Mapa ilustrativo. No sirve para navegar.',
-    ballenas: 'Ballenas: {rango}',
     fechas: 'Fechas por confirmar',
     porConfirmar: 'Destino por confirmar',
     ubicacion: 'Ver en Google Maps',
@@ -119,7 +122,7 @@ export const es = {
     texto: 'Cada certificación PADI te permite bajar un poco más.',
     hasta: { antes: 'Hasta', despues: 'm' },
     edad: { antes: 'Desde los', despues: 'años.' },
-    menores: 'Hasta los {edad}, máximo {metros} m.',
+    menores: 'Hasta los {edad}, máximo {metros}\u00a0m.',
     notaProfundidad: 'Profundidad máxima de PADI para mayores de 15 años.',
     notaEjemplo: 'Cursos y precios de ejemplo: David confirma la lista.',
     lista: {
@@ -228,8 +231,8 @@ export const es = {
     corto:
       'David Hernández, {domicilio}, usa tu nombre, correo, teléfono y mensaje solo para responderte. No los usa para publicidad ni los vende. Para limitar su uso, escríbele por WhatsApp.',
     completo: 'Consulta el aviso de privacidad completo.',
-    volver: 'Volver a la portada',
-    whatsapp: 'Escribir a David por WhatsApp',
+    volver: avisos.es.volver,
+    whatsapp: avisos.es.whatsapp,
     mensaje: 'Hola David, quiero hacer una solicitud sobre mis datos personales.',
     apartados: {
       responsable: {

@@ -158,3 +158,17 @@ test('la consola queda limpia', async ({ page }) => {
   await page.waitForLoadState('networkidle');
   expect(mensajes).toEqual([]);
 });
+
+test('las listas sin viñetas siguen siendo listas para Safari', async ({ page }) => {
+  await page.goto('/es');
+  // Safari deja de anunciar como lista la que lleva `list-style: none`, salvo dentro de un <nav>.
+  const sinPapel = () =>
+    page.locator('ul, ol').evaluateAll((listas) =>
+      listas
+        .filter((l) => getComputedStyle(l).listStyleType === 'none' && !l.closest('nav'))
+        .filter((l) => l.getAttribute('role') !== 'list')
+        .map((l) => l.outerHTML.slice(0, 80)),
+    );
+  await expect.poll(() => page.locator('ul, ol').count()).toBeGreaterThan(5);
+  expect(await sinPapel()).toEqual([]);
+});

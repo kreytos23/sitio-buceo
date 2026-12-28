@@ -17,6 +17,22 @@ describe.each(Object.entries(ESTRATOS))('a %s m', (_, e) => {
     expect(contraste(e.accion, fondo)).toBeGreaterThanOrEqual(3);
   });
 
+  it('a media transición del degradado el texto sigue contrastando', () => {
+    // Como mezcla CSS: canal por canal en sRGB.
+    const mezcla = (p: number) =>
+      `#${[1, 3, 5]
+        .map((i) => {
+          const de = parseInt(e.inicio.slice(i, i + 2), 16);
+          const a = parseInt(e.fin.slice(i, i + 2), 16);
+          return Math.round(de + (a - de) * p)
+            .toString(16)
+            .padStart(2, '0');
+        })
+        .join('')}`;
+    for (let paso = 0; paso <= 20; paso++)
+      expect(contraste(e.texto, mezcla(paso / 20))).toBeGreaterThanOrEqual(4.5);
+  });
+
   it('el texto del botón contrasta', () => {
     expect(contraste(e.accionTexto, e.accion)).toBeGreaterThanOrEqual(4.5);
   });

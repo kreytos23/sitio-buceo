@@ -5,7 +5,6 @@ import {
   useEffect,
   useRef,
   useState,
-  useSyncExternalStore,
   useTransition,
   type FormEvent,
   type ReactNode,
@@ -13,6 +12,7 @@ import {
 import type { Textos } from '@/contenido/textos';
 import { CAMPOS, leerCampos, LIMITES, validarContacto, type Campo } from '@/dominio/contacto';
 import { enlaceWhatsApp } from '@/dominio/whatsapp';
+import { useConScript } from '@/secciones/useConScript';
 import { enviarContacto, type Resultado } from './accion';
 
 type Props = {
@@ -23,8 +23,6 @@ type Props = {
   children?: ReactNode;
 };
 
-const sinSuscripcion = () => () => {};
-
 export function Formulario({ t, intereses, telefono, children }: Props) {
   // Sin JavaScript el resultado llega por aquí, ya escrito en la página.
   const [sinScript, accion] = useActionState(enviarContacto, null);
@@ -33,11 +31,7 @@ export function Formulario({ t, intereses, telefono, children }: Props) {
   const [enviando, empezar] = useTransition();
   /** El mensaje como va ahora, si se corrigió después de un fallo. */
   const [corregido, setCorregido] = useState<string>();
-  const hidratado = useSyncExternalStore(
-    sinSuscripcion,
-    () => true,
-    () => false,
-  );
+  const hidratado = useConScript();
   const formulario = useRef<HTMLFormElement>(null);
   const respuesta = useRef<HTMLDivElement>(null);
   const montado = useRef(0);

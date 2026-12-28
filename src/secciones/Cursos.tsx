@@ -14,7 +14,7 @@ export function Cursos({ t, idioma }: { t: Textos; idioma: Idioma }) {
       <div className="contenedor">
         <Titulo className="titulo titulo-seccion">{t.cursos.titulo}</Titulo>
         <p className="entrada bajo-titulo">{t.cursos.texto}</p>
-        <ul className="cursos">
+        <ul className="cursos" role="list">
           {cursos.map(({ id, metros, edad: anos, menores, precio, estado }) => {
             const { nombre, texto, mensaje } = t.cursos.lista[id];
             return (

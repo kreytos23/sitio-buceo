@@ -1019,6 +1019,53 @@
     margin-top: 3rem;
   }
 
+  /* 404 y error: el aire arriba y, hasta el final de la pantalla, el agua quieta. */
+  .pantalla-aviso {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    background: #0870a6;
+    overflow-wrap: break-word;
+  }
+
+  .pantalla-aviso .estrato {
+    padding-block: clamp(2rem, 8vh, 6rem);
+  }
+
+  .pantalla-aviso h1 {
+    margin-top: clamp(3rem, 10vh, 7rem);
+  }
+
+  .pantalla-aviso .entrada {
+    margin-top: 1.25rem;
+  }
+
+  .salidas-aviso {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+    margin-top: 2rem;
+  }
+
+  .salidas-aviso .boton {
+    cursor: pointer;
+  }
+
+  /* La onda es el borde inferior del aire, con el color con el que termina la superficie. */
+  .agua-quieta {
+    flex: 1;
+    min-height: 8rem;
+    background: linear-gradient(#0870a6, #042b47);
+  }
+
+  .agua-quieta svg {
+    display: block;
+    width: 100%;
+    height: clamp(1.5rem, 4vw, 3.5rem);
+    fill: #9be0e4;
+  }
+
   .privacidad {
     max-width: 56ch;
     margin-top: 1rem;
@@ -1378,6 +1425,57 @@
     mask-image: linear-gradient(#000 75%, transparent);
   }
 
+  /* Sobre la foto, bajo la onda: a la mano de lo que se mueve y lejos de las acciones de la portada. */
+  .pausa {
+    position: absolute;
+    top: clamp(2.5rem, 6vw, 5rem);
+    right: clamp(1rem, 4vw, 4rem);
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 44px;
+    padding-inline: 0.875rem;
+    border: 1px solid #6fa3b5;
+    border-radius: 0.5rem;
+    background: var(--hondura);
+    color: var(--espuma);
+    font-size: 0.875rem;
+    cursor: pointer;
+    /* Por dentro y del color de su letra: la foto de alrededor no garantiza contraste. */
+    --texto: currentColor;
+    outline-offset: -5px;
+  }
+
+  .pausa::before {
+    content: '';
+    width: 0.625rem;
+    height: 0.75rem;
+    border-inline: 3px solid;
+  }
+
+  /* Encendido: se invierte y enseña la flecha de seguir. */
+  .pausa[aria-pressed='true'] {
+    background: var(--espuma);
+    color: var(--hondura);
+  }
+
+  .pausa[aria-pressed='true']::before {
+    width: 0;
+    height: 0;
+    border-block: 0.375rem solid transparent;
+    border-inline-start: 0.625rem solid;
+    border-inline-end: 0;
+  }
+
+  .pausa:active {
+    transform: scale(0.97);
+  }
+
+  .agua:has(.pausa[aria-pressed='true']) :is(.linea-agua, .rayos) {
+    animation-play-state: paused;
+  }
+
   .profundimetro {
     /* Vive fuera de los estratos: el anillo de foco usa su propio texto. */
     --texto: var(--espuma);
@@ -1486,7 +1584,8 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .particulas {
+    .particulas,
+    .pausa {
       display: none;
     }
   }
@@ -1537,7 +1636,8 @@
     }
 
     .profundimetro summary,
-    .profundimetro summary::before {
+    .profundimetro summary::before,
+    .pausa {
       transition: transform 160ms var(--frenar);
     }
 

@@ -1,3 +1,4 @@
+import { avisos } from './avisos';
 import type { Textos } from './es';
 
 export const en: Textos = {
@@ -35,6 +36,7 @@ export const en: Textos = {
     videos: 'Videos on TikTok',
     resenas: 'Google reviews',
     foto: 'Humpback whale in Baja California Sur',
+    pausa: 'Pause motion',
   },
   general: {
     titulo: 'Dive the Mexican Pacific',
@@ -44,6 +46,7 @@ export const en: Textos = {
   },
   campanas: {
     'ballenas-zihuatanejo': {
+      ficha: 'Whales: {rango}',
       titulo: 'Come see whales in Zihuatanejo',
       texto:
         'Every winter, humpback whales arrive off the coast of Guerrero. Go out to look for them with PADI instructor David Hernández.',
@@ -88,7 +91,6 @@ export const en: Textos = {
     titulo: 'Where do you want to go?',
     leyenda: 'Choose a destination',
     nota: 'Illustrated map. Not for navigation.',
-    ballenas: 'Whales: {rango}',
     fechas: 'Dates to be confirmed',
     porConfirmar: 'Destination to be confirmed',
     ubicacion: 'See on Google Maps',
@@ -124,7 +126,7 @@ export const en: Textos = {
     texto: 'Each PADI certification lets you go a little deeper.',
     hasta: { antes: 'Up to', despues: 'm' },
     edad: { antes: 'Ages', despues: 'and up.' },
-    menores: 'Through age {edad}, {metros} m max.',
+    menores: 'Through age {edad}, {metros}\u00a0m max.',
     notaProfundidad: 'PADI maximum depth for ages 15 and up.',
     notaEjemplo: 'Sample courses and prices: David will confirm the list.',
     lista: {
@@ -234,8 +236,8 @@ export const en: Textos = {
     corto:
       'David Hernández, {domicilio}, uses your name, email, phone and message only to reply to you. They are not used for advertising or sold. To limit their use, message him on WhatsApp.',
     completo: 'Read the full privacy notice.',
-    volver: 'Back to the home page',
-    whatsapp: 'Message David on WhatsApp',
+    volver: avisos.en.volver,
+    whatsapp: avisos.en.whatsapp,
     mensaje: 'Hi David, I would like to make a request about my personal data.',
     apartados: {
       responsable: {

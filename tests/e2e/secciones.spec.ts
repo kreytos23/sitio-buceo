@@ -386,3 +386,10 @@ for (const ancho of [320, 375, 768, 1280]) {
     expect(renglones).toEqual([1, 1, 1]);
   });
 }
+
+test('a media transición no hay nada que leer: los tramos van vacíos', async ({ page }) => {
+  await page.goto('/es');
+  const tramos = page.locator('.tramo');
+  await expect(tramos).toHaveCount(7);
+  for (const tramo of await tramos.all()) await expect(tramo).toBeEmpty();
+});
