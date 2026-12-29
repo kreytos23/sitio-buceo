@@ -7,12 +7,15 @@ const agua = (page: Page) =>
   page.evaluate(() =>
     document
       .getAnimations()
-      .filter((a) => ['oleaje', 'luz'].includes((a as CSSAnimation).animationName))
+      .filter((a) => ['oleaje', 'contraoleaje', 'luz', 'mecer'].includes((a as CSSAnimation).animationName))
       .map((a) => `${(a as CSSAnimation).animationName} ${a.playState}`)
+      // Cada palmera se mece por su cuenta: basta con ver cada nombre una vez.
+      .filter((estado, i, todos) => todos.indexOf(estado) === i)
       .sort(),
   );
-const CORRIENDO = ['luz running', 'oleaje running'];
-const QUIETA = ['luz paused', 'oleaje paused'];
+const NOMBRES = ['contraoleaje', 'luz', 'mecer', 'oleaje'];
+const CORRIENDO = NOMBRES.map((nombre) => `${nombre} running`);
+const QUIETA = NOMBRES.map((nombre) => `${nombre} paused`);
 
 /** ¿Las partículas cambiaron en medio segundo? */
 const particulasSeMueven = async (page: Page) => {
@@ -30,7 +33,9 @@ const abrir = async (page: Page, idioma: 'es' | 'en') => {
 };
 
 for (const idioma of ['es', 'en'] as const) {
-  test(`/${idioma}: «${nombres[idioma]}» detiene el agua, se recuerda y la suelta`, async ({ page }) => {
+  test(`/${idioma}: «${nombres[idioma]}» detiene el agua y las palmeras, se recuerda y la suelta`, async ({
+    page,
+  }) => {
     const boton = await abrir(page, idioma);
     await expect(boton).toHaveAttribute('aria-pressed', 'false');
     await expect.poll(() => agua(page)).toEqual(CORRIENDO);
@@ -105,6 +110,7 @@ test('si el sistema pide menos movimiento, no hay nada que pausar ni botón', as
   await page.goto('/es');
   await expect(page.locator('.pausa')).toHaveCount(1);
   await expect(page.locator('.pausa')).toBeHidden();
+  expect(await agua(page)).toEqual([]);
 });
 
 test.describe('sin JavaScript', () => {
