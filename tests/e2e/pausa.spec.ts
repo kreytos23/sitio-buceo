@@ -79,6 +79,8 @@ test('quietas, las partículas siguen a la vista aunque cambie el ancho', async 
 test('se llega con Tab, se pulsa con espacio y se ve el foco', async ({ page }) => {
   await page.goto('/es');
   const boton = page.getByRole('button', { name: nombres.es });
+  // Sale al hidratar: antes de eso, Tab sigue de largo.
+  await expect(boton).toBeVisible();
   // Después de lo que la portada ofrece hacer, nunca antes.
   await page.locator('#superficie').getByRole('link', { name: 'Reseñas en Google' }).focus();
   await page.keyboard.press('Tab');

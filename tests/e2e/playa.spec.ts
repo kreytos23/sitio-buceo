@@ -58,8 +58,15 @@ for (const idioma of ['es', 'en'] as const)
 
 test('en un celular cabe aunque el sistema dibuje la letra más ancha', async ({ page }) => {
   await page.goto('/es');
-  // Chrome en Linux redondea el ancho de cada letra: los enlaces miden varios píxeles más.
-  await page.addStyleTag({ content: '.portada { letter-spacing: 0.5px }' });
+  // Chrome en Linux ya dibuja los enlaces más anchos que en Windows. Se estiran hasta un mismo punto, en vez
+  // de sumar un tanto fijo, para que la prueba pida lo mismo en los dos.
+  await page.setViewportSize({ width: 430, height: 844 });
+  await page.locator('#superficie').evaluate((portada) => {
+    const enlaces = [...portada.querySelectorAll<HTMLElement>('.pruebas a')];
+    const letras = enlaces.reduce((n, a) => n + a.textContent.length, 0);
+    const falta = 338 - enlaces.at(-1)!.getBoundingClientRect().right;
+    (portada as HTMLElement).style.letterSpacing = `${Math.max(0, falta / letras)}px`;
+  });
   for (const width of [360, 375, 390, 412, 430]) {
     await page.setViewportSize({ width, height: 844 });
     expect((await medir(page)).tapados, `${width} px`).toEqual([]);
