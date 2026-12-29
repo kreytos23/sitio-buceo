@@ -10,6 +10,7 @@ import { Pausa } from '@/movimiento/Pausa';
 import { Titulo } from '@/movimiento/Titulo';
 import { Estrato } from './Estrato';
 import { ESTRATOS, SECCIONES } from './estratos';
+import { LineaDelAire, Playa } from './Playa';
 
 type Props = { t: Textos; idioma: Idioma; campana: Campana };
 
@@ -19,6 +20,7 @@ export function Portada({ t, idioma, campana }: Props) {
 
   return (
     <Estrato id="superficie" className="portada">
+      <Playa />
       <div className="contenedor aire">
         {campana.tipo !== 'general' && (
           <p className="temporada">
@@ -55,7 +57,6 @@ export function LineaDeAgua({ t }: { t: Textos }) {
   const foto = fotos.portada;
   const { inicio, texto } = ESTRATOS[SECCIONES.experiencias];
   const variables = {
-    '--aire': ESTRATOS[SECCIONES.superficie].fin,
     '--hondo': inicio,
     '--texto': texto,
   } as CSSProperties;
@@ -63,9 +64,7 @@ export function LineaDeAgua({ t }: { t: Textos }) {
   return (
     <figure style={variables}>
       <div className="agua">
-        <svg className="linea-agua" viewBox="0 0 2400 60" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 0H2400V30C2250 52 2150 52 2000 30S1750 8 1600 30S1350 52 1200 30S950 8 800 30S550 52 400 30S150 8 0 30Z" />
-        </svg>
+        <LineaDelAire />
         <Image
           src={foto.src}
           width={foto.ancho}

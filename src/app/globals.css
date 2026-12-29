@@ -13,6 +13,10 @@
   --franja: 5.5rem;
   /* Ancho máximo del contenido. */
   --pagina: 90rem;
+  /* Alto de la onda entre el aire y el agua. */
+  --ola: clamp(1.5rem, 4vw, 3.5rem);
+  /* La bahía vista desde la orilla. */
+  --mar: #58bfdc;
 }
 
 @layer base {
@@ -68,6 +72,8 @@
 
   .titulo-portada {
     font-size: clamp(min(2.375rem, 11vw), 7vw, 5.5rem);
+    /* Nunca en un solo renglón: a la derecha va la palmera. */
+    max-width: 12em;
   }
 
   .titulo-seccion {
@@ -120,6 +126,7 @@
   }
 
   .portada {
+    position: relative;
     padding-block: 0;
     /* Al volver a la superficie se ve también el encabezado. */
     scroll-margin-top: 6rem;
@@ -140,6 +147,7 @@
   }
 
   .aire {
+    position: relative;
     display: grid;
     justify-items: start;
     gap: 1.25rem;
@@ -167,14 +175,166 @@
     background: var(--hondo);
   }
 
-  /* Tapa la foto con el color del aire: la onda es el borde inferior del path. */
+  /* Dibujo detrás del texto. Lo que mide sale de `cqi`: en la portada y tras la ola da lo mismo. */
+  .playa {
+    --palmera: min(32cqi, 85cqb, 29rem);
+    /* Lo que se ve de la bahía entre los cerros y la ola. */
+    --bahia: clamp(0.5rem, 1.5cqi, 1.75rem);
+    position: absolute;
+    inset: 0;
+    container-type: size;
+    /* Las copas pueden salirse por los lados; por abajo la arena sigue tras la ola. */
+    overflow-x: clip;
+    pointer-events: none;
+  }
+
+  .playa::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: var(--bahia);
+    background: var(--mar);
+  }
+
+  .cerros {
+    position: absolute;
+    inset: auto 0 var(--bahia);
+    width: 100%;
+    height: clamp(4.5rem, 12cqi, 12rem);
+    fill: #8bd3da;
+  }
+
+  .cerros path + path {
+    fill: #79c7d0;
+  }
+
+  /* Baja hasta el fondo de la ola: ahí sigue la misma arena, dentro de `.linea-agua`. */
+  .orilla-izquierda,
+  .orilla-derecha {
+    --margen: max(4cqi, (100cqi - var(--pagina)) / 2);
+    position: absolute;
+    bottom: calc(1px - var(--ola));
+    height: calc(var(--ola) + var(--duna));
+  }
+
+  .orilla-izquierda {
+    --duna: clamp(1.25rem, 5cqi, 6rem);
+    left: 0;
+    width: calc(var(--margen) + 14cqi);
+  }
+
+  .orilla-derecha {
+    --duna: clamp(2rem, 8cqi, 9rem);
+    right: 0;
+    width: calc(var(--margen) + 32cqi);
+  }
+
+  .tras-la-ola :is(.orilla-izquierda, .orilla-derecha) {
+    bottom: 0;
+  }
+
+  .arena {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: #f3e9cf;
+  }
+
+  .mojada {
+    fill: #dccfae;
+  }
+
+  /* La copa manda: su alto es el de la palmera más alta por la escala de cada una. */
+  .palma {
+    display: none;
+    position: absolute;
+    left: var(--x);
+    bottom: var(--y);
+    width: calc(var(--palmera) * var(--escala) * 0.625);
+    aspect-ratio: 400 / 640;
+    /* El pie del tronco está al 26 % del dibujo. */
+    translate: -26%;
+    transform-origin: 26% 100%;
+    transform: scaleX(var(--lado));
+  }
+
+  .palma svg {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+  }
+
+  .tronco {
+    fill: #47635f;
+  }
+
+  .hojas {
+    fill: #0c5560;
+    /* El centro de la copa. */
+    transform-origin: 50% 29.7%;
+  }
+
+  .hojas.atras {
+    fill: #2f8289;
+  }
+
+  /* Se mide en letras, no en píxeles: con la letra más grande hay menos sitio y salen menos palmeras. */
+  @container (20rem <= width < 48rem) {
+    .palma.angosta {
+      /* Más baja que el último renglón del texto. */
+      --palmera: max(9rem, 24cqi);
+      display: block;
+    }
+  }
+
+  /* En un teléfono la copa va por encima de los enlaces; desde aquí ya no la rozan, y baja para dejar sitio al párrafo. */
+  @container (width >= 27rem) {
+    .palma.angosta {
+      bottom: 64%;
+    }
+  }
+
+  @container (48rem <= width < 80rem) {
+    .palma.mediana {
+      display: block;
+    }
+  }
+
+  @container (width >= 80rem) {
+    .palma.amplia {
+      display: block;
+    }
+  }
+
+  @container (width >= 118rem) {
+    .palma.ancha {
+      display: block;
+    }
+  }
+
+  .silueta {
+    position: absolute;
+    width: 0;
+    height: 0;
+  }
+
+  /* Tapa la foto con el color del aire: la onda es el borde inferior de la silueta. */
   .linea-agua {
     position: absolute;
     inset: -1px auto auto 0;
     z-index: 2;
     width: 200%;
-    height: clamp(1.5rem, 4vw, 3.5rem);
-    fill: var(--aire);
+    height: var(--ola);
+    clip-path: url('#ola');
+  }
+
+  .tras-la-ola {
+    position: relative;
+    container-type: inline-size;
+    width: 50%;
+    height: 100%;
+    background: var(--mar);
   }
 
   /* La foto es vertical: se sube para que la ballena quede justo bajo la onda. */
@@ -1716,7 +1876,7 @@
     transform: scale(0.97);
   }
 
-  .agua:has(.pausa[aria-pressed='true']) :is(.linea-agua, .rayos) {
+  main:has(.pausa[aria-pressed='true']) :is(.linea-agua, .tras-la-ola, .rayos, .hojas) {
     animation-play-state: paused;
   }
 
@@ -1880,6 +2040,19 @@
       animation: oleaje 14s linear infinite;
     }
 
+    .tras-la-ola {
+      animation: contraoleaje 14s linear infinite;
+    }
+
+    .hojas {
+      animation: mecer 5s ease-in-out infinite alternate;
+    }
+
+    .hojas.atras {
+      animation-duration: 6.5s;
+      animation-direction: alternate-reverse;
+    }
+
     .rayos {
       animation: luz 9s ease-in-out infinite alternate;
     }
@@ -1950,6 +2123,22 @@
   @keyframes oleaje {
     to {
       transform: translateX(-33.3333%);
+    }
+  }
+
+  /* Deshace `oleaje` al milímetro: mide la mitad, así que avanza el doble en porcentaje. */
+  @keyframes contraoleaje {
+    to {
+      transform: translateX(66.6667%);
+    }
+  }
+
+  @keyframes mecer {
+    from {
+      transform: rotate(-1.2deg);
+    }
+    to {
+      transform: rotate(1.6deg);
     }
   }
 
