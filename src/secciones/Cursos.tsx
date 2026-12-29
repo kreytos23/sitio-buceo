@@ -1,4 +1,5 @@
 import { IconArrowBarToDown, IconCake } from '@tabler/icons-react';
+import type { CSSProperties } from 'react';
 import { cursos } from '@/contenido';
 import type { Textos } from '@/contenido/textos';
 import type { Idioma } from '@/dominio/idioma';
@@ -6,6 +7,7 @@ import { Titulo } from '@/movimiento/Titulo';
 import { Precio, Preguntar } from './Contratar';
 import { Corte } from './Corte';
 import { Estrato } from './Estrato';
+import { ESTRATOS } from './estratos';
 
 export function Cursos({ t, idioma }: { t: Textos; idioma: Idioma }) {
   const { hasta, edad } = t.cursos;
@@ -19,10 +21,10 @@ export function Cursos({ t, idioma }: { t: Textos; idioma: Idioma }) {
           {cursos.map(({ id, metros, edad: anos, menores, precio, estado }) => {
             const { nombre, texto, mensaje } = t.cursos.lista[id];
             return (
-              <li key={id}>
+              <li key={id} style={{ '--hondo': ESTRATOS[metros].fin } as CSSProperties}>
                 <h3>{nombre}</h3>
                 <p>{texto}</p>
-                <div className="dato">
+                <div className="dato hondura">
                   <IconArrowBarToDown aria-hidden="true" />
                   <p className="curso-hondo">
                     <span>{hasta.antes}</span> {metros} {hasta.despues}
