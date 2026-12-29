@@ -1,16 +1,39 @@
 'use client';
 
 import gsap from 'gsap';
+import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import type { Idioma } from '@/dominio/idioma';
 import { metrosEn, type Punto } from '@/dominio/profundidad';
 import { SelectorIdioma } from '@/secciones/SelectorIdioma';
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 
 type Parada = { id: string; metros: number; nombre: string };
 type Props = { etiqueta: string; paradas: Parada[]; idioma: Idioma; otroIdioma: string; whatsapp: string };
+
+/** Lleva a la sección nadando, sin saltar: los metros cambian en el camino. */
+function nadar(evento: MouseEvent<HTMLAnchorElement>, id: string) {
+  const seccion = document.getElementById(id);
+  // Con Ctrl o Mayús se abre en otra pestaña; con menos movimiento, el enlace salta como cualquiera.
+  if (!seccion || evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  evento.preventDefault();
+  // Antes de moverse: así «Atrás» regresa a donde estaba y no a donde llegó.
+  if (location.hash !== `#${id}`) history.pushState(null, '', `#${id}`);
+  gsap.to(window, {
+    // Si alguien mueve la página a medio camino, se queda donde la dejó.
+    scrollTo: { y: seccion, autoKill: true },
+    // Más lejos tarda más, sin que nadie tenga que esperar.
+    duration: gsap.utils.clamp(0.8, 2, Math.abs(seccion.getBoundingClientRect().top) / 4000),
+    ease: 'sine.inOut',
+    overwrite: true,
+    // Al llegar, el enlace de siempre: ajusta la posición y deja el punto de donde sigue Tab.
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- es un ancla, no otra página
+    onComplete: () => location.assign(`#${id}`),
+  });
+}
 
 /** Computadora de buceo: marca los metros y se abre para navegar. Sin JavaScript queda como menú. */
 export function Profundimetro({ etiqueta, paradas, idioma, otroIdioma, whatsapp }: Props) {
@@ -94,7 +117,14 @@ export function Profundimetro({ etiqueta, paradas, idioma, otroIdioma, whatsapp 
         <ul>
           {paradas.map(({ id, metros, nombre }) => (
             <li key={id}>
-              <a href={`#${id}`} aria-current={id === actual ? 'true' : undefined} onClick={cerrar}>
+              <a
+                href={`#${id}`}
+                aria-current={id === actual ? 'true' : undefined}
+                onClick={(e) => {
+                  cerrar();
+                  nadar(e, id);
+                }}
+              >
                 <span>{metros} m</span> {nombre}
               </a>
             </li>
