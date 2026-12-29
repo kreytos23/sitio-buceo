@@ -1,3 +1,4 @@
+import { IconCalendarEvent, IconMapPin } from '@tabler/icons-react';
 import { destinos, marca, temporadas } from '@/contenido';
 import type { Textos } from '@/contenido/textos';
 import type { Idioma } from '@/dominio/idioma';
@@ -34,19 +35,23 @@ export function Destinos({ t, idioma, hoy }: { t: Textos; idioma: Idioma; hoy: s
                   <p>{texto}</p>
                   {/* Un destino por confirmar ya lo dice su etiqueta: sus fechas no se anuncian aparte. */}
                   {confirmado && (
-                    <p className="temporada-destino">
-                      {campana.tipo === 'general'
-                        ? t.destinos.fechas
-                        : t.campanas[campana.temporada.id as keyof Textos['campanas']].ficha.replace(
-                            '{rango}',
-                            formatearRango(campana.temporada.inicio, campana.temporada.fin, idioma),
-                          )}
-                    </p>
+                    <div className="dato temporada-destino">
+                      <IconCalendarEvent aria-hidden="true" />
+                      <p>
+                        {campana.tipo === 'general'
+                          ? t.destinos.fechas
+                          : t.campanas[campana.temporada.id as keyof Textos['campanas']].ficha.replace(
+                              '{rango}',
+                              formatearRango(campana.temporada.inicio, campana.temporada.fin, idioma),
+                            )}
+                      </p>
+                    </div>
                   )}
                   <div className="acciones">
                     <Preguntar nombre={nombre} mensaje={mensaje.replace('{hacia}', hacia)} t={t} />
                     {id === 'zihuatanejo' && (
-                      <a className="enlace" href={marca.google.valor}>
+                      <a className="enlace con-icono" href={marca.google.valor}>
+                        <IconMapPin aria-hidden="true" />
                         {t.destinos.ubicacion}
                       </a>
                     )}

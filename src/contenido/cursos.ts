@@ -3,7 +3,8 @@ import type { Textos } from './textos';
 
 type Curso = {
   id: keyof Textos['cursos']['lista'];
-  metros: number;
+  /** De las profundidades de la página: de ahí sale el color de su tarjeta. */
+  metros: 12 | 18 | 30 | 40;
   edad: number;
   /** Hasta qué edad, y a cuánto, PADI limita la profundidad de los menores. */
   menores?: { edad: number; metros: number };
