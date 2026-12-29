@@ -283,8 +283,15 @@
   @container (20rem <= width < 48rem) {
     .palma.angosta {
       /* Más baja que el último renglón del texto. */
-      --palmera: max(8rem, 24cqi);
+      --palmera: max(9rem, 24cqi);
       display: block;
+    }
+  }
+
+  /* En un teléfono la copa va por encima de los enlaces; desde aquí ya no la rozan, y baja para dejar sitio al párrafo. */
+  @container (width >= 27rem) {
+    .palma.angosta {
+      bottom: 64%;
     }
   }
 

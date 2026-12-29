@@ -20,7 +20,7 @@ const PALMAS: Record<Lado, Palma[]> = {
   izquierda: [{ x: '16%', y: 74, escala: 0.62, cabe: 'ancha' }],
   derecha: [
     // Justo a la derecha de los enlaces, que en un celular casi llegan al borde.
-    { x: 'max(74%, min(96%, 21.3rem - 64cqi))', y: 64, escala: 1, cabe: 'angosta' },
+    { x: 'max(74%, min(96%, 22rem - 64cqi))', y: 82, escala: 1, cabe: 'angosta' },
     { x: '90%', y: 78, escala: 1, espejo: true, cabe: 'mediana' },
     { x: '94%', y: 82, escala: 0.72, cabe: 'amplia' },
     { x: '83%', y: 70, escala: 1, espejo: true, cabe: 'amplia' },

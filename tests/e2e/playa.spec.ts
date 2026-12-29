@@ -56,6 +56,16 @@ for (const idioma of ['es', 'en'] as const)
       }
     });
 
+test('en un celular cabe aunque el sistema dibuje la letra más ancha', async ({ page }) => {
+  await page.goto('/es');
+  // Chrome en Linux redondea el ancho de cada letra: los enlaces miden varios píxeles más.
+  await page.addStyleTag({ content: '.portada { letter-spacing: 0.5px }' });
+  for (const width of [360, 375, 390, 412, 430]) {
+    await page.setViewportSize({ width, height: 844 });
+    expect((await medir(page)).tapados, `${width} px`).toEqual([]);
+  }
+});
+
 test('con la letra al doble, las palmeras se apartan del texto', async ({ page }) => {
   await page.goto('/es');
   await page.addStyleTag({ content: 'html { font-size: 200% !important }' });
