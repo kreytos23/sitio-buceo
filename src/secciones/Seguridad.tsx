@@ -1,4 +1,12 @@
-import { IconArrowBarToDown, IconPool, IconStethoscope } from '@tabler/icons-react';
+import {
+  IconArrowBarToDown,
+  IconFirstAidKit,
+  IconPool,
+  IconShieldCheck,
+  IconSignature,
+  IconStethoscope,
+  IconUsersGroup,
+} from '@tabler/icons-react';
 import type { CSSProperties } from 'react';
 import { seguridad } from '@/contenido';
 import type { Textos } from '@/contenido/textos';
@@ -13,8 +21,15 @@ const PASOS = [
   { id: 'limite', Icono: IconArrowBarToDown, fondo: ESTRATOS[30].fin },
 ] as const;
 
+const GARANTIAS = {
+  seguro: IconShieldCheck,
+  auxilios: IconFirstAidKit,
+  grupos: IconUsersGroup,
+  responsiva: IconSignature,
+} satisfies Record<keyof Textos['seguridad']['garantias'], unknown>;
+
 export function Seguridad({ t }: { t: Textos }) {
-  const pendientes = seguridad.filter((s) => s.estado !== 'confirmado');
+  const pendientes = seguridad.filter((s) => s.estado === 'pendiente');
   return (
     <Estrato id="seguridad">
       <div className="contenedor instructor">
@@ -33,6 +48,20 @@ export function Seguridad({ t }: { t: Textos }) {
             </li>
           ))}
         </ol>
+        <ul className="garantias" role="list">
+          {seguridad.map((s) => {
+            if (s.estado !== 'confirmado') return null;
+            const Icono = GARANTIAS[s.id];
+            const { titulo, texto } = t.seguridad.garantias[s.id];
+            return (
+              <li key={s.id}>
+                <Icono aria-hidden="true" stroke={1.25} />
+                <h3>{titulo}</h3>
+                <p>{texto}</p>
+              </li>
+            );
+          })}
+        </ul>
         {pendientes.length > 0 && (
           <p className="pendientes">
             {t.comun.porConfirmar}: {pendientes.map(({ id }) => t.seguridad.pendientes[id]).join(', ')}.

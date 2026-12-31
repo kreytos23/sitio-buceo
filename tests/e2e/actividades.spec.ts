@@ -8,24 +8,24 @@ const PAGINAS = {
       'Buceo sin certificación',
       'Buceo sin certificación en Zihuatanejo',
       'Zihuatanejo, Guerrero',
-      3,
+      5,
     ],
-    ['cursos', 'Cursos de certificación', 'Cursos de buceo PADI en Zihuatanejo', 'Zihuatanejo, Guerrero', 3],
+    ['cursos', 'Cursos de certificación', 'Cursos de buceo PADI en Zihuatanejo', 'Zihuatanejo, Guerrero', 5],
     [
       'ballenas',
       'Avistamiento de ballenas',
       'Avistamiento de ballenas en Zihuatanejo',
       'Zihuatanejo, Guerrero',
-      1,
+      3,
     ],
     [
       'safari',
       'Safari marino',
       'Safari marino en Bahía Magdalena',
       'Bahía Magdalena, Baja California Sur',
-      1,
+      4,
     ],
-    ['apnea', 'Apnea (freediving)', 'Apnea (freediving) en Zihuatanejo', 'Zihuatanejo, Guerrero', 0],
+    ['apnea', 'Apnea (freediving)', 'Apnea (freediving) en Zihuatanejo', 'Zihuatanejo, Guerrero', 2],
   ],
   en: [
     [
@@ -33,12 +33,12 @@ const PAGINAS = {
       'Discover Scuba Diving',
       'Discover Scuba Diving in Zihuatanejo',
       'Zihuatanejo, Guerrero',
-      3,
+      5,
     ],
-    ['cursos', 'Certification courses', 'PADI scuba courses in Zihuatanejo', 'Zihuatanejo, Guerrero', 3],
-    ['ballenas', 'Whale watching', 'Whale watching in Zihuatanejo', 'Zihuatanejo, Guerrero', 1],
-    ['safari', 'Ocean safari', 'Ocean safari in Magdalena Bay', 'Magdalena Bay, Baja California Sur', 1],
-    ['apnea', 'Freediving', 'Freediving in Zihuatanejo', 'Zihuatanejo, Guerrero', 0],
+    ['cursos', 'Certification courses', 'PADI scuba courses in Zihuatanejo', 'Zihuatanejo, Guerrero', 5],
+    ['ballenas', 'Whale watching', 'Whale watching in Zihuatanejo', 'Zihuatanejo, Guerrero', 3],
+    ['safari', 'Ocean safari', 'Ocean safari in Magdalena Bay', 'Magdalena Bay, Baja California Sur', 4],
+    ['apnea', 'Freediving', 'Freediving in Zihuatanejo', 'Zihuatanejo, Guerrero', 2],
   ],
 } as const;
 const TEXTOS = {
@@ -118,28 +118,45 @@ test('solo ballenas anuncia su temporada; el buceo sin certificación dice edad 
   await expect(ficha).toContainText('Hasta 12 m');
 });
 
-test('en Zihuatanejo se sale del muelle principal; el punto de encuentro del safari sigue por confirmar', async ({
-  page,
-}) => {
+test('la ficha dice de dónde se sale, qué incluye y solo lo que de verdad falta', async ({ page }) => {
   const ficha = page.locator('#detalles .ficha');
-  for (const id of ['sin-certificacion', 'cursos', 'ballenas', 'apnea']) {
+  const incluye =
+    'Incluye equipo, lancha, entradas a parques naturales, fotos y videos, lunch y bebidas a bordo.';
+  for (const [id, falta] of [
+    ['sin-certificacion', null],
+    ['cursos', null],
+    ['ballenas', 'Por confirmar: duración.'],
+    ['apnea', 'Por confirmar: duración.'],
+  ] as const) {
     await page.goto(`/es/actividades/${id}`);
     await expect(ficha).toContainText('Punto de encuentro: muelle principal de Zihuatanejo');
-    await expect(ficha).toContainText('Por confirmar: duración y qué incluye.');
+    await expect(ficha).toContainText(incluye);
+    if (falta) await expect(ficha).toContainText(falta);
+    else await expect(ficha).not.toContainText('Por confirmar:');
   }
   await page.goto('/en/actividades/apnea');
   await expect(ficha).toContainText('Meeting point: Zihuatanejo main pier');
+  await expect(ficha).toContainText('To be confirmed: duration.');
   await page.goto('/es/actividades/safari');
   await expect(ficha).not.toContainText('muelle');
-  await expect(ficha).toContainText('Por confirmar: punto de encuentro, duración y qué incluye.');
+  await expect(ficha).toContainText('Por confirmar: punto de encuentro, duración.');
+  await page.goto('/es/actividades/sin-certificacion');
+  await expect(ficha).toContainText('Un día');
+  await expect(ficha).toContainText('Máximo 4 personas por grupo');
 });
 
-test('la página de cursos trae la lista de cursos con sus precios', async ({ page }) => {
+test('la página de cursos trae todos los cursos', async ({ page }) => {
   await page.goto('/es/actividades/cursos');
   await expect(page.locator('#cursos .cursos h3')).toHaveText([
     'Buceo sin certificación',
     'Open Water Diver',
     'Advanced Open Water',
+  ]);
+  await expect(page.locator('#cursos .mas-cursos h4')).toHaveText([
+    'Rescue Diver',
+    'Divemaster',
+    'Skin Diver',
+    'Guía de Snorkel',
   ]);
 });
 

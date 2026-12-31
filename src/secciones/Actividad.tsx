@@ -5,7 +5,10 @@ import {
   IconBrandWhatsapp,
   IconCake,
   IconCalendarEvent,
+  IconClock,
+  IconListCheck,
   IconMapPin,
+  IconUsersGroup,
 } from '@tabler/icons-react';
 import Image from 'next/image';
 import { experiencias, fotos, marca, temporadas, videos } from '@/contenido';
@@ -15,7 +18,7 @@ import type { Idioma } from '@/dominio/idioma';
 import { elegirCampana, formatearRango } from '@/dominio/temporadas';
 import { enlaceWhatsApp } from '@/dominio/whatsapp';
 import { Titulo } from '@/movimiento/Titulo';
-import { Precio, Preguntar } from './Contratar';
+import { Preguntar } from './Contratar';
 import { Estrato } from './Estrato';
 import { Pie } from './Pie';
 import { Reproductor } from './Reproductor';
@@ -82,9 +85,13 @@ export function Entrada({ experiencia, t, idioma }: Props) {
 
 /** `hoy` es AAAA-MM-DD: una temporada terminada ya no se anuncia. */
 export function Detalles({ experiencia, t, idioma, hoy }: Props & { hoy: string }) {
-  const { id, encuentro, temporada, inmersion, precio } = experiencia;
+  const { id, encuentro, temporada, inmersion, duracion } = experiencia;
   const conEncuentro = encuentro.estado === 'confirmado';
   const { hasta, edad } = t.cursos;
+  const pendientes = [
+    ...(conEncuentro ? [] : [t.actividad.pendientes.encuentro]),
+    ...(duracion && !duracion.valor ? [t.actividad.pendientes.duracion] : []),
+  ];
   const campana = elegirCampana(
     temporadas.filter((x) => x.id === temporada),
     hoy,
@@ -102,12 +109,18 @@ export function Detalles({ experiencia, t, idioma, hoy }: Props & { hoy: string 
               formatearRango(campana.temporada.inicio, campana.temporada.fin, idioma),
             ),
     },
+    ...(duracion?.valor ? [{ Icono: IconClock, texto: t.cursos.lista[duracion.valor].duracion }] : []),
     ...(inmersion
       ? [
+          { Icono: IconUsersGroup, texto: t.actividad.grupo },
           { Icono: IconCake, texto: `${edad.antes} ${inmersion.edad} ${edad.despues}` },
           { Icono: IconArrowBarToDown, texto: `${hasta.antes} ${inmersion.metros} ${hasta.despues}` },
         ]
       : []),
+    {
+      Icono: IconListCheck,
+      texto: id === 'safari' ? `${t.actividad.incluye} ${t.actividad.noIncluye}` : t.actividad.incluye,
+    },
   ];
   return (
     <Estrato id="galeria" ancla="detalles">
@@ -125,11 +138,11 @@ export function Detalles({ experiencia, t, idioma, hoy }: Props & { hoy: string 
               </li>
             ))}
           </ul>
-          {precio && <Precio pesos={precio.valor} estado={precio.estado} t={t} idioma={idioma} />}
-          <p>
-            {t.comun.porConfirmar}:{' '}
-            {conEncuentro ? t.actividad.pendientes : t.actividad.pendientesSinEncuentro}.
-          </p>
+          {pendientes.length > 0 && (
+            <p>
+              {t.comun.porConfirmar}: {pendientes.join(', ')}.
+            </p>
+          )}
           <Preguntar
             nombre={t.experiencias.lista[id].nombre}
             mensaje={t.experiencias.lista[id].mensaje}

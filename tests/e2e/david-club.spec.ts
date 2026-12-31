@@ -4,7 +4,14 @@ import { marca } from '@/contenido/marca';
 const casos = {
   es: {
     titulo: 'Conoce a David Hernández',
-    datos: ['Instructor PADI', 'Freediver', 'Licencia de turismo', 'Zihuatanejo y Bahía Magdalena'],
+    datos: [
+      'Instructor PADI',
+      'Freediver',
+      'Guía de turismo NOM-09',
+      'Guía de ballenas',
+      'Guía de Snorkel',
+      'Zihuatanejo',
+    ],
     etapas: ['Sus primeras inmersiones', 'El camino a instructor', 'Su trabajo hoy'],
     relleno: 'Texto de ejemplo: David escribirá su historia.',
     foto: 'David Hernández con su equipo de buceo en una lancha',
@@ -17,7 +24,14 @@ const casos = {
   },
   en: {
     titulo: 'Meet David Hernández',
-    datos: ['PADI instructor', 'Freediver', 'Tourism license', 'Zihuatanejo and Magdalena Bay'],
+    datos: [
+      'PADI instructor',
+      'Freediver',
+      'NOM-09 tourism guide',
+      'Whale watching guide',
+      'Snorkel guide',
+      'Zihuatanejo',
+    ],
     etapas: ['His first dives', 'The road to instructor', 'His work today'],
     relleno: 'Sample text: David will write his own story.',
     foto: 'David Hernández in his dive gear on a boat',

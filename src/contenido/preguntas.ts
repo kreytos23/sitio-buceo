@@ -20,6 +20,9 @@ export const preguntas: Pregunta[] = [
       'https://dan.org/health-medicine/health-resource/health-safety-guidelines/guidelines-for-flying-after-diving/',
   },
   { id: 'ballenas', estado: 'confirmado' },
+  { id: 'incluye', estado: 'confirmado' },
+  { id: 'pago', estado: 'confirmado' },
+  { id: 'seguro', estado: 'confirmado' },
   { id: 'llevar', estado: 'pendiente' },
   { id: 'clima', estado: 'pendiente' },
 ];

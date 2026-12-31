@@ -16,11 +16,10 @@ const casos = {
     porConfirmar: (hacia: string) => `Hola David, vi tu página. ¿Tienes salidas ${hacia}?`,
     destinos: [
       ['zihuatanejo', 'Zihuatanejo', 'a Zihuatanejo'],
-      ['cabo-pulmo', 'Cabo Pulmo', 'a Cabo Pulmo'],
       ['bahia-magdalena', 'Bahía Magdalena', 'a Bahía Magdalena'],
-      ['revillagigedo', 'Revillagigedo', 'a Revillagigedo'],
       ['michoacan', 'Michoacán', 'a Michoacán'],
       ['caribe', 'Caribe mexicano', 'al Caribe mexicano'],
+      ['cabo-pulmo', 'Cabo Pulmo', 'a Cabo Pulmo'],
     ],
   },
   en: {
@@ -36,16 +35,15 @@ const casos = {
     porConfirmar: (hacia: string) => `Hi David, I saw your website. Do you run trips ${hacia}?`,
     destinos: [
       ['zihuatanejo', 'Zihuatanejo', 'to Zihuatanejo'],
-      ['cabo-pulmo', 'Cabo Pulmo', 'to Cabo Pulmo'],
       ['bahia-magdalena', 'Magdalena Bay', 'to Magdalena Bay'],
-      ['revillagigedo', 'Revillagigedo', 'to Revillagigedo'],
       ['michoacan', 'Michoacán', 'to Michoacán'],
       ['caribe', 'Mexican Caribbean', 'to the Mexican Caribbean'],
+      ['cabo-pulmo', 'Cabo Pulmo', 'to Cabo Pulmo'],
     ],
   },
 } as const;
 
-const PENDIENTES = ['revillagigedo', 'michoacan', 'caribe'];
+const PENDIENTES = ['cabo-pulmo'];
 const IDS = casos.es.destinos.map(([id]) => id);
 
 const fichas = (page: Page) => page.locator('#destinos .rutas > li');
@@ -59,7 +57,7 @@ for (const idioma of ['es', 'en'] as const) {
     await escritorio(page);
     await page.goto(`/${idioma}`);
     const grupo = page.getByRole('group', { name: caso.leyenda });
-    await expect(grupo.getByRole('radio')).toHaveCount(6);
+    await expect(grupo.getByRole('radio')).toHaveCount(5);
     await expect(grupo.getByRole('radio', { name: 'Zihuatanejo' })).toBeChecked();
     await expect(page.locator('#destinos').getByText(caso.nota)).toBeVisible();
 
@@ -130,7 +128,7 @@ const estorbos = (page: Page) =>
 
 for (const ancho of [1024, 1280, 1920]) {
   for (const idioma of ['es', 'en'] as const) {
-    test(`/${idioma} a ${ancho} px: con cada destino elegido, los seis se ven y se pulsan`, async ({
+    test(`/${idioma} a ${ancho} px: con cada destino elegido, los cinco se ven y se pulsan`, async ({
       page,
     }) => {
       await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -165,25 +163,26 @@ test('elegir un destino acerca la carta y resalta su ruta', async ({ page }) => 
   expect(await grosor('caribe')).toBeGreaterThan(fino);
 });
 
-test('en celular se ven las seis fichas y la carta no recibe foco', async ({ page }) => {
+test('en celular se ven las cinco fichas y la carta no recibe foco', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
   await page.goto('/es');
-  await expect(fichas(page).filter({ visible: true })).toHaveCount(6);
+  await expect(fichas(page).filter({ visible: true })).toHaveCount(5);
   await expect(page.locator('#destinos').getByRole('radio')).toHaveCount(0);
   await expect(page.locator('#destinos .rotulo').filter({ visible: true })).toHaveText([
     'Zihuatanejo',
-    'Cabo Pulmo',
     'Bahía Magdalena',
+    'Michoacán',
+    'Caribe mexicano',
   ]);
   await page.locator('#galeria a').last().focus();
   await page.keyboard.press('Tab');
   await expect(page.locator(':focus')).toHaveAccessibleName('Pregunta por WhatsApp: Zihuatanejo');
 
-  // Los tres por confirmar van al final y en menor tamaño.
+  // Lo que está por confirmar va al final y en menor tamaño.
   const letras = await fichas(page)
     .locator('h3')
     .evaluateAll((lista) => lista.map((h) => parseFloat(getComputedStyle(h).fontSize)));
-  expect(Math.max(...letras.slice(3))).toBeLessThan(Math.min(...letras.slice(0, 3)));
+  expect(Math.max(...letras.slice(4))).toBeLessThan(Math.min(...letras.slice(0, 4)));
 });
 
 test('en celular los nombres caben dentro de la carta', async ({ page }) => {
@@ -225,22 +224,22 @@ test('las rutas se dibujan al entrar y la carta se acerca con transición', asyn
   await escritorio(page);
   await page.goto('/es');
   expect(await movimiento(page)).toEqual({
-    rutas: ['trazar', 'trazar', 'aparecer', 'aparecer', 'aparecer'],
+    rutas: ['trazar', 'trazar', 'trazar', 'aparecer'],
     zoom: '0.6s',
   });
   // Ya dentro de la pantalla quedan completas.
   await page
     .locator('#destinos .carta')
     .evaluate((el) => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
-  await expect(page.locator('#ruta-cabo-pulmo')).toHaveCSS('stroke-dashoffset', '0px');
+  await expect(page.locator('#ruta-bahia-magdalena')).toHaveCSS('stroke-dashoffset', '0px');
 });
 
 test('con menos movimiento las rutas están completas y no hay transición', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await escritorio(page);
   await page.goto('/es');
-  expect(await movimiento(page)).toEqual({ rutas: Array(5).fill('none'), zoom: '0s' });
-  await expect(page.locator('#ruta-cabo-pulmo')).toHaveCSS('stroke-dasharray', 'none');
+  expect(await movimiento(page)).toEqual({ rutas: Array(4).fill('none'), zoom: '0s' });
+  await expect(page.locator('#ruta-bahia-magdalena')).toHaveCSS('stroke-dasharray', 'none');
 });
 
 for (const ancho of [320, 768, 1024, 1280, 1920, 2560]) {

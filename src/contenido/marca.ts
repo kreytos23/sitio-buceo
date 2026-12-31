@@ -15,8 +15,11 @@ export const marca = {
   telefono,
   /** Los textos describen su trabajo: David los lee y los aprueba antes del lanzamiento. */
   textosAprobados: { estado: 'pendiente' as Estado },
-  /** Dirección pública de su ficha de Google: David la confirma antes de publicarla. */
-  domicilio: { valor: 'Playa la Madera, 40894 Zihuatanejo, Guerrero', estado: 'pendiente' } as Dato<string>,
+  /** Su domicilio fiscal, para el aviso de privacidad. */
+  domicilio: {
+    valor: 'Adelitas 27, Col. La Madera, Zihuatanejo de Azueta, Guerrero',
+    estado: 'confirmado',
+  } as Dato<string>,
   /** El texto legal del aviso de privacidad: David lo revisa antes del lanzamiento. */
   privacidadRevisada: { estado: 'pendiente' as Estado },
   /**

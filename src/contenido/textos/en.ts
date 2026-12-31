@@ -15,7 +15,6 @@ export const en: Textos = {
     video: 'Watch the video',
     preguntar: 'Ask on WhatsApp',
     mas: 'More information',
-    precioEjemplo: 'Sample price',
     fuente: 'Source',
     profundimetro: 'Depth and sections',
   },
@@ -109,8 +108,10 @@ export const en: Textos = {
     otras: 'Other activities',
     temporada: 'Season: {rango}',
     encuentro: 'Meeting point: Zihuatanejo main pier',
-    pendientes: 'duration and what is included',
-    pendientesSinEncuentro: 'meeting point, duration and what is included',
+    grupo: 'At most 4 people per group',
+    incluye: 'Includes gear, boat, nature park fees, photos and videos, lunch and drinks on board.',
+    noIncluye: 'Flights, dinners and tips are not included.',
+    pendientes: { encuentro: 'meeting point', duracion: 'duration' },
     menu: { detalles: 'Before you book', otras: 'Other activities' },
     lista: {
       'sin-certificacion': {
@@ -173,41 +174,86 @@ export const en: Textos = {
         hacia: 'to Magdalena Bay',
         texto: 'Join an ocean safari during the sardine run.',
       },
-      revillagigedo: {
-        nombre: 'Revillagigedo',
-        hacia: 'to Revillagigedo',
-        texto: 'Islands in open water, far from the coast.',
+      michoacan: {
+        nombre: 'Michoacán',
+        hacia: 'to Michoacán',
+        texto: 'Dive the shipwreck at Caleta de Campos.',
       },
-      michoacan: { nombre: 'Michoacán', hacia: 'to Michoacán', texto: 'Open Pacific coast.' },
-      caribe: { nombre: 'Mexican Caribbean', hacia: 'to the Mexican Caribbean', texto: 'Warm, clear water.' },
+      caribe: {
+        nombre: 'Mexican Caribbean',
+        hacia: 'to the Mexican Caribbean',
+        texto: 'Dive the cenotes with David as your guide.',
+      },
     },
   },
   cursos: {
     titulo: 'Learn to dive in Zihuatanejo',
-    texto: 'Each PADI certification lets you go a little deeper.',
+    texto:
+      'Start with no experience and move up at your own pace, all the way to the first PADI professional level.',
     hasta: { antes: 'Up to', despues: 'm' },
     edad: { antes: 'Ages', despues: 'and up.' },
     menores: 'Through age {edad}, {metros}\u00a0m max.',
     notaProfundidad: 'PADI maximum depth for ages 15 and up.',
-    notaEjemplo: 'Sample courses and prices: David will confirm the list.',
+    grupos: { avanzar: 'To keep advancing', 'sin-tanque': 'Without a tank' },
+    incluyeTitulo: 'Every certification course includes',
+    incluye: {
+      certificacion: 'International PADI certification that never expires',
+      playera: 'Personalized T-shirt',
+      fotos: 'Photos and videos',
+      comida: 'Lunch and drinks on board',
+      equipo: 'Gear, boat and park fees',
+    },
     lista: {
       bautizo: {
         nombre: 'Discover Scuba Diving',
         texto: 'Take your first breaths underwater next to an instructor. It is not a certification.',
+        duracion: 'One day',
         mensaje:
-          "Hi David, I saw your website and I'd like details about the Discover Scuba Diving experience in Zihuatanejo. What dates are available?",
+          "Hi David, I saw your website and I'd like details about the Discover Scuba Diving experience in Zihuatanejo. What dates and prices do you have?",
       },
       'open-water': {
         nombre: 'Open Water Diver',
         texto: 'Your first certification. When you finish, you can dive with a certified buddy.',
+        duracion: '3 days',
         mensaje:
-          "Hi David, I saw your website and I'd like details about the Open Water Diver course in Zihuatanejo. What dates are available?",
+          "Hi David, I saw your website and I'd like details about the Open Water Diver course in Zihuatanejo. What dates and prices do you have?",
       },
       advanced: {
         nombre: 'Advanced Open Water',
         texto: 'For Open Water divers who want to go deeper, with practice in deep diving and navigation.',
+        duracion: '2 days',
         mensaje:
-          "Hi David, I saw your website and I'd like details about the Advanced Open Water course in Zihuatanejo. What dates are available?",
+          "Hi David, I saw your website and I'd like details about the Advanced Open Water course in Zihuatanejo. What dates and prices do you have?",
+      },
+      rescue: {
+        nombre: 'Rescue Diver',
+        texto:
+          'Learn to prevent problems underwater and to help another diver. For divers who already have Advanced Open Water.',
+        duracion: '3 to 4 days, at your pace',
+        mensaje:
+          "Hi David, I saw your website and I'd like details about the Rescue Diver course in Zihuatanejo. What dates and prices do you have?",
+      },
+      divemaster: {
+        nombre: 'Divemaster',
+        texto:
+          'The first professional level. To start, you need to be a Rescue Diver and have 40 logged dives.',
+        duracion: 'At your pace, from a couple of weeks to several months',
+        mensaje:
+          "Hi David, I saw your website and I'd like details about the Divemaster course in Zihuatanejo. What dates and prices do you have?",
+      },
+      'skin-diver': {
+        nombre: 'Skin Diver',
+        texto: 'Dive with a mask, snorkel and fins, going down on a single breath.',
+        duracion: 'Half a day or one day',
+        mensaje:
+          "Hi David, I saw your website and I'd like details about the Skin Diver course in Zihuatanejo. What dates and prices do you have?",
+      },
+      'guia-snorkel': {
+        nombre: 'Snorkel Guide',
+        texto: 'Learn to lead snorkeling groups. You need first aid training from the last 24 months.',
+        duracion: '1 to 2 days',
+        mensaje:
+          "Hi David, I saw your website and I'd like details about the Snorkel Guide course in Zihuatanejo. What dates and prices do you have?",
       },
     },
   },
@@ -227,12 +273,23 @@ export const en: Textos = {
       },
       limite: { titulo: 'Always, a limit', texto: 'Your certification sets how deep you can go.' },
     },
-    pendientes: {
-      instructor: 'instructor number',
-      seguro: 'insurance',
-      auxilios: 'first aid and oxygen on board',
-      grupos: 'group size',
+    garantias: {
+      seguro: { titulo: 'Instructor insurance', texto: 'David is insured as a diving instructor.' },
+      auxilios: {
+        titulo: 'First-aid kit and oxygen on board',
+        texto: 'The boats carry a first-aid kit and oxygen, and have permits and passenger insurance.',
+      },
+      grupos: {
+        titulo: 'Small groups',
+        texto:
+          'Discover Scuba Diving takes at most 4 people, and at most 6 certified divers go per instructor.',
+      },
+      responsiva: {
+        titulo: 'Liability waiver',
+        texto: 'Everyone signs a liability waiver before heading out, certified divers included.',
+      },
     },
+    pendientes: { instructor: 'instructor number' },
   },
   david: {
     titulo: 'Meet David Hernández',
@@ -247,16 +304,20 @@ export const en: Textos = {
         texto: 'He teaches the certification courses in Zihuatanejo.',
       },
       apnea: { titulo: 'Freediver', texto: 'He dives on a single breath, without a tank.' },
-      turismo: { titulo: 'Tourism license', texto: 'Accredited under the official Mexican standard (NOM).' },
-      lugares: {
-        titulo: 'Zihuatanejo and Magdalena Bay',
-        texto: 'The two places where you can go out with him.',
+      turismo: {
+        titulo: 'NOM-09 tourism guide',
+        texto: 'Currently accredited under the official Mexican standard.',
       },
+      ballenas: {
+        titulo: 'Whale watching guide',
+        texto: 'Currently certified in safe whale watching by Whales of Guerrero.',
+      },
+      snorkel: { titulo: 'Snorkel guide', texto: 'Currently certified.' },
+      lugares: { titulo: 'Zihuatanejo', texto: 'He lives and teaches here.' },
     },
     pendientes: {
       instructor: 'Number to be confirmed',
       apnea: 'Certification to be confirmed',
-      turismo: 'Number to be confirmed',
     },
     historia: {
       inicios: {
@@ -390,7 +451,7 @@ export const en: Textos = {
     enlace: 'Privacy notice',
     titulo: 'Privacy notice',
     descripcion: 'What happens to the data you send through the form on this site.',
-    fecha: 'Last updated: December 27, 2026.',
+    fecha: 'Last updated: December 31, 2026.',
     domicilio: 'located in {valor}',
     domicilioPendiente: 'address to be confirmed',
     corto:
@@ -487,6 +548,21 @@ export const en: Textos = {
         pregunta: 'Am I sure to see whales?',
         respuesta:
           'No one can promise that: they are wild animals. The search is done from the boat, during their season.',
+      },
+      incluye: {
+        pregunta: 'What does the price include?',
+        respuesta:
+          'Gear, boat, nature park fees, a photo and video package, and lunch and drinks on board. Flights and dinners are not included; in Magdalena Bay, neither are tips.',
+      },
+      pago: {
+        pregunta: 'How much does it cost and how do I pay?',
+        respuesta:
+          'It depends on the date, how many people are going and whether the trip is private or in a group: ask for a quote on WhatsApp. You can pay by card and, with a credit card, in interest-free monthly installments.',
+      },
+      seguro: {
+        pregunta: 'Do I need insurance?',
+        respuesta:
+          'For Discover Scuba Diving in Zihuatanejo, no. For expeditions such as Magdalena Bay, David recommends buying one-day insurance.',
       },
     },
     pendientes: { llevar: 'what to bring', clima: 'changes due to weather' },

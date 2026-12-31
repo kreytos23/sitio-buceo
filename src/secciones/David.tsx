@@ -6,6 +6,8 @@ import {
   IconLungs,
   IconMapPin,
   IconScubaDiving,
+  IconScubaMask,
+  IconSpeedboat,
 } from '@tabler/icons-react';
 import Image from 'next/image';
 import { david, marca } from '@/contenido';
@@ -17,6 +19,8 @@ const ICONOS = {
   instructor: IconCertificate,
   apnea: IconLungs,
   turismo: IconLicense,
+  ballenas: IconSpeedboat,
+  snorkel: IconScubaMask,
   lugares: IconMapPin,
 } satisfies Record<keyof Textos['david']['credenciales'], unknown>;
 
@@ -72,7 +76,7 @@ export function David({ t }: { t: Textos }) {
                   <div>
                     <h3>{titulo}</h3>
                     <p>{texto}</p>
-                    {estado !== 'confirmado' && id !== 'lugares' && (
+                    {estado !== 'confirmado' && (id === 'instructor' || id === 'apnea') && (
                       <span className="etiqueta">{t.david.pendientes[id]}</span>
                     )}
                   </div>

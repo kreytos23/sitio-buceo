@@ -4,11 +4,10 @@ import { marca } from '@/contenido/marca';
 const casos = {
   es: {
     simplificado:
-      'David Hernández, con domicilio por confirmar, usa tu nombre, correo, teléfono y mensaje solo para responderte. No los usa para publicidad ni los vende. Para limitar su uso, escríbele por WhatsApp.',
+      'David Hernández, con domicilio en Adelitas 27, Col. La Madera, Zihuatanejo de Azueta, Guerrero, usa tu nombre, correo, teléfono y mensaje solo para responderte. No los usa para publicidad ni los vende. Para limitar su uso, escríbele por WhatsApp.',
     completo: 'Consulta el aviso de privacidad completo.',
     enlace: 'Aviso de privacidad',
     enviar: 'Enviar mensaje',
-    pendiente: 'con domicilio por confirmar',
     apartados: [
       'Quién responde por tus datos',
       'Qué datos se recaban',
@@ -21,7 +20,8 @@ const casos = {
       'Cambios a este aviso',
     ],
     hechos: [
-      'Última actualización: 27 de diciembre de 2026.',
+      'Última actualización: 31 de diciembre de 2026.',
+      'con domicilio en Adelitas 27, Col. La Madera, Zihuatanejo de Azueta, Guerrero',
       'no incluyas información médica',
       'Resend',
       'Vercel',
@@ -44,11 +44,10 @@ const casos = {
   },
   en: {
     simplificado:
-      'David Hernández, address to be confirmed, uses your name, email, phone and message only to reply to you. They are not used for advertising or sold. To limit their use, message him on WhatsApp.',
+      'David Hernández, located in Adelitas 27, Col. La Madera, Zihuatanejo de Azueta, Guerrero, uses your name, email, phone and message only to reply to you. They are not used for advertising or sold. To limit their use, message him on WhatsApp.',
     completo: 'Read the full privacy notice.',
     enlace: 'Privacy notice',
     enviar: 'Send message',
-    pendiente: 'address to be confirmed',
     apartados: [
       'Who is responsible for your data',
       'What data is collected',
@@ -61,7 +60,8 @@ const casos = {
       'Changes to this notice',
     ],
     hechos: [
-      'Last updated: December 27, 2026.',
+      'Last updated: December 31, 2026.',
+      'located in Adelitas 27, Col. La Madera, Zihuatanejo de Azueta, Guerrero',
       'leave out medical information',
       'Resend',
       'Vercel',
@@ -111,9 +111,6 @@ for (const idioma of ['es', 'en'] as const) {
     await expect(page.getByRole('heading', { level: 2 })).toHaveText([...caso.apartados]);
     const texto = page.locator('main');
     for (const hecho of caso.hechos) await expect(texto).toContainText(hecho);
-    await expect(texto).toContainText(caso.pendiente);
-    // Mientras nadie lo confirme, el domicilio no se publica.
-    expect(await page.content()).not.toContain(marca.domicilio.valor);
     const whatsapp = texto.getByRole('link', { name: caso.whatsapp });
     await expect(whatsapp).toHaveAttribute(
       'href',

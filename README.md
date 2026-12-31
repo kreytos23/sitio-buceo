@@ -37,7 +37,7 @@ El recorrido también corre en WebKit, en CI. Para correrlo en tu equipo: `pnpm 
 | Biografía de David, logo de PADI y club                                | `src/contenido/david.ts` y `club.ts`                                    |
 | Colores y profundidad de cada sección                                  | `src/secciones/estratos.ts`                                             |
 
-Cada dato lleva un `estado`: `confirmado`, `ejemplo` (se ve con etiqueta) o `pendiente` (se ve como «Por confirmar» o no se ve). Nada se inventa.
+Cada dato lleva un `estado`: `confirmado`, `ejemplo` (se ve con etiqueta) o `pendiente` (se ve como «Por confirmar» o no se ve). Nada se inventa. Los precios no se publican: se cotizan por WhatsApp.
 
 `public/og.jpg`, la imagen que se ve al compartir un enlace, es un recorte de 1200 × 630 de `public/fotos/portada.jpg`. Si cambia la foto de portada, hay que rehacerla.
 
@@ -73,16 +73,16 @@ El plan gratuito de Resend admite 100 correos al día: quien abuse del formulari
 
 ## Pendiente de David
 
-- Precios y lista de cursos (hoy son de ejemplo), y precios de las experiencias.
 - Fotos originales (las actuales salen de sus videos).
-- Si hoy ofrece Revillagigedo, Michoacán y el Caribe mexicano.
-- Su presentación y su historia (hoy son texto de relleno), una foto suya sin letreros, su certificación de freediver y su licencia de turismo.
+- Si hoy ofrece Cabo Pulmo.
+- Su presentación y su historia (hoy son texto de relleno), una foto suya sin letreros, y su certificación de freediver.
 - El archivo oficial del logo de PADI.
 - Nombre del club de buzos, cómo inscribirse y su calendario.
 - Sus videos originales, con uno horizontal para el lugar principal.
-- Número de instructor, seguro, primeros auxilios y oxígeno a bordo, tamaño de los grupos.
+- Número de instructor.
+- Cuánto duran el avistamiento de ballenas, el safari y la apnea, y dónde empieza el safari.
 - Qué llevar y qué pasa con mal clima.
-- Nombre del negocio y domicilio.
+- Nombre del negocio.
 - Aprobar los textos y revisar el aviso de privacidad.
 - Año en que empezó los safaris en Bahía Magdalena.
 
