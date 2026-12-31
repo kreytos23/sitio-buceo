@@ -1,6 +1,6 @@
 /**
  * Luz a cada profundidad: sobre la línea de agua, aire claro; debajo, los azules de las fotos, cada
- * vez más oscuros. `ancho` es el eje wdth de los títulos: la presión los comprime.
+ * vez más oscuros.
  */
 export const ESTRATOS = {
   0: {
@@ -9,7 +9,6 @@ export const ESTRATOS = {
     texto: '#06303F',
     accion: '#C8321A',
     accionTexto: '#F2FBFA',
-    ancho: 125,
   },
   5: {
     inicio: '#0870A6',
@@ -17,7 +16,6 @@ export const ESTRATOS = {
     texto: '#F2FBFA',
     accion: '#FFB09C',
     accionTexto: '#2B0D05',
-    ancho: 112,
   },
   12: {
     inicio: '#07507A',
@@ -25,7 +23,6 @@ export const ESTRATOS = {
     texto: '#F2FBFA',
     accion: '#FFB09C',
     accionTexto: '#2B0D05',
-    ancho: 100,
   },
   18: {
     inicio: '#063C5E',
@@ -33,7 +30,6 @@ export const ESTRATOS = {
     texto: '#F2FBFA',
     accion: '#FF8F73',
     accionTexto: '#2B0D05',
-    ancho: 90,
   },
   21: {
     inicio: '#05304E',
@@ -41,7 +37,6 @@ export const ESTRATOS = {
     texto: '#F2FBFA',
     accion: '#FF8F73',
     accionTexto: '#2B0D05',
-    ancho: 86,
   },
   25: {
     inicio: '#042B47',
@@ -49,7 +44,6 @@ export const ESTRATOS = {
     texto: '#F2FBFA',
     accion: '#FF7F5F',
     accionTexto: '#2B0D05',
-    ancho: 80,
   },
   30: {
     inicio: '#041F36',
@@ -57,7 +51,6 @@ export const ESTRATOS = {
     texto: '#F2FBFA',
     accion: '#FF7F5F',
     accionTexto: '#2B0D05',
-    ancho: 72,
   },
   35: {
     inicio: '#031729',
@@ -65,7 +58,6 @@ export const ESTRATOS = {
     texto: '#F2FBFA',
     accion: '#FF7F5F',
     accionTexto: '#2B0D05',
-    ancho: 72,
   },
   40: {
     inicio: '#021222',
@@ -73,7 +65,6 @@ export const ESTRATOS = {
     texto: '#F2FBFA',
     accion: '#FF7F5F',
     accionTexto: '#2B0D05',
-    ancho: 62,
   },
 } as const;
 

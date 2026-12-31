@@ -17,7 +17,6 @@ export function Estrato({ id, ancla = id, className = '', children }: Props) {
     '--texto': e.texto,
     '--accion': e.accion,
     '--accion-texto': e.accionTexto,
-    '--ancho-titulo': `${e.ancho}%`,
   } as CSSProperties;
   return (
     <section id={ancla} className={`estrato ${className}`} style={variables}>
