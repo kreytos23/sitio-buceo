@@ -27,7 +27,7 @@ test('el profundímetro marca la profundidad de cada sección', async ({ page })
   await centrar(page, '#experiencias');
   await expect(lectura).toHaveText('5 m');
   await centrar(page, '#destinos');
-  await expect(lectura).toHaveText('12 m');
+  await expect(lectura).toHaveText('18 m');
 });
 
 test('la foto es el tramo de 0 a 5 m: la lectura baja metro a metro', async ({ page }) => {
@@ -116,7 +116,7 @@ test('desde el menú se cambia de idioma sin perder la sección', async ({ page 
   await abrirMenu(page);
   await profundimetro(page).getByRole('link', { name: 'English' }).click();
   await expect(page).toHaveURL('/en#destinos');
-  await expect(page.getByTestId('metros')).toHaveText('12 m');
+  await expect(page.getByTestId('metros')).toHaveText('18 m');
 });
 
 test('en la superficie, el idioma del menú lleva al inicio de la otra versión', async ({ page }) => {
@@ -433,7 +433,7 @@ test.describe('con menos movimiento', () => {
   test('no se parten títulos ni hay partículas, y el profundímetro sigue', async ({ page }) => {
     await page.goto('/es');
     await centrar(page, '#destinos');
-    await expect(page.getByTestId('metros')).toHaveText('12 m');
+    await expect(page.getByTestId('metros')).toHaveText('18 m');
     await expect(page.locator('.letra')).toHaveCount(0);
     await expect(page.locator('canvas')).toBeHidden();
   });

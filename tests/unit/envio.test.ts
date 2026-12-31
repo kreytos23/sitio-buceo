@@ -176,5 +176,5 @@ it('solo acepta un formulario de verdad, y no toca nada de lo demás', async () 
 
 it('un interés en cursos llega con su nombre en el asunto', async () => {
   expect(await enviar({ interes: 'cursos' })).toEqual({ estado: 'enviado' });
-  expect(peticion().cuerpo.subject).toBe('Mensaje desde la página: Cursos PADI');
+  expect(peticion().cuerpo.subject).toBe('Mensaje desde la página: Cursos de certificación');
 });

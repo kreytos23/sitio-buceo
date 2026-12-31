@@ -14,6 +14,7 @@ export const en: Textos = {
     whatsapp: 'Book on WhatsApp',
     video: 'Watch the video',
     preguntar: 'Ask on WhatsApp',
+    verCursos: 'See the courses',
     precioEjemplo: 'Sample price',
     fuente: 'Source',
     profundimetro: 'Depth and sections',
@@ -21,11 +22,11 @@ export const en: Textos = {
   /** Nombres cortos del profundímetro. */
   menu: {
     superficie: 'Surface',
-    experiencias: 'Experiences',
+    experiencias: 'Activities',
+    galeria: 'Videos',
     destinos: 'Destinations',
     cursos: 'PADI courses',
     seguridad: 'David and safety',
-    galeria: 'Gallery',
     resenas: 'Reviews',
     preguntas: 'Questions',
     contacto: 'Contact',
@@ -56,20 +57,39 @@ export const en: Textos = {
   },
   experiencias: {
     titulo: 'Choose your ocean experience',
+    lugarPorConfirmar: 'Location to be confirmed',
+    lugares: {
+      zihuatanejo: 'Zihuatanejo, Guerrero',
+      'bahia-magdalena': 'Magdalena Bay, Baja California Sur',
+    },
     lista: {
+      'sin-certificacion': {
+        nombre: 'Discover Scuba Diving',
+        texto:
+          'Take your first breaths underwater with an instructor by your side. No certification or experience needed. This eagle ray appeared during a course.',
+        mensaje:
+          "Hi David, I saw your website and I'm interested in diving without a certification in Zihuatanejo. What dates and prices do you have?",
+      },
+      cursos: {
+        nombre: 'Certification courses',
+        texto:
+          'Get your first PADI certification or move on to the next one. This fish was filmed on a night dive.',
+        mensaje:
+          "Hi David, I saw your website and I'm interested in a certification course in Zihuatanejo. What dates and prices do you have?",
+      },
+      ballenas: {
+        nombre: 'Whale watching',
+        texto:
+          'Every winter, humpback whales arrive off the coast of Guerrero. Head out by boat to look for them. This one was filmed in Baja California Sur.',
+        mensaje:
+          "Hi David, I saw your website and I'm interested in whale watching in Zihuatanejo. What dates and prices do you have?",
+      },
       safari: {
         nombre: 'Ocean safari',
         texto:
-          'Head out to open water in search of dolphins, sea lions and whales. These dolphins were hunting in Magdalena Bay.',
+          'Head out to open water in search of dolphins, sea lions and whales. These dolphins were hunting during a trip.',
         mensaje:
-          "Hi David, I saw your website and I'm interested in an ocean safari. What dates and prices do you have?",
-      },
-      buceo: {
-        nombre: 'Scuba diving',
-        texto:
-          'Get your PADI certification or, if you already dive, explore Zihuatanejo with an instructor. This eagle ray appeared in the middle of a course.',
-        mensaje:
-          "Hi David, I saw your website and I'd like to dive in Zihuatanejo. What dates and prices do you have?",
+          "Hi David, I saw your website and I'm interested in an ocean safari in Magdalena Bay. What dates and prices do you have?",
       },
       apnea: {
         nombre: 'Freediving',
@@ -77,13 +97,6 @@ export const en: Textos = {
           'Dive without a tank, on a single breath. In Magdalena Bay, the sea lions tend to pose for the camera.',
         mensaje:
           "Hi David, I saw your website and I'm interested in freediving. What dates and prices do you have?",
-      },
-      nocturno: {
-        nombre: 'Night diving',
-        texto:
-          'Take a dive light and see the reef at night, when other animals come out. This fish was filmed in Zihuatanejo.',
-        mensaje:
-          "Hi David, I saw your website and I'm interested in a night dive. What dates and prices do you have?",
       },
     },
   },
@@ -177,7 +190,7 @@ export const en: Textos = {
   galeria: {
     titulo: 'This is what it looks like underwater',
     texto:
-      'At 30 meters (100 feet) almost everything looks blue. Bring a light closer and the color comes back.',
+      'At 12 meters (40 feet) almost everything looks blue. Bring a light closer and the color comes back.',
     leyenda: 'Choose a place',
     lugares: { todos: 'All', baja: 'Baja California Sur', zihuatanejo: 'Zihuatanejo' },
     carril: 'Videos from the trips',
@@ -216,7 +229,6 @@ export const en: Textos = {
     correo: 'Email',
     telefono: 'Phone (optional)',
     interes: 'What are you interested in?',
-    cursos: 'PADI courses',
     nose: "I'm not sure yet",
     mensaje: 'Message',
     ayuda: 'How many people, your dates and whether you already dive. Please leave out medical information.',

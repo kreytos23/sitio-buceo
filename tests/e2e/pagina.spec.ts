@@ -114,9 +114,9 @@ test('«Ir al contenido» pasa del encabezado al botón de contacto, con foco vi
 
 test('cada foto carga y tiene texto alternativo', async ({ page }) => {
   await page.goto('/es');
-  // La portada, las cuatro experiencias y las cinco de la galería.
+  // La portada, las cinco actividades y las cinco de la galería.
   const fotos = page.locator('main img:not([alt=""])');
-  await expect(fotos).toHaveCount(10);
+  await expect(fotos).toHaveCount(11);
   // La capa azul de la galería repite la foto: no se anuncia dos veces.
   await expect(page.locator('main img[alt=""][aria-hidden="true"]')).toHaveCount(5);
   for (const foto of await fotos.all()) {
@@ -135,7 +135,7 @@ test('la foto de portada dice dónde se tomó y lleva a su video', async ({ page
   );
 });
 
-test('cada experiencia lleva al video de donde salió su foto', async ({ page }) => {
+test('cada actividad, menos los cursos, lleva al video de donde salió su foto', async ({ page }) => {
   await page.goto('/es');
   const videos = page.locator('#experiencias').getByRole('link', { name: /^Ver el video: / });
   await expect(videos).toHaveCount(4);
