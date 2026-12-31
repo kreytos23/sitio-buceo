@@ -117,7 +117,8 @@
     display: inline-flex;
     align-items: center;
     min-height: 3.25rem;
-    padding-inline: 1.75rem;
+    /* Con la letra al doble, el margen cede antes que las palabras. */
+    padding-inline: min(1.75rem, 8vw);
     border-radius: 0.5rem;
     background: var(--accion);
     color: var(--accion-texto);
@@ -2600,7 +2601,8 @@
 
     .salidas {
       grid-template-columns: repeat(12, 1fr);
-      gap: clamp(3rem, 6vw, 6rem) 1.5rem;
+      /* Con la letra al doble, once huecos de 1.5rem se comían las columnas. */
+      gap: clamp(3rem, 6vw, 6rem) min(1.5rem, 3.2vw);
     }
 
     .salidas li:nth-child(1) {
