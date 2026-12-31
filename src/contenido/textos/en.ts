@@ -14,6 +14,7 @@ export const en: Textos = {
     whatsapp: 'Book on WhatsApp',
     video: 'Watch the video',
     preguntar: 'Ask on WhatsApp',
+    mas: 'More information',
     precioEjemplo: 'Sample price',
     fuente: 'Source',
     profundimetro: 'Depth and sections',
@@ -21,11 +22,11 @@ export const en: Textos = {
   /** Nombres cortos del profundímetro. */
   menu: {
     superficie: 'Surface',
-    experiencias: 'Experiences',
+    experiencias: 'Activities',
+    galeria: 'Videos',
     destinos: 'Destinations',
     cursos: 'PADI courses',
     seguridad: 'David and safety',
-    galeria: 'Gallery',
     resenas: 'Reviews',
     preguntas: 'Questions',
     contacto: 'Contact',
@@ -56,34 +57,91 @@ export const en: Textos = {
   },
   experiencias: {
     titulo: 'Choose your ocean experience',
+    lugarPorConfirmar: 'Location to be confirmed',
+    lugares: {
+      zihuatanejo: 'Zihuatanejo, Guerrero',
+      'bahia-magdalena': 'Magdalena Bay, Baja California Sur',
+    },
     lista: {
+      'sin-certificacion': {
+        nombre: 'Discover Scuba Diving',
+        texto:
+          'Take your first breaths underwater with an instructor by your side. No certification or experience needed. This eagle ray appeared during a course.',
+        mensaje:
+          "Hi David, I saw your website and I'm interested in diving without a certification in Zihuatanejo. What dates and prices do you have?",
+      },
+      cursos: {
+        nombre: 'Certification courses',
+        texto:
+          'Get your first PADI certification or move on to the next one. This fish was filmed on a night dive.',
+        mensaje:
+          "Hi David, I saw your website and I'm interested in a certification course in Zihuatanejo. What dates and prices do you have?",
+      },
+      ballenas: {
+        nombre: 'Whale watching',
+        texto:
+          'Every winter, humpback whales arrive off the coast of Guerrero. Head out by boat to look for them. This one was filmed in Baja California Sur.',
+        mensaje:
+          "Hi David, I saw your website and I'm interested in whale watching in Zihuatanejo. What dates and prices do you have?",
+      },
       safari: {
         nombre: 'Ocean safari',
         texto:
-          'Head out to open water in search of dolphins, sea lions and whales. These dolphins were hunting in Magdalena Bay.',
+          'Head out to open water in search of dolphins, sea lions and whales. These dolphins were hunting during a trip.',
         mensaje:
-          "Hi David, I saw your website and I'm interested in an ocean safari. What dates and prices do you have?",
-      },
-      buceo: {
-        nombre: 'Scuba diving',
-        texto:
-          'Get your PADI certification or, if you already dive, explore Zihuatanejo with an instructor. This eagle ray appeared in the middle of a course.',
-        mensaje:
-          "Hi David, I saw your website and I'd like to dive in Zihuatanejo. What dates and prices do you have?",
+          "Hi David, I saw your website and I'm interested in an ocean safari in Magdalena Bay. What dates and prices do you have?",
       },
       apnea: {
         nombre: 'Freediving',
-        texto:
-          'Dive without a tank, on a single breath. In Magdalena Bay, the sea lions tend to pose for the camera.',
+        texto: 'Dive without a tank, on a single breath. These sea lions were filmed in Magdalena Bay.',
         mensaje:
-          "Hi David, I saw your website and I'm interested in freediving. What dates and prices do you have?",
+          "Hi David, I saw your website and I'm interested in freediving in Zihuatanejo. What dates and prices do you have?",
       },
-      nocturno: {
-        nombre: 'Night diving',
-        texto:
-          'Take a dive light and see the reef at night, when other animals come out. This fish was filmed in Zihuatanejo.',
-        mensaje:
-          "Hi David, I saw your website and I'm interested in a night dive. What dates and prices do you have?",
+    },
+  },
+  /** La página propia de cada actividad. */
+  actividad: {
+    volver: 'All activities',
+    detalles: 'Before you book',
+    otras: 'Other activities',
+    temporada: 'Season: {rango}',
+    encuentro: 'Meeting point: Zihuatanejo main pier',
+    pendientes: 'duration and what is included',
+    pendientesSinEncuentro: 'meeting point, duration and what is included',
+    menu: { detalles: 'Before you book', otras: 'Other activities' },
+    lista: {
+      'sin-certificacion': {
+        titulo: 'Discover Scuba Diving in Zihuatanejo',
+        entrada:
+          'Take your first breaths underwater with an instructor by your side. No certification or experience needed.',
+        detalle:
+          'First you answer a health questionnaire. Then you learn to use the equipment and practice in calm water before going down in the ocean with the instructor. It is not a certification: if you enjoy it, the next step is the Open Water Diver course.',
+      },
+      cursos: {
+        titulo: 'PADI scuba courses in Zihuatanejo',
+        entrada: 'Get your first PADI certification or move on to the next one.',
+        detalle:
+          'The Open Water Diver course combines theory, exercises in calm water and ocean dives. Once you finish, you can dive with a certified buddy. If you already have that certification, you can continue with Advanced Open Water.',
+      },
+      ballenas: {
+        titulo: 'Whale watching in Zihuatanejo',
+        entrada:
+          'Every winter, humpback whales arrive off the coast of Guerrero. Head out by boat to look for them.',
+        detalle:
+          'Humpbacks travel to the Mexican Pacific to breed and have their calves. The search is done from the boat, so you do not need to know how to dive.',
+      },
+      safari: {
+        titulo: 'Ocean safari in Magdalena Bay',
+        entrada: 'Head out to open water in search of dolphins, sea lions and whales.',
+        detalle:
+          'The safari follows the sardine run: the schools attract the animals that feed on them. They are wild animals, so every trip is different.',
+      },
+      apnea: {
+        titulo: 'Freediving in Zihuatanejo',
+        entrada:
+          'Dive without a tank, on a single breath: go down at your own pace and come up to breathe whenever you need to.',
+        detalle:
+          'Freediving means diving while holding your breath. It is never done alone: a buddy watches over you from the surface.',
       },
     },
   },
@@ -177,7 +235,7 @@ export const en: Textos = {
   galeria: {
     titulo: 'This is what it looks like underwater',
     texto:
-      'At 30 meters (100 feet) almost everything looks blue. Bring a light closer and the color comes back.',
+      'At 12 meters (40 feet) almost everything looks blue. Bring a light closer and the color comes back.',
     leyenda: 'Choose a place',
     lugares: { todos: 'All', baja: 'Baja California Sur', zihuatanejo: 'Zihuatanejo' },
     carril: 'Videos from the trips',
@@ -216,7 +274,6 @@ export const en: Textos = {
     correo: 'Email',
     telefono: 'Phone (optional)',
     interes: 'What are you interested in?',
-    cursos: 'PADI courses',
     nose: "I'm not sure yet",
     mensaje: 'Message',
     ayuda: 'How many people, your dates and whether you already dive. Please leave out medical information.',

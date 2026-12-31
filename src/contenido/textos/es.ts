@@ -14,6 +14,7 @@ export const es = {
     whatsapp: 'Reserva por WhatsApp',
     video: 'Ver el video',
     preguntar: 'Pregunta por WhatsApp',
+    mas: 'Más información',
     precioEjemplo: 'Precio de ejemplo',
     fuente: 'Fuente',
     profundimetro: 'Profundidad y secciones',
@@ -21,11 +22,11 @@ export const es = {
   /** Nombres cortos del profundímetro. */
   menu: {
     superficie: 'Superficie',
-    experiencias: 'Experiencias',
+    experiencias: 'Actividades',
+    galeria: 'Videos',
     destinos: 'Destinos',
     cursos: 'Cursos PADI',
     seguridad: 'David y seguridad',
-    galeria: 'Galería',
     resenas: 'Reseñas',
     preguntas: 'Preguntas',
     contacto: 'Contacto',
@@ -56,30 +57,90 @@ export const es = {
   },
   experiencias: {
     titulo: 'Elige tu experiencia en el mar',
+    lugarPorConfirmar: 'Lugar por confirmar',
+    lugares: {
+      zihuatanejo: 'Zihuatanejo, Guerrero',
+      'bahia-magdalena': 'Bahía Magdalena, Baja California Sur',
+    },
     lista: {
+      'sin-certificacion': {
+        nombre: 'Buceo sin certificación',
+        texto:
+          'Respira bajo el agua por primera vez, con un instructor a tu lado. No necesitas experiencia. Esta raya águila apareció durante un curso.',
+        mensaje:
+          'Hola David, vi tu página y me interesa el buceo sin certificación en Zihuatanejo. ¿Qué fechas y precios hay?',
+      },
+      cursos: {
+        nombre: 'Cursos de certificación',
+        texto:
+          'Obtén tu primera certificación PADI o avanza a la siguiente. Este pez se grabó en un buceo nocturno.',
+        mensaje:
+          'Hola David, vi tu página y me interesa un curso de certificación en Zihuatanejo. ¿Qué fechas y precios hay?',
+      },
+      ballenas: {
+        nombre: 'Avistamiento de ballenas',
+        texto:
+          'Cada invierno, las jorobadas llegan a la costa de Guerrero. Sal en lancha a buscarlas. Esta se grabó en Baja California Sur.',
+        mensaje:
+          'Hola David, vi tu página y me interesa el avistamiento de ballenas en Zihuatanejo. ¿Qué fechas y precios hay?',
+      },
       safari: {
         nombre: 'Safari marino',
         texto:
-          'Sal a mar abierto en busca de delfines, lobos marinos y ballenas. Estos delfines cazaban en Bahía Magdalena.',
-        mensaje: 'Hola David, vi tu página y me interesa un safari marino. ¿Qué fechas y precios hay?',
-      },
-      buceo: {
-        nombre: 'Buceo',
-        texto:
-          'Obtén tu certificación PADI o, si ya buceas, explora Zihuatanejo con un instructor. Esta raya águila apareció en pleno curso.',
-        mensaje: 'Hola David, vi tu página y me interesa bucear en Zihuatanejo. ¿Qué fechas y precios hay?',
+          'Sal a mar abierto en busca de delfines, lobos marinos y ballenas. Estos delfines cazaban durante una salida.',
+        mensaje:
+          'Hola David, vi tu página y me interesa un safari marino en Bahía Magdalena. ¿Qué fechas y precios hay?',
       },
       apnea: {
-        nombre: 'Apnea',
+        nombre: 'Apnea (freediving)',
         texto:
-          'Baja sin tanque, con una sola respiración. En Bahía Magdalena, los lobos marinos suelen posar para la cámara.',
-        mensaje: 'Hola David, vi tu página y me interesa la apnea. ¿Qué fechas y precios hay?',
+          'Baja sin tanque, con una sola respiración. Estos lobos marinos se grabaron en Bahía Magdalena.',
+        mensaje: 'Hola David, vi tu página y me interesa la apnea en Zihuatanejo. ¿Qué fechas y precios hay?',
       },
-      nocturno: {
-        nombre: 'Buceo nocturno',
-        texto:
-          'Toma una linterna y conoce el arrecife de noche, cuando salen otros animales. Este pez se grabó en Zihuatanejo.',
-        mensaje: 'Hola David, vi tu página y me interesa un buceo nocturno. ¿Qué fechas y precios hay?',
+    },
+  },
+  /** La página propia de cada actividad. */
+  actividad: {
+    volver: 'Todas las actividades',
+    detalles: 'Antes de reservar',
+    otras: 'Otras actividades',
+    temporada: 'Temporada: {rango}',
+    encuentro: 'Punto de encuentro: muelle principal de Zihuatanejo',
+    pendientes: 'duración y qué incluye',
+    pendientesSinEncuentro: 'punto de encuentro, duración y qué incluye',
+    menu: { detalles: 'Antes de reservar', otras: 'Otras actividades' },
+    lista: {
+      'sin-certificacion': {
+        titulo: 'Buceo sin certificación en Zihuatanejo',
+        entrada:
+          'Respira bajo el agua por primera vez, con un instructor a tu lado. No necesitas experiencia.',
+        detalle:
+          'Primero respondes un cuestionario de salud. Después aprendes a usar el equipo y practicas en aguas tranquilas, antes de bajar al mar con el instructor. No es una certificación: si te gusta, el siguiente paso es el curso Open Water Diver.',
+      },
+      cursos: {
+        titulo: 'Cursos de buceo PADI en Zihuatanejo',
+        entrada: 'Obtén tu primera certificación PADI o avanza a la siguiente.',
+        detalle:
+          'El curso Open Water Diver combina teoría, ejercicios en aguas tranquilas e inmersiones en el mar. Al terminar puedes bucear con un compañero certificado. Si ya tienes esa certificación, puedes seguir con Advanced Open Water.',
+      },
+      ballenas: {
+        titulo: 'Avistamiento de ballenas en Zihuatanejo',
+        entrada: 'Cada invierno, las jorobadas llegan a la costa de Guerrero. Sal en lancha a buscarlas.',
+        detalle:
+          'Las jorobadas viajan al Pacífico mexicano para reproducirse y tener a sus crías. Se buscan desde la lancha, así que no necesitas saber bucear.',
+      },
+      safari: {
+        titulo: 'Safari marino en Bahía Magdalena',
+        entrada: 'Sal a mar abierto en busca de delfines, lobos marinos y ballenas.',
+        detalle:
+          'El safari sigue la corrida de la sardina: los cardúmenes atraen a los animales que se alimentan de ellos. Son animales libres, así que cada salida es distinta.',
+      },
+      apnea: {
+        titulo: 'Apnea (freediving) en Zihuatanejo',
+        entrada:
+          'Bucea sin tanque, con una sola respiración: baja a tu ritmo y sube a respirar cuando lo necesites.',
+        detalle:
+          'La apnea, o freediving, es bucear conteniendo la respiración. Nunca se practica a solas: un compañero te cuida desde la superficie.',
       },
     },
   },
@@ -127,10 +188,11 @@ export const es = {
     notaEjemplo: 'Cursos y precios de ejemplo: David confirma la lista.',
     lista: {
       bautizo: {
-        nombre: 'Bautizo de buceo',
-        texto: 'Respira bajo el agua por primera vez, junto a un instructor. No es una certificación.',
+        nombre: 'Buceo sin certificación',
+        texto:
+          'Respira bajo el agua por primera vez, junto a un instructor. PADI lo llama Discover Scuba Diving.',
         mensaje:
-          'Hola David, vi tu página y quiero información del bautizo de buceo en Zihuatanejo. ¿Qué fechas hay?',
+          'Hola David, vi tu página y quiero información del buceo sin certificación en Zihuatanejo. ¿Qué fechas hay?',
       },
       'open-water': {
         nombre: 'Open Water Diver',
@@ -172,7 +234,7 @@ export const es = {
   },
   galeria: {
     titulo: 'Así se ve bajo el agua',
-    texto: 'A 30 metros casi todo se ve azul. Acerca una luz y el color regresa.',
+    texto: 'A 12 metros casi todo se ve azul. Acerca una luz y el color regresa.',
     leyenda: 'Elige un lugar',
     lugares: { todos: 'Todos', baja: 'Baja California Sur', zihuatanejo: 'Zihuatanejo' },
     carril: 'Videos de las salidas',
@@ -212,7 +274,6 @@ export const es = {
     correo: 'Correo electrónico',
     telefono: 'Teléfono (opcional)',
     interes: '¿Qué te interesa?',
-    cursos: 'Cursos PADI',
     nose: 'Todavía no lo sé',
     mensaje: 'Mensaje',
     ayuda: 'Cuántas personas son, qué fechas tienen y si ya bucean. No incluyas información médica.',
@@ -310,7 +371,7 @@ export const es = {
       empezar: {
         pregunta: 'Nunca he buceado. ¿Puedo empezar?',
         respuesta:
-          'Sí. Un bautizo de buceo no pide experiencia ni certificación: bajas con un instructor y sin pasar de 12 metros. La edad mínima es de 10 años.',
+          'Sí. El buceo sin certificación no pide experiencia: bajas con un instructor y sin pasar de 12 metros. La edad mínima es de 10 años.',
       },
       nadar: {
         pregunta: '¿Tengo que saber nadar?',

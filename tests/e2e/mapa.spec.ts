@@ -175,7 +175,7 @@ test('en celular se ven las seis fichas y la carta no recibe foco', async ({ pag
     'Cabo Pulmo',
     'Bahía Magdalena',
   ]);
-  await page.locator('#experiencias a').last().focus();
+  await page.locator('#galeria a').last().focus();
   await page.keyboard.press('Tab');
   await expect(page.locator(':focus')).toHaveAccessibleName('Pregunta por WhatsApp: Zihuatanejo');
 

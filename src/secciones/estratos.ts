@@ -65,10 +65,10 @@ export const ESTRATOS = {
 export const SECCIONES = {
   superficie: 0,
   experiencias: 5,
-  destinos: 12,
-  cursos: 18,
-  seguridad: 25,
-  galeria: 30,
+  galeria: 12,
+  destinos: 18,
+  cursos: 25,
+  seguridad: 30,
   resenas: 40,
   // El ascenso final: la única vez que la luz regresa, primero a 5 m y luego a la superficie.
   preguntas: 5,

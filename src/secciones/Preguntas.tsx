@@ -1,12 +1,15 @@
 import { preguntas } from '@/contenido';
+import type { Pregunta } from '@/contenido/preguntas';
 import type { Textos } from '@/contenido/textos';
 import { Titulo } from '@/movimiento/Titulo';
 import { Estrato } from './Estrato';
 
-export function Preguntas({ t }: { t: Textos }) {
+/** `solo` deja las que tocan a una actividad; sin él van todas. */
+export function Preguntas({ t, solo }: { t: Textos; solo?: Pregunta['id'][] }) {
   const pendientes: string[] = [];
   const respondidas = preguntas.flatMap((p) => {
-    if (p.estado !== 'pendiente') return [{ ...t.preguntas.lista[p.id], id: p.id, fuente: p.fuente }];
+    if (p.estado !== 'pendiente')
+      return !solo || solo.includes(p.id) ? [{ ...t.preguntas.lista[p.id], id: p.id, fuente: p.fuente }] : [];
     pendientes.push(t.preguntas.pendientes[p.id]);
     return [];
   });
@@ -14,7 +17,7 @@ export function Preguntas({ t }: { t: Textos }) {
   return (
     <Estrato id="preguntas" className="preguntas">
       <div className="contenedor columna">
-        <Titulo className="titulo titulo-seccion">{t.preguntas.titulo}</Titulo>
+        <Titulo className="titulo titulo-seccion">{solo ? t.menu.preguntas : t.preguntas.titulo}</Titulo>
         <div className="dudas">
           {respondidas.map(({ id, pregunta, respuesta, fuente }) => (
             <details key={id}>

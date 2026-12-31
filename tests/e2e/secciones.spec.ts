@@ -13,16 +13,38 @@ async function mensajeDe(enlace: Locator) {
 
 const experiencias = {
   es: [
-    ['Safari marino', 'me interesa un safari marino', '$4,500 MXN'],
-    ['Buceo', 'me interesa bucear en Zihuatanejo', '$1,800 MXN'],
-    ['Apnea', 'me interesa la apnea', '$1,200 MXN'],
-    ['Buceo nocturno', 'me interesa un buceo nocturno', '$2,200 MXN'],
+    [
+      'Buceo sin certificación',
+      'el buceo sin certificación en Zihuatanejo',
+      'Zihuatanejo, Guerrero',
+      '$1,900 MXN',
+    ],
+    ['Cursos de certificación', 'un curso de certificación en Zihuatanejo', 'Zihuatanejo, Guerrero', null],
+    [
+      'Avistamiento de ballenas',
+      'el avistamiento de ballenas en Zihuatanejo',
+      'Zihuatanejo, Guerrero',
+      '$1,500 MXN',
+    ],
+    [
+      'Safari marino',
+      'un safari marino en Bahía Magdalena',
+      'Bahía Magdalena, Baja California Sur',
+      '$4,500 MXN',
+    ],
+    ['Apnea (freediving)', 'la apnea en Zihuatanejo', 'Zihuatanejo, Guerrero', '$1,200 MXN'],
   ],
   en: [
-    ['Ocean safari', "I'm interested in an ocean safari", '$4,500 MXN'],
-    ['Scuba diving', "I'd like to dive in Zihuatanejo", '$1,800 MXN'],
-    ['Freediving', "I'm interested in freediving", '$1,200 MXN'],
-    ['Night diving', "I'm interested in a night dive", '$2,200 MXN'],
+    [
+      'Discover Scuba Diving',
+      'diving without a certification in Zihuatanejo',
+      'Zihuatanejo, Guerrero',
+      '$1,900 MXN',
+    ],
+    ['Certification courses', 'a certification course in Zihuatanejo', 'Zihuatanejo, Guerrero', null],
+    ['Whale watching', 'whale watching in Zihuatanejo', 'Zihuatanejo, Guerrero', '$1,500 MXN'],
+    ['Ocean safari', 'an ocean safari in Magdalena Bay', 'Magdalena Bay, Baja California Sur', '$4,500 MXN'],
+    ['Freediving', 'freediving in Zihuatanejo', 'Zihuatanejo, Guerrero', '$1,200 MXN'],
   ],
 } as const;
 
@@ -30,28 +52,30 @@ const marco = {
   es: {
     preguntar: 'Pregunta por WhatsApp',
     ejemplo: 'Precio de ejemplo',
-    mensaje: (medio: string) => `Hola David, vi tu página y ${medio}. ¿Qué fechas y precios hay?`,
+    mensaje: (medio: string) => `Hola David, vi tu página y me interesa ${medio}. ¿Qué fechas y precios hay?`,
   },
   en: {
     preguntar: 'Ask on WhatsApp',
     ejemplo: 'Sample price',
     mensaje: (medio: string) =>
-      `Hi David, I saw your website and ${medio}. What dates and prices do you have?`,
+      `Hi David, I saw your website and I'm interested in ${medio}. What dates and prices do you have?`,
   },
 } as const;
 
 for (const idioma of ['es', 'en'] as const) {
-  test(`/${idioma}: cada experiencia muestra su precio de ejemplo y abre WhatsApp con su mensaje`, async ({
+  test(`/${idioma}: cada actividad dice su lugar y su precio de ejemplo, en el orden de David, y abre WhatsApp con su mensaje`, async ({
     page,
   }) => {
     await page.goto(`/${idioma}`);
     const { preguntar, ejemplo, mensaje } = marco[idioma];
-    for (const [nombre, medio, precio] of experiencias[idioma]) {
+    await expect(page.locator('#experiencias h3')).toHaveText(experiencias[idioma].map(([nombre]) => nombre));
+    for (const [nombre, medio, lugar, precio] of experiencias[idioma]) {
       const salida = page
         .locator('#experiencias li')
         .filter({ has: page.getByRole('heading', { name: nombre, exact: true }) });
-      await expect(salida).toContainText(precio);
-      await expect(salida).toContainText(ejemplo);
+      await expect(salida.getByText(lugar, { exact: true })).toBeVisible();
+      if (precio) await expect(salida).toContainText(precio);
+      await expect(salida.getByText(ejemplo)).toHaveCount(precio ? 1 : 0);
       const enlace = salida.getByRole('link', { name: `${preguntar}: ${nombre}`, exact: true });
       await expect(enlace).toHaveText(preguntar);
       expect(await mensajeDe(enlace)).toBe(mensaje(medio));
@@ -60,13 +84,8 @@ for (const idioma of ['es', 'en'] as const) {
 }
 
 for (const [idioma, etiqueta, nombres, mensaje] of [
-  [
-    'es',
-    'Profundidad y secciones',
-    ['0 m Superficie', '5 m Experiencias', '12 m Destinos'],
-    'quiero reservar',
-  ],
-  ['en', 'Depth and sections', ['0 m Surface', '5 m Experiences', '12 m Destinations'], 'would like to book'],
+  ['es', 'Profundidad y secciones', ['0 m Superficie', '5 m Actividades', '12 m Videos'], 'quiero reservar'],
+  ['en', 'Depth and sections', ['0 m Surface', '5 m Activities', '12 m Videos'], 'would like to book'],
 ] as const) {
   test(`/${idioma}: el menú usa nombres cortos y termina con el idioma y WhatsApp`, async ({ page }) => {
     await page.goto(`/${idioma}`);
@@ -86,7 +105,13 @@ for (const [idioma, etiqueta, nombres, mensaje] of [
 const cursosEsperados = {
   es: {
     cursos: [
-      ['Bautizo de buceo', 'del bautizo de buceo', 'Hasta 12 m', 'Desde los 10 años.', '$1,900 MXN'],
+      [
+        'Buceo sin certificación',
+        'del buceo sin certificación',
+        'Hasta 12 m',
+        'Desde los 10 años.',
+        '$1,900 MXN',
+      ],
       [
         'Open Water Diver',
         'del curso Open Water Diver',
@@ -360,9 +385,10 @@ test('la lectura baja sección por sección y sube en el ascenso hasta la superf
   const lectura = page.getByTestId('metros');
   const actual = page.getByRole('navigation').locator('[aria-current="true"]');
   for (const [id, metros, nombre] of [
-    ['cursos', '18 m', 'Cursos PADI'],
-    ['seguridad', '25 m', 'David y seguridad'],
-    ['galeria', '30 m', 'Galería'],
+    ['galeria', '12 m', 'Videos'],
+    ['destinos', '18 m', 'Destinos'],
+    ['cursos', '25 m', 'Cursos PADI'],
+    ['seguridad', '30 m', 'David y seguridad'],
     ['resenas', '40 m', 'Reseñas'],
     ['preguntas', '5 m', 'Preguntas'],
     ['contacto', '0 m', 'Contacto'],
@@ -435,3 +461,21 @@ test('a media transición no hay nada que leer: los tramos van vacíos', async (
   await expect(tramos).toHaveCount(7);
   for (const tramo of await tramos.all()) await expect(tramo).toBeEmpty();
 });
+
+for (const ancho of [320, 768]) {
+  test(`con la letra al doble ningún nombre de actividad se sale de su columna (${ancho} px)`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: ancho, height: 900 });
+    for (const idioma of ['es', 'en']) {
+      await page.goto(`/${idioma}`);
+      await page.addStyleTag({ content: 'html { font-size: 32px }' });
+      const fuera = await page
+        .locator('#experiencias h3')
+        .evaluateAll((lista) =>
+          lista.filter((h) => h.scrollWidth > h.clientWidth + 1).map((h) => h.textContent),
+        );
+      expect(fuera, idioma).toEqual([]);
+    }
+  });
+}

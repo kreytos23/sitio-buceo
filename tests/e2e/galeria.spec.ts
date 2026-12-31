@@ -2,10 +2,10 @@ import { expect, test, type Page } from '@playwright/test';
 
 const casos = {
   es: {
-    menu: '30 m Galería',
+    menu: '12 m Videos',
     secciones: 'Profundidad y secciones',
     titulo: 'Así se ve bajo el agua',
-    texto: 'A 30 metros casi todo se ve azul. Acerca una luz y el color regresa.',
+    texto: 'A 12 metros casi todo se ve azul. Acerca una luz y el color regresa.',
     leyenda: 'Elige un lugar',
     lugares: ['Todos', 'Baja California Sur', 'Zihuatanejo'],
     carril: 'Videos de las salidas',
@@ -23,11 +23,11 @@ const casos = {
     ],
   },
   en: {
-    menu: '30 m Gallery',
+    menu: '12 m Videos',
     secciones: 'Depth and sections',
     titulo: 'This is what it looks like underwater',
     texto:
-      'At 30 meters (100 feet) almost everything looks blue. Bring a light closer and the color comes back.',
+      'At 12 meters (40 feet) almost everything looks blue. Bring a light closer and the color comes back.',
     leyenda: 'Choose a place',
     lugares: ['All', 'Baja California Sur', 'Zihuatanejo'],
     carril: 'Videos from the trips',
@@ -64,7 +64,7 @@ test.beforeEach(async ({ context }) => {
 for (const idioma of ['es', 'en'] as const) {
   const caso = casos[idioma];
 
-  test(`/${idioma}: la galería va a 30 m, con su pie y su enlace en cada foto`, async ({ page }) => {
+  test(`/${idioma}: la galería va a 12 m, con su pie y su enlace en cada foto`, async ({ page }) => {
     await page.goto(`/${idioma}`);
     const seccion = page.locator('#galeria');
     await expect(seccion.getByRole('heading', { level: 2 })).toHaveText(caso.titulo);
@@ -80,8 +80,8 @@ for (const idioma of ['es', 'en'] as const) {
 
     const menu = page.getByRole('navigation', { name: caso.secciones });
     await menu.locator('summary').click();
-    // Entre seguridad y reseñas.
-    await expect(menu.getByRole('link').nth(5)).toHaveText(caso.menu);
+    // Justo después de las actividades.
+    await expect(menu.getByRole('link').nth(2)).toHaveText(caso.menu);
   });
 
   test(`/${idioma}: el filtro por lugar deja 3 y 2 fotos y funciona con teclado`, async ({ page }) => {
