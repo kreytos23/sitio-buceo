@@ -17,6 +17,7 @@ export const es = {
     mas: 'Más información',
     fuente: 'Fuente',
     profundimetro: 'Profundidad y secciones',
+    cerrarAviso: 'Cerrar aviso',
   },
   /** Nombres cortos del profundímetro. */
   menu: {
@@ -50,6 +51,7 @@ export const es = {
   campanas: {
     'ballenas-zihuatanejo': {
       ficha: 'Ballenas: {rango}',
+      aviso: 'Temporada de ballenas hasta el {fin}',
       titulo: 'Ven a ver ballenas en Zihuatanejo',
       texto:
         'Cada invierno, las jorobadas llegan a la costa de Guerrero. Sal a buscarlas con el instructor PADI David Hernández.',
@@ -107,6 +109,7 @@ export const es = {
     detalles: 'Antes de reservar',
     otras: 'Otras actividades',
     temporada: 'Temporada: {rango}',
+    salida: 'Próxima salida: {cuando}',
     encuentro: 'Punto de encuentro: muelle principal de Zihuatanejo',
     grupo: 'Máximo 4 personas por grupo',
     incluye: 'Incluye equipo, lancha, entradas a parques naturales, fotos y videos, lunch y bebidas a bordo.',
@@ -182,6 +185,60 @@ export const es = {
         nombre: 'Caribe mexicano',
         hacia: 'al Caribe mexicano',
         texto: 'Bucea en los cenotes con David como guía.',
+      },
+    },
+  },
+  /** Las fechas de 2027. */
+  salidas: {
+    titulo: 'Próximas salidas',
+    lista: {
+      'ballenas-baja': {
+        nombre: 'Ballena azul y ballena gris',
+        lugar: 'Loreto y Bahía Magdalena',
+        mensaje:
+          'Hola David, vi tu página y me interesa la expedición de ballenas en Baja California Sur. ¿Qué fechas y precios hay?',
+      },
+      'dia-de-la-buza': {
+        nombre: 'Día de la Buza PADI',
+        lugar: 'Zihuatanejo',
+        mensaje: 'Hola David, vi tu página y me interesa el Día de la Buza PADI. ¿Cómo participo?',
+      },
+      cenotes: {
+        nombre: 'Buceo en cenotes',
+        lugar: 'Caribe mexicano',
+        mensaje: 'Hola David, vi tu página y me interesa la salida a los cenotes. ¿Qué fechas y precios hay?',
+      },
+      'sardine-run': {
+        nombre: 'Corrida de la sardina',
+        lugar: 'Bahía Magdalena',
+        mensaje:
+          'Hola David, vi tu página y me interesa la expedición a la corrida de la sardina en Bahía Magdalena. ¿Qué fechas y precios hay?',
+      },
+    },
+  },
+  /** La página propia de cada expedición. */
+  expedicion: {
+    volver: 'Todos los destinos',
+    fecha: 'Fecha: {cuando}',
+    itinerario: 'Itinerario',
+    // Relleno hasta que llegue el PDF de David.
+    relleno:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
+    ejemplo: 'Texto de ejemplo: David compartirá el itinerario.',
+    pendientes: 'días exactos, duración, hospedaje y punto de encuentro',
+    lista: {
+      'ballenas-baja': {
+        titulo: 'Expedición de ballenas en Baja California Sur',
+        entrada: 'Sal en lancha a buscar a la ballena azul en Loreto y a la ballena gris en Bahía Magdalena.',
+        detalle:
+          'La expedición visita dos costas: Loreto, en el golfo de California, y Bahía Magdalena, en el Pacífico. Las ballenas se buscan desde la lancha, así que no necesitas saber bucear.',
+      },
+      'sardine-run': {
+        titulo: 'Expedición a la corrida de la sardina',
+        entrada:
+          'Sal a mar abierto en Bahía Magdalena, donde los cardúmenes atraen a delfines y lobos marinos.',
+        detalle:
+          'La corrida de la sardina también se conoce como Sardine Run. En la expedición se buscan los cardúmenes y los animales que se alimentan de ellos. Son animales libres, así que cada salida es distinta.',
       },
     },
   },
@@ -510,6 +567,7 @@ export const es = {
         parrafos: [
           'Instagram recibe datos de tu visita solo si reproduces uno de sus videos.',
           'Este sitio no usa cookies propias ni analítica.',
+          'Si cierras el aviso de temporada, tu navegador lo recuerda para no mostrártelo otra vez. Ese dato no se envía a nadie.',
         ],
       },
       cambios: {

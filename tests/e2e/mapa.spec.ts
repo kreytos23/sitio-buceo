@@ -11,7 +11,14 @@ const casos = {
     ubicacion: 'Ver en Google Maps',
     pendiente: 'Destino por confirmar',
     fechas: 'Fechas por confirmar',
-    ballenas: 'Ballenas: 15 de diciembre al 20 de marzo',
+    fechasDe: {
+      zihuatanejo: ['Ballenas: 15 de diciembre al 20 de marzo'],
+      'bahia-magdalena': [
+        'Ballena azul y ballena gris: febrero de 2027',
+        'Corrida de la sardina: noviembre y diciembre de 2027',
+      ],
+      caribe: ['Buceo en cenotes: septiembre de 2027'],
+    } as Record<string, string[]>,
     confirmado: (hacia: string) => `Hola David, vi tu página y me interesa ir ${hacia}. ¿Qué fechas hay?`,
     porConfirmar: (hacia: string) => `Hola David, vi tu página. ¿Tienes salidas ${hacia}?`,
     destinos: [
@@ -29,7 +36,11 @@ const casos = {
     ubicacion: 'See on Google Maps',
     pendiente: 'Destination to be confirmed',
     fechas: 'Dates to be confirmed',
-    ballenas: 'Whales: December 15 to March 20',
+    fechasDe: {
+      zihuatanejo: ['Whales: December 15 to March 20'],
+      'bahia-magdalena': ['Blue and gray whales: February 2027', 'Sardine run: November and December 2027'],
+      caribe: ['Cenote diving: September 2027'],
+    } as Record<string, string[]>,
     confirmado: (hacia: string) =>
       `Hi David, I saw your website and I'm interested in going ${hacia}. What dates are available?`,
     porConfirmar: (hacia: string) => `Hi David, I saw your website. Do you run trips ${hacia}?`,
@@ -81,8 +92,8 @@ for (const idioma of ['es', 'en'] as const) {
 
       const pendiente = PENDIENTES.includes(id);
       await expect(ficha.getByText(caso.pendiente)).toHaveCount(pendiente ? 1 : 0);
-      const temporada = id === 'zihuatanejo' ? caso.ballenas : pendiente ? caso.pendiente : caso.fechas;
-      await expect(ficha.getByText(temporada)).toBeVisible();
+      const temporadas = caso.fechasDe[id] ?? [pendiente ? caso.pendiente : caso.fechas];
+      for (const temporada of temporadas) await expect(ficha.getByText(temporada)).toBeVisible();
       // Un destino por confirmar no repite que sus fechas también lo están.
       if (pendiente) await expect(ficha.getByText(caso.fechas)).toHaveCount(0);
 
@@ -98,7 +109,7 @@ for (const idioma of ['es', 'en'] as const) {
       // El lector de pantalla oye la ficha junto con el destino.
       await expect(
         page.locator('#destinos').getByRole('radio', { name: titulo }),
-      ).toHaveAccessibleDescription(new RegExp(temporada));
+      ).toHaveAccessibleDescription(new RegExp(temporadas.join('.*')));
     }
   });
 }

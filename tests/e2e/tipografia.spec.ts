@@ -1,6 +1,13 @@
 import { expect, test } from '@playwright/test';
 
-const PAGINAS = ['/es', '/en', '/es/actividades/ballenas', '/es/noticias', '/es/privacidad'];
+const PAGINAS = [
+  '/es',
+  '/en',
+  '/es/actividades/ballenas',
+  '/es/expediciones/ballenas-baja',
+  '/es/noticias',
+  '/es/privacidad',
+];
 
 for (const ruta of PAGINAS)
   for (const ancho of [320, 1280])

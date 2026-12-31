@@ -53,6 +53,8 @@ it('publicado, se anuncia y enumera la portada, el aviso y cada actividad en los
       '/actividades/ballenas',
       '/actividades/safari',
       '/actividades/apnea',
+      '/expediciones/ballenas-baja',
+      '/expediciones/sardine-run',
     ].flatMap((ruta) => [`https://ejemplo.vercel.app/es${ruta}`, `https://ejemplo.vercel.app/en${ruta}`]),
   );
   expect(sitemap()[3]!.alternates).toEqual({

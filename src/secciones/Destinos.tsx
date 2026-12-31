@@ -1,9 +1,11 @@
 import { IconCalendarEvent, IconMapPin } from '@tabler/icons-react';
-import { destinos, marca, temporadas } from '@/contenido';
+import { destinos, marca, salidas, temporadas } from '@/contenido';
+import { rutaExpedicion } from '@/contenido/salidas';
 import type { Textos } from '@/contenido/textos';
 import type { Idioma } from '@/dominio/idioma';
-import { elegirCampana, formatearRango } from '@/dominio/temporadas';
+import { elegirCampana, formatearCuando, formatearRango, vigente } from '@/dominio/temporadas';
 import { Titulo } from '@/movimiento/Titulo';
+import { Agenda } from './Agenda';
 import { Preguntar } from './Contratar';
 import { Estrato } from './Estrato';
 import { Mapa } from './Mapa';
@@ -27,6 +29,28 @@ export function Destinos({ t, idioma, hoy }: { t: Textos; idioma: Idioma; hoy: s
                 temporadas.filter((x) => x.destino === id),
                 hoy,
               );
+              const fechas: { texto: string; href?: string }[] = [
+                ...(campana.tipo === 'general'
+                  ? []
+                  : [
+                      {
+                        texto: t.campanas[campana.temporada.id as keyof Textos['campanas']].ficha.replace(
+                          '{rango}',
+                          formatearRango(campana.temporada.inicio, campana.temporada.fin, idioma),
+                        ),
+                      },
+                    ]),
+                ...salidas
+                  .filter(
+                    (s) =>
+                      s.destino.estado === 'confirmado' && s.destino.valor === id && vigente(s.cuando, hoy),
+                  )
+                  .map((s) => ({
+                    texto: `${t.salidas.lista[s.id].nombre}: ${formatearCuando(s.cuando, idioma)}`,
+                    href: s.expedicion && `/${idioma}${rutaExpedicion(s.id)}`,
+                  })),
+              ];
+              if (fechas.length === 0) fechas.push({ texto: t.destinos.fechas });
               const mensaje = confirmado ? t.destinos.mensaje : t.destinos.mensajePendiente;
               return (
                 <li key={id} id={`ficha-${id}`} className={confirmado ? undefined : 'por-confirmar'}>
@@ -34,19 +58,13 @@ export function Destinos({ t, idioma, hoy }: { t: Textos; idioma: Idioma; hoy: s
                   {!confirmado && <p className="etiqueta">{t.destinos.porConfirmar}</p>}
                   <p>{texto}</p>
                   {/* Un destino por confirmar ya lo dice su etiqueta: sus fechas no se anuncian aparte. */}
-                  {confirmado && (
-                    <div className="dato temporada-destino">
-                      <IconCalendarEvent aria-hidden="true" />
-                      <p>
-                        {campana.tipo === 'general'
-                          ? t.destinos.fechas
-                          : t.campanas[campana.temporada.id as keyof Textos['campanas']].ficha.replace(
-                              '{rango}',
-                              formatearRango(campana.temporada.inicio, campana.temporada.fin, idioma),
-                            )}
-                      </p>
-                    </div>
-                  )}
+                  {confirmado &&
+                    fechas.map(({ texto: fecha, href }) => (
+                      <div key={fecha} className="dato temporada-destino">
+                        <IconCalendarEvent aria-hidden="true" />
+                        <p>{href ? <a href={href}>{fecha}</a> : fecha}</p>
+                      </div>
+                    ))}
                   <div className="acciones">
                     <Preguntar nombre={nombre} mensaje={mensaje.replace('{hacia}', hacia)} t={t} />
                     {id === 'zihuatanejo' && (
@@ -61,6 +79,7 @@ export function Destinos({ t, idioma, hoy }: { t: Textos; idioma: Idioma; hoy: s
             })}
           </ul>
         </div>
+        <Agenda t={t} idioma={idioma} hoy={hoy} />
       </div>
     </Estrato>
   );

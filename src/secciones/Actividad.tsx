@@ -11,11 +11,13 @@ import {
   IconUsersGroup,
 } from '@tabler/icons-react';
 import Image from 'next/image';
-import { experiencias, fotos, marca, temporadas, videos } from '@/contenido';
+import type { ComponentType } from 'react';
+import { fotos, marca, salidas, temporadas, videos } from '@/contenido';
 import { rutaActividad, type Experiencia } from '@/contenido/experiencias';
+import { rutaExpedicion } from '@/contenido/salidas';
 import type { Textos } from '@/contenido/textos';
 import type { Idioma } from '@/dominio/idioma';
-import { elegirCampana, formatearRango } from '@/dominio/temporadas';
+import { elegirCampana, formatearCuando, formatearRango, vigente } from '@/dominio/temporadas';
 import { enlaceWhatsApp } from '@/dominio/whatsapp';
 import { Titulo } from '@/movimiento/Titulo';
 import { Preguntar } from './Contratar';
@@ -36,10 +38,17 @@ export const Orilla = () => (
   </svg>
 );
 
+type PropsEntrada = {
+  titulo: string;
+  entrada: string;
+  mensaje: string;
+  foto: keyof typeof fotos;
+  volver: { href: string; texto: string };
+  t: Textos;
+};
+
 /** Lo primero que se ve: qué es, cómo preguntar y el video de David. */
-export function Entrada({ experiencia, t, idioma }: Props) {
-  const { id, foto: idFoto } = experiencia;
-  const { titulo, entrada } = t.actividad.lista[id];
+export function Entrada({ titulo, entrada, mensaje, foto: idFoto, volver, t }: PropsEntrada) {
   const foto = fotos[idFoto];
   const g = t.galeria;
   const video = videos.find((v) => v.id === idFoto)!;
@@ -48,18 +57,15 @@ export function Entrada({ experiencia, t, idioma }: Props) {
       <Orilla />
       <div className="contenedor actividad-rejilla">
         <div>
-          <a className="enlace con-icono" href={`/${idioma}#experiencias`}>
+          <a className="enlace con-icono" href={volver.href}>
             <IconArrowLeft aria-hidden="true" />
-            {t.actividad.volver}
+            {volver.texto}
           </a>
           <Titulo como="h1" className="titulo titulo-actividad">
             {titulo}
           </Titulo>
           <p className="entrada">{entrada}</p>
-          <a
-            className="boton con-icono"
-            href={enlaceWhatsApp(marca.telefono.valor, t.experiencias.lista[id].mensaje)}
-          >
+          <a className="boton con-icono" href={enlaceWhatsApp(marca.telefono.valor, mensaje)}>
             <IconBrandWhatsapp aria-hidden="true" />
             {t.comun.preguntar}
           </a>
@@ -83,6 +89,31 @@ export function Entrada({ experiencia, t, idioma }: Props) {
   );
 }
 
+type Renglon = { Icono: ComponentType<{ 'aria-hidden': 'true' }>; texto: string; href?: string };
+type PropsFicha = { datos: Renglon[]; pendientes: string[]; nombre: string; mensaje: string; t: Textos };
+
+/** Los datos prácticos, lo que falta por confirmar y WhatsApp. */
+export function Ficha({ datos, pendientes, nombre, mensaje, t }: PropsFicha) {
+  return (
+    <div className="ficha">
+      <ul role="list">
+        {datos.map(({ Icono, texto, href }) => (
+          <li key={texto} className="dato">
+            <Icono aria-hidden="true" />
+            <p>{href ? <a href={href}>{texto}</a> : texto}</p>
+          </li>
+        ))}
+      </ul>
+      {pendientes.length > 0 && (
+        <p>
+          {t.comun.porConfirmar}: {pendientes.join(', ')}.
+        </p>
+      )}
+      <Preguntar nombre={nombre} mensaje={mensaje} t={t} />
+    </div>
+  );
+}
+
 /** `hoy` es AAAA-MM-DD: una temporada terminada ya no se anuncia. */
 export function Detalles({ experiencia, t, idioma, hoy }: Props & { hoy: string }) {
   const { id, encuentro, temporada, inmersion, duracion } = experiencia;
@@ -96,19 +127,25 @@ export function Detalles({ experiencia, t, idioma, hoy }: Props & { hoy: string 
     temporadas.filter((x) => x.id === temporada),
     hoy,
   );
-  const datos = [
+  const salida = salidas.find((s) => s.id === experiencia.salida && vigente(s.cuando, hoy));
+  const fecha = salida
+    ? {
+        texto: t.actividad.salida.replace('{cuando}', formatearCuando(salida.cuando, idioma)),
+        href: `/${idioma}${rutaExpedicion(salida.id)}`,
+      }
+    : {
+        texto:
+          campana.tipo === 'general'
+            ? t.destinos.fechas
+            : t.actividad.temporada.replace(
+                '{rango}',
+                formatearRango(campana.temporada.inicio, campana.temporada.fin, idioma),
+              ),
+      };
+  const datos: Renglon[] = [
     { Icono: IconMapPin, texto: nombreLugar(experiencia, t) },
     ...(conEncuentro ? [{ Icono: IconAnchor, texto: t.actividad.encuentro }] : []),
-    {
-      Icono: IconCalendarEvent,
-      texto:
-        campana.tipo === 'general'
-          ? t.destinos.fechas
-          : t.actividad.temporada.replace(
-              '{rango}',
-              formatearRango(campana.temporada.inicio, campana.temporada.fin, idioma),
-            ),
-    },
+    { Icono: IconCalendarEvent, ...fecha },
     ...(duracion?.valor ? [{ Icono: IconClock, texto: t.cursos.lista[duracion.valor].duracion }] : []),
     ...(inmersion
       ? [
@@ -129,69 +166,51 @@ export function Detalles({ experiencia, t, idioma, hoy }: Props & { hoy: string 
           <Titulo className="titulo titulo-seccion">{t.actividad.detalles}</Titulo>
           <p className="entrada">{t.actividad.lista[id].detalle}</p>
         </div>
-        <div className="ficha">
-          <ul role="list">
-            {datos.map(({ Icono, texto }) => (
-              <li key={texto} className="dato">
-                <Icono aria-hidden="true" />
-                <p>{texto}</p>
-              </li>
-            ))}
-          </ul>
-          {pendientes.length > 0 && (
-            <p>
-              {t.comun.porConfirmar}: {pendientes.join(', ')}.
-            </p>
-          )}
-          <Preguntar
-            nombre={t.experiencias.lista[id].nombre}
-            mensaje={t.experiencias.lista[id].mensaje}
-            t={t}
-          />
-        </div>
+        <Ficha
+          datos={datos}
+          pendientes={pendientes}
+          nombre={t.experiencias.lista[id].nombre}
+          mensaje={t.experiencias.lista[id].mensaje}
+          t={t}
+        />
       </div>
     </Estrato>
   );
 }
 
-/** De vuelta en la superficie: las otras cuatro y el pie. */
-export function OtrasActividades({
-  actual,
-  t,
-  idioma,
-}: {
-  actual: Experiencia['id'];
-  t: Textos;
-  idioma: Idioma;
-}) {
+type Tarjeta = { href: string; foto: keyof typeof fotos; nombre: string; lugar: string };
+
+export const tarjetaActividad = (e: Experiencia, t: Textos, idioma: Idioma): Tarjeta => ({
+  href: `/${idioma}${rutaActividad(e.id)}`,
+  foto: e.foto,
+  nombre: t.experiencias.lista[e.id].nombre,
+  lugar: nombreLugar(e, t),
+});
+
+type PropsOtras = { tarjetas: Tarjeta[]; ruta: string; t: Textos; idioma: Idioma };
+
+/** De vuelta en la superficie: a dónde seguir y el pie. */
+export function Otras({ tarjetas, ruta, t, idioma }: PropsOtras) {
   return (
     <Estrato id="contacto" ancla="otras" className="contacto">
       <div className="contenedor">
         <Titulo className="titulo titulo-seccion">{t.actividad.otras}</Titulo>
         <ul className="otras" role="list">
-          {experiencias
-            .filter((e) => e.id !== actual)
-            .map((e) => {
-              const { src, ancho, alto } = fotos[e.foto];
-              return (
-                <li key={e.id}>
-                  <a href={`/${idioma}${rutaActividad(e.id)}`}>
-                    <Image
-                      src={src}
-                      width={ancho}
-                      height={alto}
-                      alt=""
-                      sizes="(min-width: 64rem) 23vw, 45vw"
-                    />
-                    <span>{t.experiencias.lista[e.id].nombre}</span>
-                  </a>
-                  <p>{nombreLugar(e, t)}</p>
-                </li>
-              );
-            })}
+          {tarjetas.map(({ href, foto, nombre, lugar }) => {
+            const { src, ancho, alto } = fotos[foto];
+            return (
+              <li key={href}>
+                <a href={href}>
+                  <Image src={src} width={ancho} height={alto} alt="" sizes="(min-width: 64rem) 23vw, 45vw" />
+                  <span>{nombre}</span>
+                </a>
+                <p>{lugar}</p>
+              </li>
+            );
+          })}
         </ul>
       </div>
-      <Pie t={t} idioma={idioma} ruta={rutaActividad(actual)} ancla="#otras" />
+      <Pie t={t} idioma={idioma} ruta={ruta} ancla="#otras" />
     </Estrato>
   );
 }
