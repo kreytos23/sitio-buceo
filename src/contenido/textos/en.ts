@@ -93,10 +93,9 @@ export const en: Textos = {
       },
       apnea: {
         nombre: 'Freediving',
-        texto:
-          'Dive without a tank, on a single breath. In Magdalena Bay, the sea lions tend to pose for the camera.',
+        texto: 'Dive without a tank, on a single breath. These sea lions were filmed in Magdalena Bay.',
         mensaje:
-          "Hi David, I saw your website and I'm interested in freediving. What dates and prices do you have?",
+          "Hi David, I saw your website and I'm interested in freediving in Zihuatanejo. What dates and prices do you have?",
       },
     },
   },
@@ -106,7 +105,9 @@ export const en: Textos = {
     detalles: 'Before you book',
     otras: 'Other activities',
     temporada: 'Season: {rango}',
-    pendientes: 'meeting point, duration and what is included',
+    encuentro: 'Meeting point: Zihuatanejo main pier',
+    pendientes: 'duration and what is included',
+    pendientesSinEncuentro: 'meeting point, duration and what is included',
     menu: { detalles: 'Before you book', otras: 'Other activities' },
     lista: {
       'sin-certificacion': {
@@ -136,8 +137,9 @@ export const en: Textos = {
           'The safari follows the sardine run: the schools attract the animals that feed on them. They are wild animals, so every trip is different.',
       },
       apnea: {
-        titulo: 'Freediving: dive on a single breath',
-        entrada: 'Go down without a tank, at your own pace, and come up to breathe whenever you need to.',
+        titulo: 'Freediving in Zihuatanejo',
+        entrada:
+          'Dive without a tank, on a single breath: go down at your own pace and come up to breathe whenever you need to.',
         detalle:
           'Freediving means diving while holding your breath. It is never done alone: a buddy watches over you from the surface.',
       },

@@ -94,8 +94,8 @@ export const es = {
       apnea: {
         nombre: 'Apnea (freediving)',
         texto:
-          'Baja sin tanque, con una sola respiración. En Bahía Magdalena, los lobos marinos suelen posar para la cámara.',
-        mensaje: 'Hola David, vi tu página y me interesa la apnea. ¿Qué fechas y precios hay?',
+          'Baja sin tanque, con una sola respiración. Estos lobos marinos se grabaron en Bahía Magdalena.',
+        mensaje: 'Hola David, vi tu página y me interesa la apnea en Zihuatanejo. ¿Qué fechas y precios hay?',
       },
     },
   },
@@ -105,7 +105,9 @@ export const es = {
     detalles: 'Antes de reservar',
     otras: 'Otras actividades',
     temporada: 'Temporada: {rango}',
-    pendientes: 'punto de encuentro, duración y qué incluye',
+    encuentro: 'Punto de encuentro: muelle principal de Zihuatanejo',
+    pendientes: 'duración y qué incluye',
+    pendientesSinEncuentro: 'punto de encuentro, duración y qué incluye',
     menu: { detalles: 'Antes de reservar', otras: 'Otras actividades' },
     lista: {
       'sin-certificacion': {
@@ -134,8 +136,9 @@ export const es = {
           'El safari sigue la corrida de la sardina: los cardúmenes atraen a los animales que se alimentan de ellos. Son animales libres, así que cada salida es distinta.',
       },
       apnea: {
-        titulo: 'Apnea: bucea con una sola respiración',
-        entrada: 'Baja sin tanque, a tu ritmo, y sube a respirar cuando lo necesites.',
+        titulo: 'Apnea (freediving) en Zihuatanejo',
+        entrada:
+          'Bucea sin tanque, con una sola respiración: baja a tu ritmo y sube a respirar cuando lo necesites.',
         detalle:
           'La apnea, o freediving, es bucear conteniendo la respiración. Nunca se practica a solas: un compañero te cuida desde la superficie.',
       },

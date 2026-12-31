@@ -1,4 +1,5 @@
 import {
+  IconAnchor,
   IconArrowBarToDown,
   IconArrowLeft,
   IconBrandWhatsapp,
@@ -79,7 +80,8 @@ export function Entrada({ experiencia, t, idioma }: Props) {
 
 /** `hoy` es AAAA-MM-DD: una temporada terminada ya no se anuncia. */
 export function Detalles({ experiencia, t, idioma, hoy }: Props & { hoy: string }) {
-  const { id, temporada, inmersion, precio } = experiencia;
+  const { id, encuentro, temporada, inmersion, precio } = experiencia;
+  const conEncuentro = encuentro.estado === 'confirmado';
   const { hasta, edad } = t.cursos;
   const campana = elegirCampana(
     temporadas.filter((x) => x.id === temporada),
@@ -87,6 +89,7 @@ export function Detalles({ experiencia, t, idioma, hoy }: Props & { hoy: string 
   );
   const datos = [
     { Icono: IconMapPin, texto: nombreLugar(experiencia, t) },
+    ...(conEncuentro ? [{ Icono: IconAnchor, texto: t.actividad.encuentro }] : []),
     {
       Icono: IconCalendarEvent,
       texto:
@@ -122,7 +125,8 @@ export function Detalles({ experiencia, t, idioma, hoy }: Props & { hoy: string 
           </ul>
           {precio && <Precio pesos={precio.valor} estado={precio.estado} t={t} idioma={idioma} />}
           <p>
-            {t.comun.porConfirmar}: {t.actividad.pendientes}.
+            {t.comun.porConfirmar}:{' '}
+            {conEncuentro ? t.actividad.pendientes : t.actividad.pendientesSinEncuentro}.
           </p>
           <Preguntar
             nombre={t.experiencias.lista[id].nombre}

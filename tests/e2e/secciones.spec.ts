@@ -32,7 +32,7 @@ const experiencias = {
       'Bahía Magdalena, Baja California Sur',
       '$4,500 MXN',
     ],
-    ['Apnea (freediving)', 'la apnea', 'Lugar por confirmar', '$1,200 MXN'],
+    ['Apnea (freediving)', 'la apnea en Zihuatanejo', 'Zihuatanejo, Guerrero', '$1,200 MXN'],
   ],
   en: [
     [
@@ -44,7 +44,7 @@ const experiencias = {
     ['Certification courses', 'a certification course in Zihuatanejo', 'Zihuatanejo, Guerrero', null],
     ['Whale watching', 'whale watching in Zihuatanejo', 'Zihuatanejo, Guerrero', '$1,500 MXN'],
     ['Ocean safari', 'an ocean safari in Magdalena Bay', 'Magdalena Bay, Baja California Sur', '$4,500 MXN'],
-    ['Freediving', 'freediving', 'Location to be confirmed', '$1,200 MXN'],
+    ['Freediving', 'freediving in Zihuatanejo', 'Zihuatanejo, Guerrero', '$1,200 MXN'],
   ],
 } as const;
 

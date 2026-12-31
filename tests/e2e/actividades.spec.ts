@@ -25,7 +25,7 @@ const PAGINAS = {
       'Bahía Magdalena, Baja California Sur',
       1,
     ],
-    ['apnea', 'Apnea (freediving)', 'Apnea: bucea con una sola respiración', 'Lugar por confirmar', 0],
+    ['apnea', 'Apnea (freediving)', 'Apnea (freediving) en Zihuatanejo', 'Zihuatanejo, Guerrero', 0],
   ],
   en: [
     [
@@ -38,7 +38,7 @@ const PAGINAS = {
     ['cursos', 'Certification courses', 'PADI scuba courses in Zihuatanejo', 'Zihuatanejo, Guerrero', 3],
     ['ballenas', 'Whale watching', 'Whale watching in Zihuatanejo', 'Zihuatanejo, Guerrero', 1],
     ['safari', 'Ocean safari', 'Ocean safari in Magdalena Bay', 'Magdalena Bay, Baja California Sur', 1],
-    ['apnea', 'Freediving', 'Freediving: dive on a single breath', 'Location to be confirmed', 0],
+    ['apnea', 'Freediving', 'Freediving in Zihuatanejo', 'Zihuatanejo, Guerrero', 0],
   ],
 } as const;
 const TEXTOS = {
@@ -116,6 +116,22 @@ test('solo ballenas anuncia su temporada; el buceo sin certificación dice edad 
   await expect(ficha).toContainText('Fechas por confirmar');
   await expect(ficha).toContainText('Desde los 10 años.');
   await expect(ficha).toContainText('Hasta 12 m');
+});
+
+test('en Zihuatanejo se sale del muelle principal; el punto de encuentro del safari sigue por confirmar', async ({
+  page,
+}) => {
+  const ficha = page.locator('#detalles .ficha');
+  for (const id of ['sin-certificacion', 'cursos', 'ballenas', 'apnea']) {
+    await page.goto(`/es/actividades/${id}`);
+    await expect(ficha).toContainText('Punto de encuentro: muelle principal de Zihuatanejo');
+    await expect(ficha).toContainText('Por confirmar: duración y qué incluye.');
+  }
+  await page.goto('/en/actividades/apnea');
+  await expect(ficha).toContainText('Meeting point: Zihuatanejo main pier');
+  await page.goto('/es/actividades/safari');
+  await expect(ficha).not.toContainText('muelle');
+  await expect(ficha).toContainText('Por confirmar: punto de encuentro, duración y qué incluye.');
 });
 
 test('la página de cursos trae la lista de cursos con sus precios', async ({ page }) => {
