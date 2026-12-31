@@ -35,6 +35,14 @@ export const ESTRATOS = {
     accionTexto: '#2B0D05',
     ancho: 90,
   },
+  21: {
+    inicio: '#05304E',
+    fin: '#042D4A',
+    texto: '#F2FBFA',
+    accion: '#FF8F73',
+    accionTexto: '#2B0D05',
+    ancho: 86,
+  },
   25: {
     inicio: '#042B47',
     fin: '#04243D',
@@ -46,6 +54,14 @@ export const ESTRATOS = {
   30: {
     inicio: '#041F36',
     fin: '#03192D',
+    texto: '#F2FBFA',
+    accion: '#FF7F5F',
+    accionTexto: '#2B0D05',
+    ancho: 72,
+  },
+  35: {
+    inicio: '#031729',
+    fin: '#021526',
     texto: '#F2FBFA',
     accion: '#FF7F5F',
     accionTexto: '#2B0D05',
@@ -67,8 +83,10 @@ export const SECCIONES = {
   experiencias: 5,
   galeria: 12,
   destinos: 18,
+  david: 21,
   cursos: 25,
   seguridad: 30,
+  club: 35,
   resenas: 40,
   // El ascenso final: la única vez que la luz regresa, por etapas hasta la superficie.
   noticias: 12,

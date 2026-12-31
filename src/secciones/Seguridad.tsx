@@ -1,6 +1,6 @@
-import { IconArrowBarToDown, IconBrandInstagram, IconPool, IconStethoscope } from '@tabler/icons-react';
+import { IconArrowBarToDown, IconPool, IconStethoscope } from '@tabler/icons-react';
 import type { CSSProperties } from 'react';
-import { marca, seguridad } from '@/contenido';
+import { seguridad } from '@/contenido';
 import type { Textos } from '@/contenido/textos';
 import { Titulo } from '@/movimiento/Titulo';
 import { Estrato } from './Estrato';
@@ -21,10 +21,6 @@ export function Seguridad({ t }: { t: Textos }) {
         <div>
           <Titulo className="titulo titulo-seccion">{t.seguridad.titulo}</Titulo>
           <p className="grande">{t.seguridad.texto}</p>
-          <a className="enlace con-icono" href={marca.instagram.valor}>
-            <IconBrandInstagram aria-hidden="true" />
-            {t.seguridad.instagram}
-          </a>
         </div>
         <ol className="pasos" role="list">
           {PASOS.map(({ id, Icono, fondo }) => (

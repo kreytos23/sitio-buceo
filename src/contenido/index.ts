@@ -1,4 +1,6 @@
+export { club } from './club';
 export { cursos } from './cursos';
+export { david } from './david';
 export { destinos } from './destinos';
 export { experiencias } from './experiencias';
 export { fotos } from './fotos';
@@ -8,4 +10,4 @@ export { preguntas } from './preguntas';
 export { resenas } from './resenas';
 export { seguridad } from './seguridad';
 export { temporadas } from './temporadas';
-export { videos } from './videos';
+export { destacado, videos } from './videos';

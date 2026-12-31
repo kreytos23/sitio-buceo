@@ -114,9 +114,9 @@ test('«Ir al contenido» pasa del encabezado al botón de contacto, con foco vi
 
 test('cada foto carga y tiene texto alternativo', async ({ page }) => {
   await page.goto('/es');
-  // La portada, las cinco actividades, las cinco de la galería y la de noticias.
+  // La portada, las cinco actividades, las cinco de la galería, David, el club y la de noticias.
   const fotos = page.locator('main img:not([alt=""])');
-  await expect(fotos).toHaveCount(12);
+  await expect(fotos).toHaveCount(14);
   // La capa azul de la galería repite la foto: no se anuncia dos veces.
   await expect(page.locator('main img[alt=""][aria-hidden="true"]')).toHaveCount(5);
   for (const foto of await fotos.all()) {

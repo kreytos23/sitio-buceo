@@ -3,25 +3,28 @@
 import { IconBrandInstagram, IconPlayerPlayFilled } from '@tabler/icons-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Textos } from '@/contenido/textos';
+import type { Fuente } from '@/contenido/videos';
 import { useConScript } from './useConScript';
 
 /** Lo que se espera a Instagram antes de avisar. */
 const ESPERA_MS = 8000;
 
 type Props = {
-  reel: string;
+  fuente: Fuente;
   pie: string;
-  origen: string;
   textos: Pick<Textos['galeria'], 'reproducir' | 'cargando' | 'lento' | 'abrir'>;
   /** La foto, que viene del servidor. */
   children: ReactNode;
 };
 
-/** Cambia la foto por el video de Instagram solo cuando se pide: antes no sale nada hacia allá. */
-export function Reproductor({ reel, pie, origen, textos, children }: Props) {
+/**
+ * Cambia la foto por el video solo cuando se pide: antes no se descarga ni sale nada hacia Instagram.
+ * El propio trae sus controles y sus avisos; el de Instagram, no.
+ */
+export function Reproductor({ fuente, pie, textos, children }: Props) {
   const [pidio, setPidio] = useState(false);
   const [estado, setEstado] = useState<'cargando' | 'lento' | 'listo'>('cargando');
-  const video = useRef<HTMLIFrameElement>(null);
+  const video = useRef<HTMLIFrameElement & HTMLVideoElement>(null);
   const conScript = useConScript();
 
   useEffect(() => {
@@ -46,21 +49,31 @@ export function Reproductor({ reel, pie, origen, textos, children }: Props) {
   return (
     <>
       <div className="marco">
-        {pidio ? (
+        {!pidio ? (
+          children
+        ) : 'archivo' in fuente ? (
+          <video
+            ref={video}
+            src={fuente.archivo}
+            aria-label={pie}
+            controls
+            autoPlay
+            playsInline
+            onLoadedData={() => setEstado('listo')}
+          />
+        ) : (
           <iframe
             ref={video}
-            src={`https://www.instagram.com/reel/${reel}/embed/`}
+            src={`https://www.instagram.com/reel/${fuente.reel}/embed/`}
             title={pie}
             allow="autoplay; encrypted-media; fullscreen"
             referrerPolicy="strict-origin-when-cross-origin"
             onLoad={() => setEstado('listo')}
           />
-        ) : (
-          children
         )}
         {/* Siempre presente: un lector de pantalla solo anuncia lo que cambia dentro. */}
         <p role="status" className="estado-video">
-          {pidio && estado !== 'listo' ? textos[estado] : ''}
+          {pidio && 'reel' in fuente && estado !== 'listo' ? textos[estado] : ''}
         </p>
       </div>
       <p className="pie">{pie}</p>
@@ -77,10 +90,23 @@ export function Reproductor({ reel, pie, origen, textos, children }: Props) {
             {textos.reproducir}
           </button>
         )}
-        <a className="enlace con-icono" href={origen} aria-label={`${textos.abrir}: ${pie}`}>
-          <IconBrandInstagram aria-hidden="true" />
-          {textos.abrir}
-        </a>
+        {'reel' in fuente ? (
+          <a
+            className="enlace con-icono"
+            href={`https://www.instagram.com/reel/${fuente.reel}/`}
+            aria-label={`${textos.abrir}: ${pie}`}
+          >
+            <IconBrandInstagram aria-hidden="true" />
+            {textos.abrir}
+          </a>
+        ) : (
+          // Sin JavaScript no hay botón: el archivo se abre solo.
+          !conScript && (
+            <a className="enlace" href={fuente.archivo} aria-label={`${textos.reproducir}: ${pie}`}>
+              {textos.reproducir}
+            </a>
+          )
+        )}
       </div>
     </>
   );

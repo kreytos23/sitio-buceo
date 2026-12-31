@@ -27,13 +27,15 @@ El recorrido también corre en WebKit, en CI. Para correrlo en tu equipo: `pnpm 
 
 ## Dónde se edita
 
-| Qué                                                                    | Dónde                                                             |
-| ---------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| Textos en cada idioma                                                  | `src/contenido/textos/es.ts` y `en.ts` (404 y error: `avisos.ts`) |
-| Nombre, teléfono, redes y domicilio                                    | `src/contenido/marca.ts`                                          |
-| Experiencias, cursos, destinos, temporadas, preguntas, reseñas, videos | `src/contenido/`                                                  |
-| Fotos                                                                  | `public/fotos/` y `src/contenido/fotos.ts`                        |
-| Colores y profundidad de cada sección                                  | `src/secciones/estratos.ts`                                       |
+| Qué                                                                    | Dónde                                                                   |
+| ---------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Textos en cada idioma                                                  | `src/contenido/textos/es.ts` y `en.ts` (404 y error: `avisos.ts`)       |
+| Nombre, teléfono, redes y domicilio                                    | `src/contenido/marca.ts`                                                |
+| Experiencias, cursos, destinos, temporadas, preguntas, reseñas, videos | `src/contenido/`                                                        |
+| Fotos                                                                  | `public/fotos/` y `src/contenido/fotos.ts`                              |
+| Videos propios                                                         | `public/videos/` y `src/contenido/videos.ts`, que explica cómo ponerlos |
+| Biografía de David, logo de PADI y club                                | `src/contenido/david.ts` y `club.ts`                                    |
+| Colores y profundidad de cada sección                                  | `src/secciones/estratos.ts`                                             |
 
 Cada dato lleva un `estado`: `confirmado`, `ejemplo` (se ve con etiqueta) o `pendiente` (se ve como «Por confirmar» o no se ve). Nada se inventa.
 
@@ -65,7 +67,7 @@ Con `SITIO_PUBLICO=si` se quita el `noindex`, `robots.txt` anuncia el mapa del s
 
 `vercel.json` declara el framework y una visita diaria a `/es` y `/en` para que la campaña de temporada cambie aunque no haya público.
 
-Las cabeceras de seguridad están en `next.config.ts`. Si se añade un tercero (script, imagen, iframe o conexión), hay que declararlo ahí. Un archivo nuevo en `public/` fuera de `fotos/` se añade al `matcher` de `src/proxy.ts`. Hay pruebas para las dos cosas.
+Las cabeceras de seguridad están en `next.config.ts`. Si se añade un tercero (script, imagen, iframe o conexión), hay que declararlo ahí. Un archivo nuevo en `public/` fuera de `fotos/` y `videos/` se añade al `matcher` de `src/proxy.ts`. Hay pruebas para las dos cosas.
 
 El plan gratuito de Resend admite 100 correos al día: quien abuse del formulario puede agotarlos. Al crear el proyecto en Vercel, añadir en su firewall la única regla de límite que incluye el plan gratuito: método `POST`, por IP, 5 peticiones cada 10 minutos.
 
@@ -74,6 +76,10 @@ El plan gratuito de Resend admite 100 correos al día: quien abuse del formulari
 - Precios y lista de cursos (hoy son de ejemplo), y precios de las experiencias.
 - Fotos originales (las actuales salen de sus videos).
 - Si hoy ofrece Revillagigedo, Michoacán y el Caribe mexicano.
+- Su presentación y su historia (hoy son texto de relleno), una foto suya sin letreros, su certificación de freediver y su licencia de turismo.
+- El archivo oficial del logo de PADI.
+- Nombre del club de buzos, cómo inscribirse y su calendario.
+- Sus videos originales, con uno horizontal para el lugar principal.
 - Número de instructor, seguro, primeros auxilios y oxígeno a bordo, tamaño de los grupos.
 - Qué llevar y qué pasa con mal clima.
 - Nombre del negocio y domicilio.

@@ -25,8 +25,10 @@ export const en: Textos = {
     experiencias: 'Activities',
     galeria: 'Videos',
     destinos: 'Destinations',
+    david: 'David',
     cursos: 'PADI courses',
-    seguridad: 'David and safety',
+    seguridad: 'Safety',
+    club: "Divers' club",
     resenas: 'Reviews',
     noticias: 'News',
     preguntas: 'Questions',
@@ -225,13 +227,75 @@ export const en: Textos = {
       },
       limite: { titulo: 'Always, a limit', texto: 'Your certification sets how deep you can go.' },
     },
-    instagram: 'Meet David on Instagram',
     pendientes: {
       instructor: 'instructor number',
       seguro: 'insurance',
       auxilios: 'first aid and oxygen on board',
       grupos: 'group size',
     },
+  },
+  david: {
+    titulo: 'Meet David Hernández',
+    foto: 'David Hernández in his dive gear on a boat',
+    // Relleno: David escribirá su presentación y su historia.
+    presentacion:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+    relleno: 'Sample text: David will write his own story.',
+    credenciales: {
+      instructor: {
+        titulo: 'PADI instructor',
+        texto: 'He teaches the certification courses in Zihuatanejo.',
+      },
+      apnea: { titulo: 'Freediver', texto: 'He dives on a single breath, without a tank.' },
+      turismo: { titulo: 'Tourism license', texto: 'Accredited under the official Mexican standard (NOM).' },
+      lugares: {
+        titulo: 'Zihuatanejo and Magdalena Bay',
+        texto: 'The two places where you can go out with him.',
+      },
+    },
+    pendientes: {
+      instructor: 'Number to be confirmed',
+      apnea: 'Certification to be confirmed',
+      turismo: 'Number to be confirmed',
+    },
+    historia: {
+      inicios: {
+        titulo: 'His first dives',
+        texto:
+          'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
+      },
+      instructor: {
+        titulo: 'The road to instructor',
+        texto:
+          'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
+      },
+      hoy: {
+        titulo: 'His work today',
+        texto:
+          'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+      },
+    },
+  },
+  club: {
+    titulo: "A divers' club in Zihuatanejo",
+    texto:
+      "If you got certified with David, stay in touch with him and other divers, and find out what's coming up.",
+    unirse: 'Join the club',
+    mensaje: "Hi David, I got certified with you and would like to join the divers' club. How do I sign up?",
+    sinCertificar: 'Not certified yet?',
+    verCursos: 'See the courses',
+    puntos: {
+      expediciones: {
+        titulo: 'Upcoming expeditions',
+        texto: 'Get the dates and destinations of every group trip.',
+      },
+      cursos: { titulo: 'New courses', texto: 'Find out when the next course after yours opens.' },
+      convivencia: {
+        titulo: 'Out of the water',
+        texto: 'Meet other divers at activities that have nothing to do with diving.',
+      },
+    },
+    pendientes: 'club name, how to sign up and activity calendar',
   },
   galeria: {
     titulo: 'This is what it looks like underwater',
@@ -247,6 +311,7 @@ export const en: Textos = {
     lento: 'The video is taking a while. You can watch it on Instagram.',
     abrir: 'Open on Instagram',
     aviso: 'When you play a video, Instagram receives data about your visit.',
+    destacado: { pie: 'Video of David Hernández', pendiente: "David's main video goes here" },
     pies: {
       portada: 'Humpback whale, Baja California Sur',
       safari: 'Dolphins hunting, Magdalena Bay',
