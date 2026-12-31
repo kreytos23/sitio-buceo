@@ -13,7 +13,7 @@ const CURSOR = '(hover: hover) and (pointer: fine)';
 type Props = { src: string; ancho: number; alto: number; alt: string; medidas: string };
 
 /**
- * La foto, azul como se ve a 30 m, y encima la misma a color. El CSS decide cuánta se ve según `data-luz`:
+ * La foto, azul como se ve en lo hondo, y encima la misma a color. El CSS decide cuánta se ve según `data-luz`:
  * sin ese atributo (sin JavaScript o con menos movimiento), toda.
  */
 export function Linterna({ src, ancho, alto, alt, medidas }: Props) {

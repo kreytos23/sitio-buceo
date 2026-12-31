@@ -1852,7 +1852,7 @@
     object-fit: cover;
   }
 
-  /* A 30 m solo queda el azul: la foto en grises multiplicada por el color del agua. */
+  /* En lo hondo solo queda el azul: la foto en grises multiplicada por el color del agua. */
   .apagada {
     filter: grayscale(1) contrast(1.15);
     mix-blend-mode: multiply;
