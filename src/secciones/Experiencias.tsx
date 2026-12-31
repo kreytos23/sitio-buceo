@@ -1,9 +1,11 @@
 import { IconMapPin } from '@tabler/icons-react';
 import Image from 'next/image';
 import { experiencias, fotos } from '@/contenido';
+import { rutaActividad } from '@/contenido/experiencias';
 import type { Textos } from '@/contenido/textos';
 import type { Idioma } from '@/dominio/idioma';
 import { Titulo } from '@/movimiento/Titulo';
+import { nombreLugar } from './Actividad';
 import { Precio, Preguntar } from './Contratar';
 import { Estrato } from './Estrato';
 
@@ -22,7 +24,8 @@ export function Experiencias({ t, idioma }: { t: Textos; idioma: Idioma }) {
       <div className="contenedor">
         <Titulo className="titulo titulo-seccion">{t.experiencias.titulo}</Titulo>
         <ul className="salidas" role="list">
-          {experiencias.map(({ id, foto: idFoto, lugar, precio }, i) => {
+          {experiencias.map((experiencia, i) => {
+            const { id, foto: idFoto, precio } = experiencia;
             const { nombre, texto, mensaje } = t.experiencias.lista[id];
             const foto = fotos[idFoto];
             return (
@@ -38,24 +41,18 @@ export function Experiencias({ t, idioma }: { t: Textos; idioma: Idioma }) {
                   <h3>{nombre}</h3>
                   <div className="dato">
                     <IconMapPin aria-hidden="true" />
-                    <p>
-                      {lugar.estado === 'confirmado'
-                        ? t.experiencias.lugares[lugar.valor]
-                        : t.experiencias.lugarPorConfirmar}
-                    </p>
+                    <p>{nombreLugar(experiencia, t)}</p>
                   </div>
                   <p>{texto}</p>
                   {precio && <Precio pesos={precio.valor} estado={precio.estado} t={t} idioma={idioma} />}
                   <div className="acciones">
-                    {id === 'cursos' ? (
-                      <a className="enlace" href="#cursos">
-                        {t.comun.verCursos}
-                      </a>
-                    ) : (
-                      <a className="enlace" href={foto.origen} aria-label={`${t.comun.video}: ${nombre}`}>
-                        {t.comun.video}
-                      </a>
-                    )}
+                    <a
+                      className="enlace"
+                      href={`/${idioma}${rutaActividad(id)}`}
+                      aria-label={`${t.comun.mas}: ${nombre}`}
+                    >
+                      {t.comun.mas}
+                    </a>
                     <Preguntar nombre={nombre} mensaje={mensaje} t={t} />
                   </div>
                 </div>

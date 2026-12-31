@@ -135,14 +135,6 @@ test('la foto de portada dice dónde se tomó y lleva a su video', async ({ page
   );
 });
 
-test('cada actividad, menos los cursos, lleva al video de donde salió su foto', async ({ page }) => {
-  await page.goto('/es');
-  const videos = page.locator('#experiencias').getByRole('link', { name: /^Ver el video: / });
-  await expect(videos).toHaveCount(4);
-  for (const video of await videos.all())
-    await expect(video).toHaveAttribute('href', /^https:\/\/www\.instagram\.com\/reel\/[\w-]+\/$/);
-});
-
 test('la pestaña tiene ícono', async ({ page }) => {
   await page.goto('/es');
   const icono = await page.locator('link[rel="icon"]').getAttribute('href', { timeout: 2000 });

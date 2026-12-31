@@ -3,7 +3,9 @@ import type { Textos } from '@/contenido/textos';
 import type { Idioma } from '@/dominio/idioma';
 import { SelectorIdioma } from './SelectorIdioma';
 
-export function Pie({ t, idioma }: { t: Textos; idioma: Idioma }) {
+type Props = { t: Textos; idioma: Idioma; ruta?: string; ancla?: string };
+
+export function Pie({ t, idioma, ruta, ancla = '#contacto' }: Props) {
   return (
     <footer className="contenedor pie-sitio">
       <p className="firma">{marca.persona}</p>
@@ -23,7 +25,7 @@ export function Pie({ t, idioma }: { t: Textos; idioma: Idioma }) {
           </li>
         ))}
         <li>
-          <SelectorIdioma idioma={idioma} etiqueta={t.comun.otroIdioma} ancla="#contacto" />
+          <SelectorIdioma idioma={idioma} etiqueta={t.comun.otroIdioma} ruta={ruta} ancla={ancla} />
         </li>
       </ul>
     </footer>

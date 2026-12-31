@@ -14,7 +14,7 @@ export const es = {
     whatsapp: 'Reserva por WhatsApp',
     video: 'Ver el video',
     preguntar: 'Pregunta por WhatsApp',
-    verCursos: 'Ver los cursos',
+    mas: 'Más información',
     precioEjemplo: 'Precio de ejemplo',
     fuente: 'Fuente',
     profundimetro: 'Profundidad y secciones',
@@ -96,6 +96,48 @@ export const es = {
         texto:
           'Baja sin tanque, con una sola respiración. En Bahía Magdalena, los lobos marinos suelen posar para la cámara.',
         mensaje: 'Hola David, vi tu página y me interesa la apnea. ¿Qué fechas y precios hay?',
+      },
+    },
+  },
+  /** La página propia de cada actividad. */
+  actividad: {
+    volver: 'Todas las actividades',
+    detalles: 'Antes de reservar',
+    otras: 'Otras actividades',
+    temporada: 'Temporada: {rango}',
+    pendientes: 'punto de encuentro, duración y qué incluye',
+    menu: { detalles: 'Antes de reservar', otras: 'Otras actividades' },
+    lista: {
+      'sin-certificacion': {
+        titulo: 'Buceo sin certificación en Zihuatanejo',
+        entrada:
+          'Respira bajo el agua por primera vez, con un instructor a tu lado. No necesitas experiencia.',
+        detalle:
+          'Primero respondes un cuestionario de salud. Después aprendes a usar el equipo y practicas en aguas tranquilas, antes de bajar al mar con el instructor. No es una certificación: si te gusta, el siguiente paso es el curso Open Water Diver.',
+      },
+      cursos: {
+        titulo: 'Cursos de buceo PADI en Zihuatanejo',
+        entrada: 'Obtén tu primera certificación PADI o avanza a la siguiente.',
+        detalle:
+          'El curso Open Water Diver combina teoría, ejercicios en aguas tranquilas e inmersiones en el mar. Al terminar puedes bucear con un compañero certificado. Si ya tienes esa certificación, puedes seguir con Advanced Open Water.',
+      },
+      ballenas: {
+        titulo: 'Avistamiento de ballenas en Zihuatanejo',
+        entrada: 'Cada invierno, las jorobadas llegan a la costa de Guerrero. Sal en lancha a buscarlas.',
+        detalle:
+          'Las jorobadas viajan al Pacífico mexicano para reproducirse y tener a sus crías. Se buscan desde la lancha, así que no necesitas saber bucear.',
+      },
+      safari: {
+        titulo: 'Safari marino en Bahía Magdalena',
+        entrada: 'Sal a mar abierto en busca de delfines, lobos marinos y ballenas.',
+        detalle:
+          'El safari sigue la corrida de la sardina: los cardúmenes atraen a los animales que se alimentan de ellos. Son animales libres, así que cada salida es distinta.',
+      },
+      apnea: {
+        titulo: 'Apnea: bucea con una sola respiración',
+        entrada: 'Baja sin tanque, a tu ritmo, y sube a respirar cuando lo necesites.',
+        detalle:
+          'La apnea, o freediving, es bucear conteniendo la respiración. Nunca se practica a solas: un compañero te cuida desde la superficie.',
       },
     },
   },

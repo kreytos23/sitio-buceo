@@ -14,7 +14,7 @@ export const en: Textos = {
     whatsapp: 'Book on WhatsApp',
     video: 'Watch the video',
     preguntar: 'Ask on WhatsApp',
-    verCursos: 'See the courses',
+    mas: 'More information',
     precioEjemplo: 'Sample price',
     fuente: 'Source',
     profundimetro: 'Depth and sections',
@@ -97,6 +97,49 @@ export const en: Textos = {
           'Dive without a tank, on a single breath. In Magdalena Bay, the sea lions tend to pose for the camera.',
         mensaje:
           "Hi David, I saw your website and I'm interested in freediving. What dates and prices do you have?",
+      },
+    },
+  },
+  /** La página propia de cada actividad. */
+  actividad: {
+    volver: 'All activities',
+    detalles: 'Before you book',
+    otras: 'Other activities',
+    temporada: 'Season: {rango}',
+    pendientes: 'meeting point, duration and what is included',
+    menu: { detalles: 'Before you book', otras: 'Other activities' },
+    lista: {
+      'sin-certificacion': {
+        titulo: 'Discover Scuba Diving in Zihuatanejo',
+        entrada:
+          'Take your first breaths underwater with an instructor by your side. No certification or experience needed.',
+        detalle:
+          'First you answer a health questionnaire. Then you learn to use the equipment and practice in calm water before going down in the ocean with the instructor. It is not a certification: if you enjoy it, the next step is the Open Water Diver course.',
+      },
+      cursos: {
+        titulo: 'PADI scuba courses in Zihuatanejo',
+        entrada: 'Get your first PADI certification or move on to the next one.',
+        detalle:
+          'The Open Water Diver course combines theory, exercises in calm water and ocean dives. Once you finish, you can dive with a certified buddy. If you already have that certification, you can continue with Advanced Open Water.',
+      },
+      ballenas: {
+        titulo: 'Whale watching in Zihuatanejo',
+        entrada:
+          'Every winter, humpback whales arrive off the coast of Guerrero. Head out by boat to look for them.',
+        detalle:
+          'Humpbacks travel to the Mexican Pacific to breed and have their calves. The search is done from the boat, so you do not need to know how to dive.',
+      },
+      safari: {
+        titulo: 'Ocean safari in Magdalena Bay',
+        entrada: 'Head out to open water in search of dolphins, sea lions and whales.',
+        detalle:
+          'The safari follows the sardine run: the schools attract the animals that feed on them. They are wild animals, so every trip is different.',
+      },
+      apnea: {
+        titulo: 'Freediving: dive on a single breath',
+        entrada: 'Go down without a tank, at your own pace, and come up to breathe whenever you need to.',
+        detalle:
+          'Freediving means diving while holding your breath. It is never done alone: a buddy watches over you from the surface.',
       },
     },
   },

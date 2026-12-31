@@ -2,9 +2,10 @@ import type { Estado } from '@/dominio/temporadas';
 import { cursos } from './cursos';
 import { dato, type Dato } from './dato';
 import type { fotos } from './fotos';
+import type { Pregunta } from './preguntas';
 import type { Textos } from './textos';
 
-type Experiencia = {
+export type Experiencia = {
   id: keyof Textos['experiencias']['lista'];
   estado: Estado;
   /** Provisional: varias se tomaron en otra salida, y su texto lo dice. */
@@ -12,7 +13,16 @@ type Experiencia = {
   lugar: Dato<keyof Textos['experiencias']['lugares']>;
   /** En pesos. Los cursos no llevan: cada uno tiene el suyo en su sección. */
   precio?: Dato<number>;
+  /** La temporada que la abre, de `temporadas`. */
+  temporada?: string;
+  /** Límites de PADI de quien baja sin certificación. */
+  inmersion?: { edad: number; metros: number };
+  /** Las preguntas frecuentes que le tocan, para su página. */
+  preguntas: Pregunta['id'][];
 };
+
+/** Lo que va después del idioma en la dirección de su página. */
+export const rutaActividad = (id: Experiencia['id']) => `/actividades/${id}`;
 
 /** La misma inmersión abre la lista de cursos: su precio se escribe una sola vez. */
 const bautizo = cursos.find((c) => c.id === 'bautizo')!;
@@ -25,14 +35,24 @@ export const experiencias: Experiencia[] = [
     foto: 'buceo',
     lugar: dato('zihuatanejo', 'confirmado'),
     precio: dato(bautizo.precio, bautizo.estado),
+    inmersion: { edad: bautizo.edad, metros: bautizo.metros },
+    preguntas: ['empezar', 'salud', 'avion'],
   },
-  { id: 'cursos', estado: 'confirmado', foto: 'nocturno', lugar: dato('zihuatanejo', 'confirmado') },
+  {
+    id: 'cursos',
+    estado: 'confirmado',
+    foto: 'nocturno',
+    lugar: dato('zihuatanejo', 'confirmado'),
+    preguntas: ['nadar', 'salud', 'avion'],
+  },
   {
     id: 'ballenas',
     estado: 'confirmado',
     foto: 'portada',
     lugar: dato('zihuatanejo', 'confirmado'),
     precio: dato(1500, 'ejemplo'),
+    temporada: 'ballenas-zihuatanejo',
+    preguntas: ['ballenas'],
   },
   {
     id: 'safari',
@@ -40,6 +60,7 @@ export const experiencias: Experiencia[] = [
     foto: 'safari',
     lugar: dato('bahia-magdalena', 'confirmado'),
     precio: dato(4500, 'ejemplo'),
+    preguntas: ['ballenas'],
   },
   {
     id: 'apnea',
@@ -47,5 +68,6 @@ export const experiencias: Experiencia[] = [
     foto: 'apnea',
     lugar: dato('bahia-magdalena', 'pendiente'),
     precio: dato(1200, 'ejemplo'),
+    preguntas: [],
   },
 ];

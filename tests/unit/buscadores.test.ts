@@ -36,7 +36,7 @@ it('sin publicar no se anuncia el mapa del sitio ni se enumera nada', () => {
   expect(sitemap()).toEqual([]);
 });
 
-it('publicado, se anuncia y enumera la portada y el aviso en los dos idiomas', () => {
+it('publicado, se anuncia y enumera la portada, el aviso y cada actividad en los dos idiomas', () => {
   vi.stubEnv('SITIO_PUBLICO', 'si');
   vi.stubEnv('VERCEL_PROJECT_PRODUCTION_URL', 'ejemplo.vercel.app');
   expect(robots()).toEqual({
@@ -44,7 +44,15 @@ it('publicado, se anuncia y enumera la portada y el aviso en los dos idiomas', (
     sitemap: 'https://ejemplo.vercel.app/sitemap.xml',
   });
   expect(sitemap().map((p) => p.url)).toEqual(
-    ['/es', '/en', '/es/privacidad', '/en/privacidad'].map((ruta) => `https://ejemplo.vercel.app${ruta}`),
+    [
+      '',
+      '/privacidad',
+      '/actividades/sin-certificacion',
+      '/actividades/cursos',
+      '/actividades/ballenas',
+      '/actividades/safari',
+      '/actividades/apnea',
+    ].flatMap((ruta) => [`https://ejemplo.vercel.app/es${ruta}`, `https://ejemplo.vercel.app/en${ruta}`]),
   );
   expect(sitemap()[3]!.alternates).toEqual({
     languages: {

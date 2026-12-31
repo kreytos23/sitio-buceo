@@ -1,9 +1,15 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { ESTRATOS, SECCIONES, type Seccion } from './estratos';
 
-type Props = { id: Seccion; className?: string; children: ReactNode };
+type Props = {
+  id: Seccion;
+  /** El `id` en la página, si no es el de la sección: presta solo la profundidad. */
+  ancla?: string;
+  className?: string;
+  children: ReactNode;
+};
 
-export function Estrato({ id, className = '', children }: Props) {
+export function Estrato({ id, ancla = id, className = '', children }: Props) {
   const e = ESTRATOS[SECCIONES[id]];
   const variables = {
     '--inicio': e.inicio,
@@ -14,7 +20,7 @@ export function Estrato({ id, className = '', children }: Props) {
     '--ancho-titulo': `${e.ancho}%`,
   } as CSSProperties;
   return (
-    <section id={id} className={`estrato ${className}`} style={variables}>
+    <section id={ancla} className={`estrato ${className}`} style={variables}>
       {children}
     </section>
   );

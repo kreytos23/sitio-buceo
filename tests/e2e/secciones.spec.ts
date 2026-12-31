@@ -462,13 +462,6 @@ test('a media transición no hay nada que leer: los tramos van vacíos', async (
   for (const tramo of await tramos.all()) await expect(tramo).toBeEmpty();
 });
 
-test('la actividad de cursos lleva a la lista de cursos', async ({ page }) => {
-  await page.goto('/es');
-  await page.locator('#experiencias').getByRole('link', { name: 'Ver los cursos', exact: true }).click();
-  await expect(page).toHaveURL(/#cursos$/);
-  await expect(page.getByRole('heading', { name: 'Aprende a bucear en Zihuatanejo' })).toBeInViewport();
-});
-
 for (const ancho of [320, 768]) {
   test(`con la letra al doble ningún nombre de actividad se sale de su columna (${ancho} px)`, async ({
     page,

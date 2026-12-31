@@ -1,7 +1,12 @@
+import { experiencias, rutaActividad } from '@/contenido/experiencias';
 import type { Idioma } from './idioma';
 
 /** Las páginas que existen en cada idioma: lo que va después de él. */
-export const PAGINAS: readonly string[] = ['', '/privacidad'];
+export const PAGINAS: readonly string[] = [
+  '',
+  '/privacidad',
+  ...experiencias.map((e) => rutaActividad(e.id)),
+];
 
 /** La dirección pública: la de producción en Vercel o, en local, el puerto en uso. */
 export const urlBase = (): string => {

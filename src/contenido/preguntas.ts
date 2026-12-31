@@ -1,7 +1,7 @@
 import type { Textos } from './textos';
 
 /** Solo lo confirmado tiene respuesta escrita; lo pendiente, apenas el tema. */
-type Pregunta =
+export type Pregunta =
   | { id: keyof Textos['preguntas']['lista']; estado: 'confirmado'; fuente?: string }
   | { id: keyof Textos['preguntas']['pendientes']; estado: 'pendiente' };
 
