@@ -70,7 +70,8 @@ export const SECCIONES = {
   cursos: 25,
   seguridad: 30,
   resenas: 40,
-  // El ascenso final: la única vez que la luz regresa, primero a 5 m y luego a la superficie.
+  // El ascenso final: la única vez que la luz regresa, por etapas hasta la superficie.
+  noticias: 12,
   preguntas: 5,
   contacto: 0,
 } as const satisfies Record<string, keyof typeof ESTRATOS>;

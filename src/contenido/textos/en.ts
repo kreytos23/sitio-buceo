@@ -28,6 +28,7 @@ export const en: Textos = {
     cursos: 'PADI courses',
     seguridad: 'David and safety',
     resenas: 'Reviews',
+    noticias: 'News',
     preguntas: 'Questions',
     contacto: 'Contact',
   },
@@ -265,6 +266,35 @@ export const en: Textos = {
       'open-water': 'Open Water certification',
       sardina: 'Sardine run',
       avanzados: 'Advanced and Rescue courses',
+    },
+  },
+  noticias: {
+    titulo: 'News from the ocean',
+    descripcion:
+      'Seasons, sightings and trips in Zihuatanejo and Baja California Sur, with the source of each story.',
+    todas: 'See all the news',
+    lista: {
+      'temporada-ballenas': {
+        titulo: 'Whale season opens in Guerrero',
+        resumen: 'It runs from December 15, 2026 to March 20, 2027 and includes Ixtapa and Zihuatanejo.',
+        texto:
+          "Semarnat, Mexico's environment ministry, set the dates for whale watching in Guerrero: December 15, 2026 to March 20, 2027. The notice includes Ixtapa-Zihuatanejo, Barra de Potosí, Playa La Majahua and La Barrita. Trips must have a permit and follow the federal rules that protect whales.",
+        fuente: 'Diario Oficial de la Federación (in Spanish)',
+      },
+      'delfines-sardina': {
+        titulo: 'Dolphins on the hunt in Magdalena Bay',
+        resumen: 'David posted a video of a group of dolphins chasing a school of fish.',
+        texto:
+          'On December 7, David posted a video of a group of dolphins chasing a school of fish in Magdalena Bay. The sardine run draws dolphins, sea lions and other animals that feed on the schools.',
+        fuente: "David's Instagram",
+      },
+      'primeras-jorobadas': {
+        titulo: 'The first humpbacks arrive in Zihuatanejo',
+        resumen: 'Boaters and tour operators reported them from November.',
+        texto:
+          'The first humpback whales of the season arrived in Zihuatanejo in November, according to boaters and tour operators. The association Ballenas de Guerrero said they had come from California.',
+        fuente: 'Periódico Correo (in Spanish)',
+      },
     },
   },
   contacto: {

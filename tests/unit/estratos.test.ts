@@ -38,10 +38,10 @@ describe.each(Object.entries(ESTRATOS))('a %s m', (_, e) => {
   });
 });
 
-it('la página solo sube al final: preguntas a 5 m y contacto en la superficie', () => {
+it('la página solo sube al final: noticias a 12 m, preguntas a 5 m y contacto en la superficie', () => {
   const metros: number[] = Object.values(SECCIONES);
   const fondo = metros.indexOf(Math.max(...metros));
   const descenso = metros.slice(0, fondo + 1);
   expect(descenso).toEqual(descenso.toSorted((a, b) => a - b));
-  expect(metros.slice(fondo + 1)).toEqual([5, 0]);
+  expect(metros.slice(fondo + 1)).toEqual([12, 5, 0]);
 });

@@ -15,6 +15,7 @@ import { Experiencias } from '@/secciones/Experiencias';
 import { Galeria } from '@/secciones/Galeria';
 import { SECCIONES, type Seccion } from '@/secciones/estratos';
 import { LineaDeAgua, Portada } from '@/secciones/Portada';
+import { Noticias } from '@/secciones/Noticias';
 import { Preguntas } from '@/secciones/Preguntas';
 import { Resenas } from '@/secciones/Resenas';
 import { Seguridad } from '@/secciones/Seguridad';
@@ -57,7 +58,9 @@ export default async function Pagina({ params }: { params: Promise<{ idioma: str
         <Seguridad t={t} />
         <Tramo desde="seguridad" hasta="resenas" />
         <Resenas t={t} />
-        <Tramo desde="resenas" hasta="preguntas" />
+        <Tramo desde="resenas" hasta="noticias" />
+        <Noticias t={t} idioma={idioma} />
+        <Tramo desde="noticias" hasta="preguntas" />
         <Preguntas t={t} />
         <Tramo desde="preguntas" hasta="contacto" />
         <Contacto t={t} idioma={idioma} />

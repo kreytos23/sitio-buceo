@@ -28,6 +28,7 @@ export const es = {
     cursos: 'Cursos PADI',
     seguridad: 'David y seguridad',
     resenas: 'Reseñas',
+    noticias: 'Noticias',
     preguntas: 'Preguntas',
     contacto: 'Contacto',
   },
@@ -265,6 +266,35 @@ export const es = {
       'open-water': 'Certificación Open Water',
       sardina: 'Corrida de la sardina',
       avanzados: 'Cursos Advanced y Rescue',
+    },
+  },
+  noticias: {
+    titulo: 'Noticias del mar',
+    descripcion:
+      'Temporadas, avistamientos y salidas en Zihuatanejo y Baja California Sur, con la fuente de cada nota.',
+    todas: 'Ver todas las noticias',
+    lista: {
+      'temporada-ballenas': {
+        titulo: 'Abre la temporada de ballenas en Guerrero',
+        resumen: 'Va del 15 de diciembre de 2026 al 20 de marzo de 2027 e incluye Ixtapa y Zihuatanejo.',
+        texto:
+          'Semarnat fijó las fechas para observar ballenas en Guerrero: del 15 de diciembre de 2026 al 20 de marzo de 2027. El aviso incluye Ixtapa-Zihuatanejo, Barra de Potosí, Playa La Majahua y La Barrita. Las salidas deben contar con permiso y seguir la norma federal que protege a las ballenas.',
+        fuente: 'Diario Oficial de la Federación',
+      },
+      'delfines-sardina': {
+        titulo: 'Delfines de cacería en Bahía Magdalena',
+        resumen: 'David publicó el video de un grupo de delfines que persigue un cardumen.',
+        texto:
+          'El 7 de diciembre, David publicó el video de un grupo de delfines que persigue un cardumen en Bahía Magdalena. La corrida de la sardina atrae a delfines, lobos marinos y otros animales que se alimentan de los cardúmenes.',
+        fuente: 'Instagram de David',
+      },
+      'primeras-jorobadas': {
+        titulo: 'Llegan las primeras jorobadas a Zihuatanejo',
+        resumen: 'Navegantes y prestadores de servicios turísticos las reportaron desde noviembre.',
+        texto:
+          'Las primeras ballenas jorobadas de la temporada llegaron a Zihuatanejo en noviembre, según navegantes y prestadores de servicios turísticos. La asociación Ballenas de Guerrero informó que venían de California.',
+        fuente: 'Periódico Correo',
+      },
     },
   },
   contacto: {
