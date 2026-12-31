@@ -41,3 +41,18 @@ for (const ruta of PAGINAS)
       // Delgada, pero nunca tanto que un texto chico no se lea sobre lo hondo.
       expect(vistas.filter((v) => v.px < 18 && v.peso < 400)).toEqual([]);
     });
+
+// La misma letra mide un poco más en Linux que en Windows: lo que cabe justo en un equipo se sale en otro.
+for (const ancho of [320, 768])
+  test(`con la letra al doble queda margen para otro sistema (${ancho} px)`, async ({ page }) => {
+    await page.setViewportSize({ width: ancho, height: 800 });
+    for (const ruta of PAGINAS) {
+      await page.goto(ruta);
+      await page.addStyleTag({
+        content: 'html { font-size: 32px } body * { letter-spacing: 0.5px !important }',
+      });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), ruta).toBeLessThanOrEqual(
+        ancho,
+      );
+    }
+  });
