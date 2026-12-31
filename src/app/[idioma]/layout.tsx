@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Archivo } from 'next/font/google';
+import { Cormorant_Garamond, Mulish } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { textos } from '@/contenido/textos';
@@ -8,8 +8,8 @@ import { esPublico } from '@/dominio/lanzamiento';
 import { urlBase } from '@/dominio/sitio';
 import '../globals.css';
 
-// El ancho variable es parte del concepto: los títulos se comprimen con la presión.
-const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--fuente-archivo' });
+const cormorant = Cormorant_Garamond({ subsets: ['latin'], variable: '--fuente-cormorant' });
+const mulish = Mulish({ subsets: ['latin'], variable: '--fuente-mulish' });
 
 type Props = { params: Promise<{ idioma: string }> };
 
@@ -32,7 +32,7 @@ export default async function Documento({ children, params }: Props & { children
   const { idioma } = await params;
   if (!esIdioma(idioma)) notFound();
   return (
-    <html lang={idioma} className={archivo.variable}>
+    <html lang={idioma} className={`${cormorant.variable} ${mulish.variable}`}>
       <body>
         <a className="saltar" href="#contenido">
           {textos[idioma].comun.saltar}
