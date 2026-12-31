@@ -19,6 +19,7 @@ import { Precio, Preguntar } from './Contratar';
 import { Estrato } from './Estrato';
 import { Pie } from './Pie';
 import { Reproductor } from './Reproductor';
+import { textosVideo } from './textosVideo';
 
 type Props = { experiencia: Experiencia; t: Textos; idioma: Idioma };
 
@@ -38,6 +39,7 @@ export function Entrada({ experiencia, t, idioma }: Props) {
   const { titulo, entrada } = t.actividad.lista[id];
   const foto = fotos[idFoto];
   const g = t.galeria;
+  const video = videos.find((v) => v.id === idFoto)!;
   return (
     <Estrato id="experiencias" ancla="actividad" className="actividad">
       <Orilla />
@@ -61,13 +63,8 @@ export function Entrada({ experiencia, t, idioma }: Props) {
         </div>
         <div className="actividad-video">
           {/* Antes del botón: se lee antes de pulsar. */}
-          <p className="privacidad">{g.aviso}</p>
-          <Reproductor
-            reel={videos.find((v) => v.id === idFoto)!.reel}
-            pie={g.pies[idFoto]}
-            origen={foto.origen}
-            textos={{ reproducir: g.reproducir, cargando: g.cargando, lento: g.lento, abrir: g.abrir }}
-          >
+          {'reel' in video && <p className="privacidad">{g.aviso}</p>}
+          <Reproductor fuente={video} pie={g.pies[idFoto]} textos={textosVideo(t)}>
             <Image
               src={foto.src}
               width={foto.ancho}

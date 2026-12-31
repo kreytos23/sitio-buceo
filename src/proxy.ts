@@ -22,5 +22,5 @@ export function proxy(peticion: NextRequest) {
 
 // Todo menos lo interno de Next y los archivos de `public/` y `app/`. Uno nuevo se añade aquí (hay prueba).
 export const config = {
-  matcher: ['/((?!_next/|fotos/|og\\.jpg|icon\\.svg|robots\\.txt|sitemap\\.xml).*)'],
+  matcher: ['/((?!_next/|fotos/|videos/|og\\.jpg|icon\\.svg|robots\\.txt|sitemap\\.xml).*)'],
 };

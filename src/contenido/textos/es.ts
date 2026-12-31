@@ -25,8 +25,10 @@ export const es = {
     experiencias: 'Actividades',
     galeria: 'Videos',
     destinos: 'Destinos',
+    david: 'David',
     cursos: 'Cursos PADI',
-    seguridad: 'David y seguridad',
+    seguridad: 'Seguridad',
+    club: 'Club de buzos',
     resenas: 'Reseñas',
     noticias: 'Noticias',
     preguntas: 'Preguntas',
@@ -225,13 +227,75 @@ export const es = {
       },
       limite: { titulo: 'Siempre, un límite', texto: 'Tu certificación marca hasta dónde puedes bajar.' },
     },
-    instagram: 'Conoce a David en Instagram',
     pendientes: {
       instructor: 'número de instructor',
       seguro: 'seguro',
       auxilios: 'primeros auxilios y oxígeno a bordo',
       grupos: 'tamaño de los grupos',
     },
+  },
+  david: {
+    titulo: 'Conoce a David Hernández',
+    foto: 'David Hernández con su equipo de buceo en una lancha',
+    // Relleno: David escribirá su presentación y su historia.
+    presentacion:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+    relleno: 'Texto de ejemplo: David escribirá su historia.',
+    credenciales: {
+      instructor: { titulo: 'Instructor PADI', texto: 'Imparte los cursos de certificación en Zihuatanejo.' },
+      apnea: { titulo: 'Freediver', texto: 'Practica el buceo en apnea, sin tanque.' },
+      turismo: {
+        titulo: 'Licencia de turismo',
+        texto: 'Acreditación conforme a la norma oficial mexicana (NOM).',
+      },
+      lugares: {
+        titulo: 'Zihuatanejo y Bahía Magdalena',
+        texto: 'Los dos lugares donde puedes salir con él.',
+      },
+    },
+    pendientes: {
+      instructor: 'Número por confirmar',
+      apnea: 'Certificación por confirmar',
+      turismo: 'Número por confirmar',
+    },
+    historia: {
+      inicios: {
+        titulo: 'Sus primeras inmersiones',
+        texto:
+          'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
+      },
+      instructor: {
+        titulo: 'El camino a instructor',
+        texto:
+          'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
+      },
+      hoy: {
+        titulo: 'Su trabajo hoy',
+        texto:
+          'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+      },
+    },
+  },
+  club: {
+    titulo: 'Club de buzos en Zihuatanejo',
+    texto:
+      'Si te certificaste con David, sigue en contacto con él y con otros buzos, y entérate de lo que viene.',
+    unirse: 'Únete al club',
+    mensaje: 'Hola David, me certifiqué contigo y quiero unirme al club de buzos. ¿Cómo entro?',
+    sinCertificar: '¿Todavía no te certificas?',
+    verCursos: 'Conoce los cursos',
+    puntos: {
+      expediciones: {
+        titulo: 'Próximas expediciones',
+        texto: 'Recibe las fechas y los destinos de cada salida en grupo.',
+      },
+      cursos: { titulo: 'Nuevos cursos', texto: 'Entérate de cuándo abre el curso que sigue al tuyo.' },
+      convivencia: {
+        titulo: 'Fuera del agua',
+        texto: 'Convive con otros buzos en actividades que no son de buceo.',
+      },
+    },
+    pendientes: 'nombre del club, cómo inscribirse y calendario de actividades',
   },
   galeria: {
     titulo: 'Así se ve bajo el agua',
@@ -246,6 +310,7 @@ export const es = {
     lento: 'El video está tardando. Puedes verlo en Instagram.',
     abrir: 'Abrir en Instagram',
     aviso: 'Al reproducir un video, Instagram recibe datos de tu visita.',
+    destacado: { pie: 'Video de David Hernández', pendiente: 'Aquí va el video principal de David' },
     pies: {
       portada: 'Ballena jorobada, Baja California Sur',
       safari: 'Delfines de cacería, Bahía Magdalena',

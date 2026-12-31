@@ -6,8 +6,10 @@ import { esIdioma } from '@/dominio/idioma';
 import { elegirCampana, hoyEnMexico } from '@/dominio/temporadas';
 import { enlaceWhatsApp } from '@/dominio/whatsapp';
 import { Profundimetro } from '@/movimiento/Profundimetro';
+import { Club } from '@/secciones/Club';
 import { Contacto } from '@/secciones/Contacto';
 import { Cursos } from '@/secciones/Cursos';
+import { David } from '@/secciones/David';
 import { Destinos } from '@/secciones/Destinos';
 import { Encabezado } from '@/secciones/Encabezado';
 import { Tramo } from '@/secciones/Estrato';
@@ -52,11 +54,15 @@ export default async function Pagina({ params }: { params: Promise<{ idioma: str
         <Galeria t={t} />
         <Tramo desde="galeria" hasta="destinos" />
         <Destinos t={t} idioma={idioma} hoy={hoy} />
-        <Tramo desde="destinos" hasta="cursos" />
+        <Tramo desde="destinos" hasta="david" />
+        <David t={t} />
+        <Tramo desde="david" hasta="cursos" />
         <Cursos t={t} idioma={idioma} />
         <Tramo desde="cursos" hasta="seguridad" />
         <Seguridad t={t} />
-        <Tramo desde="seguridad" hasta="resenas" />
+        <Tramo desde="seguridad" hasta="club" />
+        <Club t={t} />
+        <Tramo desde="club" hasta="resenas" />
         <Resenas t={t} />
         <Tramo desde="resenas" hasta="noticias" />
         <Noticias t={t} idioma={idioma} />

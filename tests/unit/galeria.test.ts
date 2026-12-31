@@ -11,8 +11,8 @@ describe('videos de la galería', () => {
   });
 
   it('cada reel es el de la publicación de donde salió su foto', () => {
-    for (const { id, reel } of videos)
-      expect(fotos[id].origen).toBe(`https://www.instagram.com/reel/${reel}/`);
+    for (const v of videos)
+      if ('reel' in v) expect(fotos[v.id].origen).toBe(`https://www.instagram.com/reel/${v.reel}/`);
   });
 
   it.each(['es', 'en'] as const)('"%s" tiene un pie por video', (idioma) => {

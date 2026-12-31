@@ -256,7 +256,6 @@ for (const [idioma, caso] of [
       pasos: ['Primero, tu salud', 'Después, aguas tranquilas', 'Siempre, un límite'],
       pendientes:
         'Por confirmar: número de instructor, seguro, primeros auxilios y oxígeno a bordo, tamaño de los grupos.',
-      instagram: 'Conoce a David en Instagram',
     },
   ],
   [
@@ -265,7 +264,6 @@ for (const [idioma, caso] of [
       titulo: 'Dive with a PADI instructor',
       pasos: ['Your health comes first', 'Then, calm water', 'Always, a limit'],
       pendientes: 'To be confirmed: instructor number, insurance, first aid and oxygen on board, group size.',
-      instagram: 'Meet David on Instagram',
     },
   ],
 ] as const) {
@@ -275,10 +273,6 @@ for (const [idioma, caso] of [
     await expect(seccion.getByRole('heading', { level: 2 })).toHaveText(caso.titulo);
     await expect(seccion.getByRole('listitem').getByRole('heading')).toHaveText([...caso.pasos]);
     await expect(seccion.getByText(caso.pendientes, { exact: true })).toBeVisible();
-    await expect(seccion.getByRole('link', { name: caso.instagram })).toHaveAttribute(
-      'href',
-      marca.instagram.valor,
-    );
   });
 }
 
@@ -387,8 +381,10 @@ test('la lectura baja sección por sección y sube en el ascenso hasta la superf
   for (const [id, metros, nombre] of [
     ['galeria', '12 m', 'Videos'],
     ['destinos', '18 m', 'Destinos'],
+    ['david', '21 m', 'David'],
     ['cursos', '25 m', 'Cursos PADI'],
-    ['seguridad', '30 m', 'David y seguridad'],
+    ['seguridad', '30 m', 'Seguridad'],
+    ['club', '35 m', 'Club de buzos'],
     ['resenas', '40 m', 'Reseñas'],
     ['noticias', '12 m', 'Noticias'],
     ['preguntas', '5 m', 'Preguntas'],
@@ -408,7 +404,7 @@ test('los tres tramos del ascenso miden el doble: la luz regresa despacio', asyn
   const altos = await page
     .locator('.tramo')
     .evaluateAll((tramos) => tramos.map((t) => t.getBoundingClientRect().height));
-  expect(altos).toHaveLength(8);
+  expect(altos).toHaveLength(10);
   for (const alto of altos.slice(-3)) expect(alto / altos[0]!).toBeCloseTo(2, 2);
   for (const alto of altos.slice(0, -3)) expect(alto).toBe(altos[0]);
 });
@@ -459,7 +455,7 @@ for (const ancho of [320, 375, 768, 1280]) {
 test('a media transición no hay nada que leer: los tramos van vacíos', async ({ page }) => {
   await page.goto('/es');
   const tramos = page.locator('.tramo');
-  await expect(tramos).toHaveCount(8);
+  await expect(tramos).toHaveCount(10);
   for (const tramo of await tramos.all()) await expect(tramo).toBeEmpty();
 });
 
