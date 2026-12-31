@@ -390,6 +390,7 @@ test('la lectura baja sección por sección y sube en el ascenso hasta la superf
     ['cursos', '25 m', 'Cursos PADI'],
     ['seguridad', '30 m', 'David y seguridad'],
     ['resenas', '40 m', 'Reseñas'],
+    ['noticias', '12 m', 'Noticias'],
     ['preguntas', '5 m', 'Preguntas'],
     ['contacto', '0 m', 'Contacto'],
   ] as const) {
@@ -402,14 +403,14 @@ test('la lectura baja sección por sección y sube en el ascenso hasta la superf
   }
 });
 
-test('los dos tramos del ascenso miden el doble: la luz regresa despacio', async ({ page }) => {
+test('los tres tramos del ascenso miden el doble: la luz regresa despacio', async ({ page }) => {
   await page.goto('/es');
   const altos = await page
     .locator('.tramo')
     .evaluateAll((tramos) => tramos.map((t) => t.getBoundingClientRect().height));
-  expect(altos).toHaveLength(7);
-  for (const alto of altos.slice(-2)) expect(alto / altos[0]!).toBeCloseTo(2, 2);
-  for (const alto of altos.slice(0, -2)) expect(alto).toBe(altos[0]);
+  expect(altos).toHaveLength(8);
+  for (const alto of altos.slice(-3)) expect(alto / altos[0]!).toBeCloseTo(2, 2);
+  for (const alto of altos.slice(0, -3)) expect(alto).toBe(altos[0]);
 });
 
 for (const ancho of [320, 375, 768, 1280]) {
@@ -458,7 +459,7 @@ for (const ancho of [320, 375, 768, 1280]) {
 test('a media transición no hay nada que leer: los tramos van vacíos', async ({ page }) => {
   await page.goto('/es');
   const tramos = page.locator('.tramo');
-  await expect(tramos).toHaveCount(7);
+  await expect(tramos).toHaveCount(8);
   for (const tramo of await tramos.all()) await expect(tramo).toBeEmpty();
 });
 

@@ -25,6 +25,13 @@ type Props = { experiencia: Experiencia; t: Textos; idioma: Idioma };
 export const nombreLugar = ({ lugar }: Experiencia, { experiencias: e }: Textos) =>
   lugar.estado === 'confirmado' ? e.lugares[lugar.valor] : e.lugarPorConfirmar;
 
+/** La onda bajo el encabezado de las páginas interiores. */
+export const Orilla = () => (
+  <svg className="orilla" viewBox="0 0 800 60" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 0H800V30C750 52 650 52 600 30S450 8 400 30S250 52 200 30S50 8 0 30Z" />
+  </svg>
+);
+
 /** Lo primero que se ve: qué es, cómo preguntar y el video de David. */
 export function Entrada({ experiencia, t, idioma }: Props) {
   const { id, foto: idFoto } = experiencia;
@@ -33,9 +40,7 @@ export function Entrada({ experiencia, t, idioma }: Props) {
   const g = t.galeria;
   return (
     <Estrato id="experiencias" ancla="actividad" className="actividad">
-      <svg className="orilla" viewBox="0 0 800 60" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 0H800V30C750 52 650 52 600 30S450 8 400 30S250 52 200 30S50 8 0 30Z" />
-      </svg>
+      <Orilla />
       <div className="contenedor actividad-rejilla">
         <div>
           <a className="enlace con-icono" href={`/${idioma}#experiencias`}>

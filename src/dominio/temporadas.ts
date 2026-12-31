@@ -48,3 +48,11 @@ export function formatearRango(inicio: string, fin: string, idioma: Idioma): str
   const union = idioma === 'es' ? 'al' : 'to';
   return `${formato.format(new Date(inicio))} ${union} ${formato.format(new Date(fin))}`;
 }
+
+/** «15 de diciembre de 2026». */
+export function formatearFecha(fecha: string, idioma: Idioma): string {
+  return new Intl.DateTimeFormat(idioma === 'es' ? 'es-MX' : 'en-US', {
+    timeZone: 'UTC',
+    dateStyle: 'long',
+  }).format(new Date(fecha));
+}

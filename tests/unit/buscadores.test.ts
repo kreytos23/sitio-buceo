@@ -47,6 +47,7 @@ it('publicado, se anuncia y enumera la portada, el aviso y cada actividad en los
     [
       '',
       '/privacidad',
+      '/noticias',
       '/actividades/sin-certificacion',
       '/actividades/cursos',
       '/actividades/ballenas',

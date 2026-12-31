@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { elegirCampana, formatearRango, hoyEnMexico, type Temporada } from '@/dominio/temporadas';
+import {
+  elegirCampana,
+  formatearFecha,
+  formatearRango,
+  hoyEnMexico,
+  type Temporada,
+} from '@/dominio/temporadas';
 
 const temporada = (cambios: Partial<Temporada>): Temporada => ({
   id: 'ballenas',
@@ -64,4 +70,9 @@ describe('formatearRango', () => {
     expect(formatearRango('2026-12-15', '2027-03-20', 'es')).toBe('15 de diciembre al 20 de marzo');
     expect(formatearRango('2026-12-15', '2027-03-20', 'en')).toBe('December 15 to March 20');
   });
+});
+
+it('formatearFecha escribe el día que es, sin correrlo por la zona horaria', () => {
+  expect(formatearFecha('2026-12-01', 'es')).toBe('1 de diciembre de 2026');
+  expect(formatearFecha('2026-12-01', 'en')).toBe('December 1, 2026');
 });
