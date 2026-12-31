@@ -5,7 +5,8 @@ import { textos } from '@/contenido/textos';
 import { erroresDeLanzamiento } from '@/dominio/lanzamiento';
 import { SECCIONES } from '@/secciones/estratos';
 
-const { cursos, destinos, experiencias, fotos, marca, preguntas, resenas, seguridad, temporadas } = contenido;
+const { cursos, destinos, experiencias, fotos, marca, masCursos, preguntas, resenas, seguridad, temporadas } =
+  contenido;
 const ids = (lista: readonly { id: string }[]) => lista.map((x) => x.id).sort();
 
 function hojas(valor: unknown, ruta = ''): [string, unknown][] {
@@ -33,8 +34,16 @@ describe('textos', () => {
 
   it.each(['es', 'en'] as const)('"%s" cubre cada curso, pregunta y pendiente', (idioma) => {
     const t = textos[idioma];
-    expect(Object.keys(t.cursos.lista).sort()).toEqual(ids(cursos));
-    expect(Object.keys(t.seguridad.pendientes).sort()).toEqual(ids(seguridad));
+    expect(Object.keys(t.cursos.lista).sort()).toEqual(
+      ids([...cursos, ...masCursos.flatMap((g) => g.cursos)]),
+    );
+    expect(Object.keys(t.cursos.grupos).sort()).toEqual(ids(masCursos));
+    expect(Object.keys(t.seguridad.garantias).sort()).toEqual(
+      ids(seguridad.filter((s) => s.estado === 'confirmado')),
+    );
+    expect(Object.keys(t.seguridad.pendientes).sort()).toEqual(
+      ids(seguridad.filter((s) => s.estado === 'pendiente')),
+    );
     expect([...Object.keys(t.preguntas.lista), ...Object.keys(t.preguntas.pendientes)].sort()).toEqual(
       ids(preguntas),
     );
@@ -89,14 +98,14 @@ it('el candado revisa el contenido real', () => {
   expect(erroresDeLanzamiento(sinNombre, {})).toContain('marca.negocio (pendiente)');
 });
 
-it('el candado detecta precios, cursos, reseñas, seguridad, preguntas y privacidad sin confirmar', () => {
+it('el candado detecta puntos de encuentro, cursos, reseñas, seguridad, preguntas y privacidad sin confirmar', () => {
   // Todo marcado como pendiente: la prueba sigue valiendo cuando David confirme cada dato.
   const nadaConfirmado: unknown = JSON.parse(JSON.stringify({ ...contenido }), (clave, valor: unknown) =>
     clave === 'estado' ? 'pendiente' : valor,
   );
   expect(erroresDeLanzamiento(nadaConfirmado, {})).toEqual(
     expect.arrayContaining([
-      'experiencias.safari.precio (pendiente)',
+      'experiencias.safari.encuentro (pendiente)',
       'cursos.bautizo (pendiente)',
       'resenas (pendiente)',
       'seguridad.seguro (pendiente)',

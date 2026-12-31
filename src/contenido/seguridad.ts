@@ -1,10 +1,15 @@
 import type { Estado } from '@/dominio/temporadas';
 import type { Textos } from './textos';
 
-/** Lo que alguien querría saber antes de bajar y David todavía no ha dicho. */
-export const seguridad: { id: keyof Textos['seguridad']['pendientes']; estado: Estado }[] = [
+/** Lo confirmado lo dijo David (2026-12-31); lo pendiente se nombra en `t.seguridad.pendientes`. */
+type Respaldo =
+  | { id: keyof Textos['seguridad']['garantias']; estado: Extract<Estado, 'confirmado'> }
+  | { id: keyof Textos['seguridad']['pendientes']; estado: Extract<Estado, 'pendiente'> };
+
+export const seguridad: Respaldo[] = [
+  { id: 'seguro', estado: 'confirmado' },
+  { id: 'auxilios', estado: 'confirmado' },
+  { id: 'grupos', estado: 'confirmado' },
+  { id: 'responsiva', estado: 'confirmado' },
   { id: 'instructor', estado: 'pendiente' },
-  { id: 'seguro', estado: 'pendiente' },
-  { id: 'auxilios', estado: 'pendiente' },
-  { id: 'grupos', estado: 'pendiente' },
 ];

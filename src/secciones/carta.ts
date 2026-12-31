@@ -34,13 +34,6 @@ export const VECINAS = [
   `${FRONTERAS[1]}C884 512 894 524 890 548C886 570 882 592 890 608C910 626 945 612 975 618C1012 624 1050 600 1100 610V900H830Z`,
 ];
 
-/** Islas Revillagigedo: tres puntos de tierra junto a su marcador. */
-export const ISLAS = [
-  { x: 236, y: 468, r: 5 },
-  { x: 188, y: 468, r: 3 },
-  { x: 204, y: 450, r: 3 },
-];
-
 type Punto = {
   x: number;
   y: number;
@@ -67,13 +60,6 @@ export const CARTA: Record<keyof Textos['destinos']['lista'], Punto> = {
     lado: 'arriba',
     mover: [1, 2],
     ruta: 'M493.5 519.5C430 590 190 430 180 296',
-  },
-  revillagigedo: {
-    x: 210.9,
-    y: 482.5,
-    lado: 'abajo',
-    mover: [1, -7],
-    ruta: 'M493.5 519.5C420 600 290 560 211 482',
   },
   michoacan: {
     x: 438,

@@ -48,11 +48,11 @@ test.describe('sin JavaScript', () => {
       'Elige tu experiencia en el mar',
       'Safari marino',
       '¿A dónde quieres ir?',
-      // En escritorio solo está a la vista la ficha elegida.
-      'Zihuatanejo',
     ]) {
       await expect(page.getByRole('heading', { name: nombre, exact: true })).toBeVisible();
     }
+    // En escritorio solo está a la vista la ficha elegida.
+    await expect(page.locator('#ficha-zihuatanejo').getByRole('heading')).toBeVisible();
   });
 });
 
@@ -60,7 +60,7 @@ test('los destinos sin confirmar lo dicen', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
   await page.goto('/es');
   const pendientes = page.locator('#destinos li', { hasText: 'Destino por confirmar' });
-  await expect(pendientes.getByRole('heading')).toHaveText(['Revillagigedo', 'Michoacán', 'Caribe mexicano']);
+  await expect(pendientes.getByRole('heading')).toHaveText(['Cabo Pulmo']);
 });
 
 for (const ancho of [320, 375, 768, 1280, 1920, 2560]) {

@@ -1,23 +1,7 @@
-import { IconBrandWhatsapp, IconTag } from '@tabler/icons-react';
+import { IconBrandWhatsapp } from '@tabler/icons-react';
 import { marca } from '@/contenido';
 import type { Textos } from '@/contenido/textos';
-import type { Idioma } from '@/dominio/idioma';
-import { formatearPrecio } from '@/dominio/precio';
-import type { Estado } from '@/dominio/temporadas';
 import { enlaceWhatsApp } from '@/dominio/whatsapp';
-
-type PrecioProps = { pesos: number; estado: Estado; t: Textos; idioma: Idioma };
-
-export function Precio({ pesos, estado, t, idioma }: PrecioProps) {
-  if (estado === 'pendiente') return <div className="precio">{t.comun.porConfirmar}</div>;
-  return (
-    <div className="precio">
-      <IconTag aria-hidden="true" />
-      <span>{formatearPrecio(pesos, idioma)}</span>
-      {estado === 'ejemplo' && <span className="etiqueta">{t.comun.precioEjemplo}</span>}
-    </div>
-  );
-}
 
 type PreguntarProps = { nombre: string; mensaje: string; t: Textos };
 

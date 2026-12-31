@@ -56,7 +56,7 @@ export default async function Actividad({ params }: Props) {
         {conCursos && (
           <>
             <Tramo desde="galeria" hasta="cursos" />
-            <Cursos t={t} idioma={idioma} />
+            <Cursos t={t} />
           </>
         )}
         {conPreguntas && (

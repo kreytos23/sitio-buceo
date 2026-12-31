@@ -1,5 +1,5 @@
 export { club } from './club';
-export { cursos } from './cursos';
+export { cursos, masCursos } from './cursos';
 export { david } from './david';
 export { destinos } from './destinos';
 export { experiencias } from './experiencias';

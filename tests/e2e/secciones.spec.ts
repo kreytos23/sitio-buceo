@@ -13,69 +13,45 @@ async function mensajeDe(enlace: Locator) {
 
 const experiencias = {
   es: [
-    [
-      'Buceo sin certificación',
-      'el buceo sin certificación en Zihuatanejo',
-      'Zihuatanejo, Guerrero',
-      '$1,900 MXN',
-    ],
-    ['Cursos de certificación', 'un curso de certificación en Zihuatanejo', 'Zihuatanejo, Guerrero', null],
-    [
-      'Avistamiento de ballenas',
-      'el avistamiento de ballenas en Zihuatanejo',
-      'Zihuatanejo, Guerrero',
-      '$1,500 MXN',
-    ],
-    [
-      'Safari marino',
-      'un safari marino en Bahía Magdalena',
-      'Bahía Magdalena, Baja California Sur',
-      '$4,500 MXN',
-    ],
-    ['Apnea (freediving)', 'la apnea en Zihuatanejo', 'Zihuatanejo, Guerrero', '$1,200 MXN'],
+    ['Buceo sin certificación', 'el buceo sin certificación en Zihuatanejo', 'Zihuatanejo, Guerrero'],
+    ['Cursos de certificación', 'un curso de certificación en Zihuatanejo', 'Zihuatanejo, Guerrero'],
+    ['Avistamiento de ballenas', 'el avistamiento de ballenas en Zihuatanejo', 'Zihuatanejo, Guerrero'],
+    ['Safari marino', 'un safari marino en Bahía Magdalena', 'Bahía Magdalena, Baja California Sur'],
+    ['Apnea (freediving)', 'la apnea en Zihuatanejo', 'Zihuatanejo, Guerrero'],
   ],
   en: [
-    [
-      'Discover Scuba Diving',
-      'diving without a certification in Zihuatanejo',
-      'Zihuatanejo, Guerrero',
-      '$1,900 MXN',
-    ],
-    ['Certification courses', 'a certification course in Zihuatanejo', 'Zihuatanejo, Guerrero', null],
-    ['Whale watching', 'whale watching in Zihuatanejo', 'Zihuatanejo, Guerrero', '$1,500 MXN'],
-    ['Ocean safari', 'an ocean safari in Magdalena Bay', 'Magdalena Bay, Baja California Sur', '$4,500 MXN'],
-    ['Freediving', 'freediving in Zihuatanejo', 'Zihuatanejo, Guerrero', '$1,200 MXN'],
+    ['Discover Scuba Diving', 'diving without a certification in Zihuatanejo', 'Zihuatanejo, Guerrero'],
+    ['Certification courses', 'a certification course in Zihuatanejo', 'Zihuatanejo, Guerrero'],
+    ['Whale watching', 'whale watching in Zihuatanejo', 'Zihuatanejo, Guerrero'],
+    ['Ocean safari', 'an ocean safari in Magdalena Bay', 'Magdalena Bay, Baja California Sur'],
+    ['Freediving', 'freediving in Zihuatanejo', 'Zihuatanejo, Guerrero'],
   ],
 } as const;
 
 const marco = {
   es: {
     preguntar: 'Pregunta por WhatsApp',
-    ejemplo: 'Precio de ejemplo',
     mensaje: (medio: string) => `Hola David, vi tu página y me interesa ${medio}. ¿Qué fechas y precios hay?`,
   },
   en: {
     preguntar: 'Ask on WhatsApp',
-    ejemplo: 'Sample price',
     mensaje: (medio: string) =>
       `Hi David, I saw your website and I'm interested in ${medio}. What dates and prices do you have?`,
   },
 } as const;
 
 for (const idioma of ['es', 'en'] as const) {
-  test(`/${idioma}: cada actividad dice su lugar y su precio de ejemplo, en el orden de David, y abre WhatsApp con su mensaje`, async ({
+  test(`/${idioma}: cada actividad dice su lugar, en el orden de David, y abre WhatsApp con su mensaje`, async ({
     page,
   }) => {
     await page.goto(`/${idioma}`);
-    const { preguntar, ejemplo, mensaje } = marco[idioma];
+    const { preguntar, mensaje } = marco[idioma];
     await expect(page.locator('#experiencias h3')).toHaveText(experiencias[idioma].map(([nombre]) => nombre));
-    for (const [nombre, medio, lugar, precio] of experiencias[idioma]) {
+    for (const [nombre, medio, lugar] of experiencias[idioma]) {
       const salida = page
         .locator('#experiencias li')
         .filter({ has: page.getByRole('heading', { name: nombre, exact: true }) });
       await expect(salida.getByText(lugar, { exact: true })).toBeVisible();
-      if (precio) await expect(salida).toContainText(precio);
-      await expect(salida.getByText(ejemplo)).toHaveCount(precio ? 1 : 0);
       const enlace = salida.getByRole('link', { name: `${preguntar}: ${nombre}`, exact: true });
       await expect(enlace).toHaveText(preguntar);
       expect(await mensajeDe(enlace)).toBe(mensaje(medio));
@@ -109,27 +85,32 @@ const cursosEsperados = {
         'Buceo sin certificación',
         'del buceo sin certificación',
         'Hasta 12 m',
+        'Un día',
         'Desde los 10 años.',
-        '$1,900 MXN',
       ],
       [
         'Open Water Diver',
         'del curso Open Water Diver',
         'Hasta 18 m',
+        '3 días',
         'Desde los 10 años. Hasta los 11, máximo 12 m.',
-        '$8,500 MXN',
       ],
       [
         'Advanced Open Water',
         'del curso Advanced Open Water',
         'Hasta 30 m',
+        '2 días',
         'Desde los 12 años. Hasta los 14, máximo 21 m.',
-        '$7,500 MXN',
       ],
+      ['Rescue Diver', 'del curso Rescue Diver', '3 a 4 días', 'Desde los 12 años.'],
+      ['Divemaster', 'del curso Divemaster', 'de un par de semanas a varios meses', 'Desde los 18 años.'],
+      ['Skin Diver', 'del curso Skin Diver', 'Medio día o un día', 'Desde los 8 años.'],
+      ['Guía de Snorkel', 'del curso para Guía de Snorkel', '1 a 2 días', 'Desde los 18 años.'],
     ],
+    grupos: ['Para seguir avanzando', 'Sin tanque'],
     mensaje: (curso: string) =>
-      `Hola David, vi tu página y quiero información ${curso} en Zihuatanejo. ¿Qué fechas hay?`,
-    nota: 'Profundidad máxima de PADI para mayores de 15 años. Cursos y precios de ejemplo: David confirma la lista.',
+      `Hola David, vi tu página y quiero información ${curso} en Zihuatanejo. ¿Qué fechas y precios hay?`,
+    nota: 'Profundidad máxima de PADI para mayores de 15 años.',
   },
   en: {
     cursos: [
@@ -137,46 +118,61 @@ const cursosEsperados = {
         'Discover Scuba Diving',
         'the Discover Scuba Diving experience',
         'Up to 12 m',
+        'One day',
         'Ages 10 and up.',
-        '$1,900 MXN',
       ],
       [
         'Open Water Diver',
         'the Open Water Diver course',
         'Up to 18 m',
+        '3 days',
         'Ages 10 and up. Through age 11, 12 m max.',
-        '$8,500 MXN',
       ],
       [
         'Advanced Open Water',
         'the Advanced Open Water course',
         'Up to 30 m',
+        '2 days',
         'Ages 12 and up. Through age 14, 21 m max.',
-        '$7,500 MXN',
       ],
+      ['Rescue Diver', 'the Rescue Diver course', '3 to 4 days', 'Ages 12 and up.'],
+      ['Divemaster', 'the Divemaster course', 'from a couple of weeks to several months', 'Ages 18 and up.'],
+      ['Skin Diver', 'the Skin Diver course', 'Half a day or one day', 'Ages 8 and up.'],
+      ['Snorkel Guide', 'the Snorkel Guide course', '1 to 2 days', 'Ages 18 and up.'],
     ],
+    grupos: ['To keep advancing', 'Without a tank'],
     mensaje: (curso: string) =>
-      `Hi David, I saw your website and I'd like details about ${curso} in Zihuatanejo. What dates are available?`,
-    nota: 'PADI maximum depth for ages 15 and up. Sample courses and prices: David will confirm the list.',
+      `Hi David, I saw your website and I'd like details about ${curso} in Zihuatanejo. What dates and prices do you have?`,
+    nota: 'PADI maximum depth for ages 15 and up.',
   },
 } as const;
 
 for (const idioma of ['es', 'en'] as const) {
-  test(`/${idioma}: cada curso dice hasta dónde baja, para quién es, cuánto cuesta y abre WhatsApp`, async ({
-    page,
-  }) => {
+  test(`/${idioma}: cada curso dice cuánto dura, para quién es y abre WhatsApp`, async ({ page }) => {
     await page.goto(`/${idioma}`);
-    const { cursos, mensaje, nota } = cursosEsperados[idioma];
-    const { preguntar, ejemplo } = marco[idioma];
-    await expect(page.locator('#cursos').getByText(nota)).toBeVisible();
-    await expect(page.locator('#cursos li')).toHaveCount(3);
-    for (const [nombre, medio, hondo, edad, precio] of cursos) {
-      const curso = page
-        .locator('#cursos li')
+    const { cursos, grupos, mensaje, nota } = cursosEsperados[idioma];
+    const { preguntar } = marco[idioma];
+    const seccion = page.locator('#cursos');
+    await expect(seccion.getByText(nota)).toBeVisible();
+    await expect(seccion.locator('.cursos > li')).toHaveCount(3);
+    await expect(seccion.locator('.mas-cursos h3')).toHaveText([...grupos]);
+    await expect(seccion.locator('.incluye li')).toHaveCount(5);
+    for (const [nombre, medio, ...datos] of cursos) {
+      const curso = seccion
+        .locator('.cursos > li, .mas-cursos li li')
         .filter({ has: page.getByRole('heading', { name: nombre, exact: true }) });
-      for (const dato of [hondo, edad, precio, ejemplo]) await expect(curso).toContainText(dato);
+      for (const dato of datos) await expect(curso).toContainText(dato);
       const enlace = curso.getByRole('link', { name: `${preguntar}: ${nombre}`, exact: true });
       expect(await mensajeDe(enlace)).toBe(mensaje(medio));
+    }
+  });
+
+  test(`/${idioma}: ninguna página enseña precios`, async ({ page }) => {
+    for (const ruta of ['', '/actividades/sin-certificacion', '/actividades/cursos', '/actividades/safari']) {
+      await page.goto(`/${idioma}${ruta}`);
+      await expect(page.locator('main'), ruta).not.toContainText(
+        /\$\s?\d|MXN|Precio de ejemplo|Sample price/,
+      );
     }
   });
 }
@@ -225,7 +221,7 @@ for (const ancho of [320, 375, 1280, 1920]) {
     // En escritorio cada curso queda debajo de su buzo.
     if (ancho >= 768) {
       const cursos = await page
-        .locator('#cursos li')
+        .locator('#cursos .cursos > li')
         .evaluateAll((lista) => lista.map((li) => Math.round(li.getBoundingClientRect().left)));
       expect(cursos).toEqual([bautizo, abierto, avanzado].map((c) => Math.round(c!.izquierda)));
     }
@@ -254,8 +250,13 @@ for (const [idioma, caso] of [
     {
       titulo: 'Baja con un instructor PADI',
       pasos: ['Primero, tu salud', 'Después, aguas tranquilas', 'Siempre, un límite'],
-      pendientes:
-        'Por confirmar: número de instructor, seguro, primeros auxilios y oxígeno a bordo, tamaño de los grupos.',
+      garantias: [
+        'Seguro de instructor',
+        'Botiquín y oxígeno a bordo',
+        'Grupos pequeños',
+        'Carta responsiva',
+      ],
+      pendientes: 'Por confirmar: número de instructor.',
     },
   ],
   [
@@ -263,15 +264,26 @@ for (const [idioma, caso] of [
     {
       titulo: 'Dive with a PADI instructor',
       pasos: ['Your health comes first', 'Then, calm water', 'Always, a limit'],
-      pendientes: 'To be confirmed: instructor number, insurance, first aid and oxygen on board, group size.',
+      garantias: [
+        'Instructor insurance',
+        'First-aid kit and oxygen on board',
+        'Small groups',
+        'Liability waiver',
+      ],
+      pendientes: 'To be confirmed: instructor number.',
     },
   ],
 ] as const) {
-  test(`/${idioma}: seguridad explica los tres pasos y dice lo que falta confirmar`, async ({ page }) => {
+  test(`/${idioma}: seguridad explica los tres pasos y los respaldos, y dice lo que falta confirmar`, async ({
+    page,
+  }) => {
     await page.goto(`/${idioma}`);
     const seccion = page.locator('#seguridad');
     await expect(seccion.getByRole('heading', { level: 2 })).toHaveText(caso.titulo);
-    await expect(seccion.getByRole('listitem').getByRole('heading')).toHaveText([...caso.pasos]);
+    await expect(seccion.getByRole('listitem').getByRole('heading')).toHaveText([
+      ...caso.pasos,
+      ...caso.garantias,
+    ]);
     await expect(seccion.getByText(caso.pendientes, { exact: true })).toBeVisible();
   });
 }
@@ -338,7 +350,7 @@ for (const idioma of ['es', 'en'] as const) {
     await page.goto(`/${idioma}`);
     const seccion = page.locator('#preguntas');
     await expect(seccion.getByRole('heading', { level: 2 })).toHaveText(caso.titulo);
-    await expect(seccion.locator('summary')).toHaveCount(5);
+    await expect(seccion.locator('summary')).toHaveCount(8);
     await expect(seccion.getByText(caso.pendientes, { exact: true })).toBeVisible();
     const respuesta = seccion.getByText(caso.respuesta);
     await expect(respuesta).toBeHidden();
@@ -419,7 +431,7 @@ for (const ancho of [320, 375, 768, 1280]) {
       const ancho = document.documentElement.clientWidth;
       // Texto por texto: una caja puede caber y su palabra más larga, no.
       return (
-        [...document.querySelectorAll('main :is(h2, h3, p, a, summary, .precio)')]
+        [...document.querySelectorAll('main :is(h2, h3, p, a, summary)')]
           // En el carril, salirse por la derecha es desplazarse: ahí solo cuenta que cada caja contenga su texto.
           .filter(
             (el) =>

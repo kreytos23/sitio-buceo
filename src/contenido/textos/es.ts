@@ -15,7 +15,6 @@ export const es = {
     video: 'Ver el video',
     preguntar: 'Pregunta por WhatsApp',
     mas: 'Más información',
-    precioEjemplo: 'Precio de ejemplo',
     fuente: 'Fuente',
     profundimetro: 'Profundidad y secciones',
   },
@@ -109,8 +108,10 @@ export const es = {
     otras: 'Otras actividades',
     temporada: 'Temporada: {rango}',
     encuentro: 'Punto de encuentro: muelle principal de Zihuatanejo',
-    pendientes: 'duración y qué incluye',
-    pendientesSinEncuentro: 'punto de encuentro, duración y qué incluye',
+    grupo: 'Máximo 4 personas por grupo',
+    incluye: 'Incluye equipo, lancha, entradas a parques naturales, fotos y videos, lunch y bebidas a bordo.',
+    noIncluye: 'No incluye vuelos, cenas ni propinas.',
+    pendientes: { encuentro: 'punto de encuentro', duracion: 'duración' },
     menu: { detalles: 'Antes de reservar', otras: 'Otras actividades' },
     lista: {
       'sin-certificacion': {
@@ -172,42 +173,87 @@ export const es = {
         hacia: 'a Bahía Magdalena',
         texto: 'Sal de safari marino durante la corrida de la sardina.',
       },
-      revillagigedo: {
-        nombre: 'Revillagigedo',
-        hacia: 'a Revillagigedo',
-        texto: 'Islas en mar abierto, lejos de la costa.',
+      michoacan: {
+        nombre: 'Michoacán',
+        hacia: 'a Michoacán',
+        texto: 'Bucea en el barco hundido de Caleta de Campos.',
       },
-      michoacan: { nombre: 'Michoacán', hacia: 'a Michoacán', texto: 'Costa abierta al Pacífico.' },
-      caribe: { nombre: 'Caribe mexicano', hacia: 'al Caribe mexicano', texto: 'Agua clara y cálida.' },
+      caribe: {
+        nombre: 'Caribe mexicano',
+        hacia: 'al Caribe mexicano',
+        texto: 'Bucea en los cenotes con David como guía.',
+      },
     },
   },
   cursos: {
     titulo: 'Aprende a bucear en Zihuatanejo',
-    texto: 'Cada certificación PADI te permite bajar un poco más.',
+    texto: 'Empieza sin experiencia y avanza a tu ritmo, hasta el primer nivel profesional de PADI.',
     hasta: { antes: 'Hasta', despues: 'm' },
     edad: { antes: 'Desde los', despues: 'años.' },
     menores: 'Hasta los {edad}, máximo {metros}\u00a0m.',
     notaProfundidad: 'Profundidad máxima de PADI para mayores de 15 años.',
-    notaEjemplo: 'Cursos y precios de ejemplo: David confirma la lista.',
+    grupos: { avanzar: 'Para seguir avanzando', 'sin-tanque': 'Sin tanque' },
+    incluyeTitulo: 'Cada curso de certificación incluye',
+    incluye: {
+      certificacion: 'Certificación PADI internacional, sin caducidad',
+      playera: 'Playera personalizada',
+      fotos: 'Fotos y videos',
+      comida: 'Lunch y bebidas a bordo',
+      equipo: 'Equipo, lancha y entradas a parques',
+    },
     lista: {
       bautizo: {
         nombre: 'Buceo sin certificación',
         texto:
           'Respira bajo el agua por primera vez, junto a un instructor. PADI lo llama Discover Scuba Diving.',
+        duracion: 'Un día',
         mensaje:
-          'Hola David, vi tu página y quiero información del buceo sin certificación en Zihuatanejo. ¿Qué fechas hay?',
+          'Hola David, vi tu página y quiero información del buceo sin certificación en Zihuatanejo. ¿Qué fechas y precios hay?',
       },
       'open-water': {
         nombre: 'Open Water Diver',
         texto: 'Tu primera certificación. Al terminar puedes bucear con un compañero certificado.',
+        duracion: '3 días',
         mensaje:
-          'Hola David, vi tu página y quiero información del curso Open Water Diver en Zihuatanejo. ¿Qué fechas hay?',
+          'Hola David, vi tu página y quiero información del curso Open Water Diver en Zihuatanejo. ¿Qué fechas y precios hay?',
       },
       advanced: {
         nombre: 'Advanced Open Water',
         texto: 'Para quien ya es Open Water y quiere bajar más, con práctica de buceo profundo y navegación.',
+        duracion: '2 días',
         mensaje:
-          'Hola David, vi tu página y quiero información del curso Advanced Open Water en Zihuatanejo. ¿Qué fechas hay?',
+          'Hola David, vi tu página y quiero información del curso Advanced Open Water en Zihuatanejo. ¿Qué fechas y precios hay?',
+      },
+      rescue: {
+        nombre: 'Rescue Diver',
+        texto:
+          'Aprende a prevenir problemas bajo el agua y a ayudar a otro buzo. Es para quien ya tiene Advanced Open Water.',
+        duracion: '3 a 4 días, según tu ritmo',
+        mensaje:
+          'Hola David, vi tu página y quiero información del curso Rescue Diver en Zihuatanejo. ¿Qué fechas y precios hay?',
+      },
+      divemaster: {
+        nombre: 'Divemaster',
+        texto:
+          'El primer nivel profesional. Para empezar necesitas ser Rescue Diver y tener 40 inmersiones registradas.',
+        duracion: 'Según tu ritmo, de un par de semanas a varios meses',
+        mensaje:
+          'Hola David, vi tu página y quiero información del curso Divemaster en Zihuatanejo. ¿Qué fechas y precios hay?',
+      },
+      'skin-diver': {
+        nombre: 'Skin Diver',
+        texto: 'Bucea con visor, snorkel y aletas, y baja aguantando la respiración.',
+        duracion: 'Medio día o un día',
+        mensaje:
+          'Hola David, vi tu página y quiero información del curso Skin Diver en Zihuatanejo. ¿Qué fechas y precios hay?',
+      },
+      'guia-snorkel': {
+        nombre: 'Guía de Snorkel',
+        texto:
+          'Aprende a guiar grupos de snorkel. Necesitas un curso de primeros auxilios de los últimos 24 meses.',
+        duracion: '1 a 2 días',
+        mensaje:
+          'Hola David, vi tu página y quiero información del curso para Guía de Snorkel en Zihuatanejo. ¿Qué fechas y precios hay?',
       },
     },
   },
@@ -227,12 +273,23 @@ export const es = {
       },
       limite: { titulo: 'Siempre, un límite', texto: 'Tu certificación marca hasta dónde puedes bajar.' },
     },
-    pendientes: {
-      instructor: 'número de instructor',
-      seguro: 'seguro',
-      auxilios: 'primeros auxilios y oxígeno a bordo',
-      grupos: 'tamaño de los grupos',
+    garantias: {
+      seguro: { titulo: 'Seguro de instructor', texto: 'David cuenta con seguro como instructor de buceo.' },
+      auxilios: {
+        titulo: 'Botiquín y oxígeno a bordo',
+        texto: 'Las lanchas llevan botiquín y oxígeno, y tienen permisos y seguro para clientes.',
+      },
+      grupos: {
+        titulo: 'Grupos pequeños',
+        texto:
+          'Máximo 4 personas en el buceo sin certificación y máximo 6 buzos certificados por instructor.',
+      },
+      responsiva: {
+        titulo: 'Carta responsiva',
+        texto: 'Todos firman una carta responsiva antes de salir, también los buzos certificados.',
+      },
     },
+    pendientes: { instructor: 'número de instructor' },
   },
   david: {
     titulo: 'Conoce a David Hernández',
@@ -245,18 +302,19 @@ export const es = {
       instructor: { titulo: 'Instructor PADI', texto: 'Imparte los cursos de certificación en Zihuatanejo.' },
       apnea: { titulo: 'Freediver', texto: 'Practica el buceo en apnea, sin tanque.' },
       turismo: {
-        titulo: 'Licencia de turismo',
-        texto: 'Acreditación conforme a la norma oficial mexicana (NOM).',
+        titulo: 'Guía de turismo NOM-09',
+        texto: 'Acreditación vigente conforme a la norma oficial mexicana.',
       },
-      lugares: {
-        titulo: 'Zihuatanejo y Bahía Magdalena',
-        texto: 'Los dos lugares donde puedes salir con él.',
+      ballenas: {
+        titulo: 'Guía de ballenas',
+        texto: 'Certificación vigente en avistamiento seguro, de Whales of Guerrero.',
       },
+      snorkel: { titulo: 'Guía de Snorkel', texto: 'Certificación vigente.' },
+      lugares: { titulo: 'Zihuatanejo', texto: 'Aquí vive y da sus cursos.' },
     },
     pendientes: {
       instructor: 'Número por confirmar',
       apnea: 'Certificación por confirmar',
-      turismo: 'Número por confirmar',
     },
     historia: {
       inicios: {
@@ -390,7 +448,7 @@ export const es = {
     enlace: 'Aviso de privacidad',
     titulo: 'Aviso de privacidad',
     descripcion: 'Qué pasa con los datos que envías por el formulario de este sitio.',
-    fecha: 'Última actualización: 27 de diciembre de 2026.',
+    fecha: 'Última actualización: 31 de diciembre de 2026.',
     domicilio: 'con domicilio en {valor}',
     domicilioPendiente: 'con domicilio por confirmar',
     corto:
@@ -487,6 +545,21 @@ export const es = {
         pregunta: '¿Es seguro que voy a ver ballenas?',
         respuesta:
           'Nadie puede prometerlo: son animales libres. Se buscan desde la lancha, durante su temporada.',
+      },
+      incluye: {
+        pregunta: '¿Qué incluye el precio?',
+        respuesta:
+          'El equipo, la lancha, las entradas a parques naturales, un paquete de fotos y videos, y lunch y bebidas a bordo. No incluye vuelos ni cenas; en Bahía Magdalena, tampoco propinas.',
+      },
+      pago: {
+        pregunta: '¿Cuánto cuesta y cómo se paga?',
+        respuesta:
+          'Depende de la fecha, de cuántas personas van y de si la salida es privada o en grupo: pide tu cotización por WhatsApp. Puedes pagar con tarjeta y, si es de crédito, a meses sin intereses.',
+      },
+      seguro: {
+        pregunta: '¿Necesito un seguro?',
+        respuesta:
+          'Para el buceo sin certificación en Zihuatanejo, no. Para expediciones como la de Bahía Magdalena, David recomienda contratar un seguro de un día.',
       },
     },
     pendientes: { llevar: 'qué llevar', clima: 'cambios por mal clima' },

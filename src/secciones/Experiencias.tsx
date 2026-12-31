@@ -6,7 +6,7 @@ import type { Textos } from '@/contenido/textos';
 import type { Idioma } from '@/dominio/idioma';
 import { Titulo } from '@/movimiento/Titulo';
 import { nombreLugar } from './Actividad';
-import { Precio, Preguntar } from './Contratar';
+import { Preguntar } from './Contratar';
 import { Estrato } from './Estrato';
 
 /** Columnas de 12 que ocupa cada foto en escritorio, igual que `.salidas` en globals.css. */
@@ -25,7 +25,7 @@ export function Experiencias({ t, idioma }: { t: Textos; idioma: Idioma }) {
         <Titulo className="titulo titulo-seccion">{t.experiencias.titulo}</Titulo>
         <ul className="salidas" role="list">
           {experiencias.map((experiencia, i) => {
-            const { id, foto: idFoto, precio } = experiencia;
+            const { id, foto: idFoto } = experiencia;
             const { nombre, texto, mensaje } = t.experiencias.lista[id];
             const foto = fotos[idFoto];
             return (
@@ -44,7 +44,6 @@ export function Experiencias({ t, idioma }: { t: Textos; idioma: Idioma }) {
                     <p>{nombreLugar(experiencia, t)}</p>
                   </div>
                   <p>{texto}</p>
-                  {precio && <Precio pesos={precio.valor} estado={precio.estado} t={t} idioma={idioma} />}
                   <div className="acciones">
                     <a
                       className="enlace"

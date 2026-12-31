@@ -57,7 +57,7 @@ export default async function Pagina({ params }: { params: Promise<{ idioma: str
         <Tramo desde="destinos" hasta="david" />
         <David t={t} />
         <Tramo desde="david" hasta="cursos" />
-        <Cursos t={t} idioma={idioma} />
+        <Cursos t={t} />
         <Tramo desde="cursos" hasta="seguridad" />
         <Seguridad t={t} />
         <Tramo desde="seguridad" hasta="club" />

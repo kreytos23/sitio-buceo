@@ -401,20 +401,6 @@
     margin-top: 0.375rem;
   }
 
-  .precio {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.25rem 0.5rem;
-    margin-top: 0.75rem;
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* La cifra no se parte; la etiqueta sí puede. */
-  .precio > span:first-of-type {
-    white-space: nowrap;
-  }
-
   .etiqueta {
     padding-inline: 0.5rem;
     border: 1px solid;
@@ -504,12 +490,6 @@
 
   .vecina {
     fill: #052d48;
-  }
-
-  .carta-mar .islas {
-    fill: #03233a;
-    stroke: rgb(201 242 241 / 0.7);
-    stroke-width: 1.5;
   }
 
   .frontera {
@@ -810,7 +790,6 @@
   .con-icono svg,
   .dato svg,
   .tema svg,
-  .precio svg,
   .reproducir svg {
     flex: none;
     width: 1.25em;
@@ -1020,10 +999,6 @@
       font-weight: 400;
     }
 
-    .cursos .precio > span:first-of-type {
-      font-weight: 700;
-    }
-
     .cursos .preguntar {
       margin-top: 1rem;
       padding-top: 0.5rem;
@@ -1074,6 +1049,97 @@
     font-size: 0.9375rem;
   }
 
+  /* Dos fichas de distinto tono: una hacia lo hondo, otra cerca de la superficie. */
+  .mas-cursos {
+    display: grid;
+    gap: 1rem;
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .mas-cursos > li {
+    padding: min(6vw, clamp(1.25rem, 2.6vw, 2.5rem));
+    border-radius: 0.5rem;
+    background: #031729;
+    overflow-wrap: anywhere;
+  }
+
+  .mas-cursos > li:last-child {
+    background: #07507a;
+  }
+
+  .mas-cursos > li > svg,
+  .incluye svg,
+  .garantias svg {
+    width: 2.75rem;
+    height: 2.75rem;
+    color: #9be0e4;
+  }
+
+  .mas-cursos h3,
+  .incluye h3 {
+    margin-top: 0.75rem;
+    font-stretch: var(--ancho-titulo);
+    font-size: clamp(min(1.5rem, 8vw), 2.4vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .mas-cursos ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: 2rem 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .mas-cursos h4,
+  .garantias h3 {
+    font-size: 1.1875rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .mas-cursos li li > p {
+    margin-top: 0.375rem;
+  }
+
+  .mas-cursos .preguntar {
+    margin-top: 0.5rem;
+  }
+
+  .incluye {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .incluye ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem 2rem;
+    margin-top: 1.5rem;
+  }
+
+  .incluye li {
+    display: flex;
+    flex: 1 1 11rem;
+    align-items: center;
+    gap: 0.75rem;
+    overflow-wrap: anywhere;
+  }
+
+  .incluye svg,
+  .garantias svg {
+    flex: none;
+  }
+
+  .incluye li p {
+    min-width: 0;
+  }
+
+  @container (min-width: 60rem) {
+    .mas-cursos {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
   .grande {
     max-width: 30ch;
     margin-block: clamp(1.5rem, 3vw, 2.5rem) 1rem;
@@ -1086,6 +1152,24 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 2.5rem clamp(2rem, 5vw, 5rem);
+  }
+
+  .garantias {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 2rem;
+  }
+
+  .garantias li {
+    overflow-wrap: anywhere;
+  }
+
+  .garantias h3 {
+    margin-top: 0.75rem;
+  }
+
+  .garantias p {
+    margin-top: 0.375rem;
   }
 
   .instructor .pendientes {
@@ -2490,7 +2574,7 @@
       align-items: center;
     }
 
-    .instructor .pendientes {
+    .instructor :is(.garantias, .pendientes) {
       grid-column: 1 / -1;
     }
   }

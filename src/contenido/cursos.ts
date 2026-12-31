@@ -1,34 +1,41 @@
 import type { Estado } from '@/dominio/temporadas';
 import type { Textos } from './textos';
 
-type Curso = {
-  id: keyof Textos['cursos']['lista'];
+type Curso = { id: keyof Textos['cursos']['lista']; edad: number; estado: Estado };
+
+type Inmersion = Curso & {
   /** De las profundidades de la página: de ahí sale el color de su tarjeta. */
   metros: 12 | 18 | 30 | 40;
-  edad: number;
   /** Hasta qué edad, y a cuánto, PADI limita la profundidad de los menores. */
   menores?: { edad: number; metros: number };
-  precio: number;
-  estado: Estado;
 };
 
-/** Profundidades y edades son las de PADI (padi.com, 2026-12-27); la lista de cursos la confirma David. */
-export const cursos: Curso[] = [
-  { id: 'bautizo', metros: 12, edad: 10, precio: 1900, estado: 'ejemplo' },
+/*
+ * La lista y las duraciones son de David (2026-12-31). Profundidades, edades y requisitos, de PADI
+ * (padi.com, 2026-12-31).
+ */
+
+/** Los que se dibujan en el corte del mar: cada uno baja más que el anterior. */
+export const cursos: Inmersion[] = [
+  { id: 'bautizo', metros: 12, edad: 10, estado: 'confirmado' },
+  { id: 'open-water', metros: 18, edad: 10, menores: { edad: 11, metros: 12 }, estado: 'confirmado' },
+  { id: 'advanced', metros: 30, edad: 12, menores: { edad: 14, metros: 21 }, estado: 'confirmado' },
+];
+
+/** Los que no se distinguen por su profundidad. */
+export const masCursos: { id: keyof Textos['cursos']['grupos']; cursos: Curso[] }[] = [
   {
-    id: 'open-water',
-    metros: 18,
-    edad: 10,
-    menores: { edad: 11, metros: 12 },
-    precio: 8500,
-    estado: 'ejemplo',
+    id: 'avanzar',
+    cursos: [
+      { id: 'rescue', edad: 12, estado: 'confirmado' },
+      { id: 'divemaster', edad: 18, estado: 'confirmado' },
+    ],
   },
   {
-    id: 'advanced',
-    metros: 30,
-    edad: 12,
-    menores: { edad: 14, metros: 21 },
-    precio: 7500,
-    estado: 'ejemplo',
+    id: 'sin-tanque',
+    cursos: [
+      { id: 'skin-diver', edad: 8, estado: 'confirmado' },
+      { id: 'guia-snorkel', edad: 18, estado: 'confirmado' },
+    ],
   },
 ];

@@ -1,9 +1,9 @@
 import type { CSSProperties } from 'react';
 import { destinos } from '@/contenido';
 import type { Textos } from '@/contenido/textos';
-import { ACERCAMIENTO, CARTA, FRANJAS, FRONTERAS, ISLAS, MAR, TIERRA, VECINAS, VISTA } from './carta';
+import { ACERCAMIENTO, CARTA, FRANJAS, FRONTERAS, MAR, TIERRA, VECINAS, VISTA } from './carta';
 
-/** Lo que depende de qué destino está elegido. Sale de CARTA para no repetir los seis en el CSS. */
+/** Lo que depende de qué destino está elegido. Sale de CARTA para no repetirlos en el CSS. */
 const ELECCION = `@media (min-width: 64rem) {
 ${destinos
   .map(({ id }) => {
@@ -43,11 +43,6 @@ export function Mapa({ t }: { t: Textos }) {
                 <path key={d} d={d} />
               ))}
             </g>
-            <g id="islas">
-              {ISLAS.map((isla) => (
-                <circle key={isla.x} cx={isla.x} cy={isla.y} r={isla.r} />
-              ))}
-            </g>
           </defs>
           {/* Más grande que la vista: al acercarse no enseña su orilla. */}
           <rect x="-500" y="-400" width="2000" height="1500" fill={MAR} />
@@ -57,8 +52,6 @@ export function Mapa({ t }: { t: Textos }) {
               <use href="#costa" className="franja" stroke={color} strokeWidth={ancho} />
             </g>
           ))}
-          {/* Las islas, solo con su bajo: con todas las franjas se amontonan. */}
-          <use href="#islas" className="franja" stroke={FRANJAS.at(-1)!.color} strokeWidth="18" />
           <use href="#costa" className="orilla" />
           {VECINAS.map((d) => (
             <path key={d} className="vecina" d={d} />
@@ -67,7 +60,6 @@ export function Mapa({ t }: { t: Textos }) {
           {FRONTERAS.map((d) => (
             <path key={d} className="frontera" d={d} />
           ))}
-          <use href="#islas" className="islas" />
           {destinos.map(({ id, estado }) => {
             const { ruta } = CARTA[id];
             const firme = estado === 'confirmado';
