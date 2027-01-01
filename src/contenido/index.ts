@@ -8,6 +8,7 @@ export { marca } from './marca';
 export { noticias } from './noticias';
 export { preguntas } from './preguntas';
 export { resenas } from './resenas';
+export { salidas } from './salidas';
 export { seguridad } from './seguridad';
 export { temporadas } from './temporadas';
 export { destacado, videos } from './videos';

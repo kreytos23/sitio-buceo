@@ -3,6 +3,7 @@ import { cursos } from './cursos';
 import { dato, type Dato } from './dato';
 import type { fotos } from './fotos';
 import type { Pregunta } from './preguntas';
+import type { Salida } from './salidas';
 import type { Textos } from './textos';
 
 export type Experiencia = {
@@ -17,6 +18,8 @@ export type Experiencia = {
   duracion?: Dato<'bautizo' | null>;
   /** La temporada que la abre, de `temporadas`. */
   temporada?: string;
+  /** Su salida con fecha, de `salidas`. */
+  salida?: Salida['id'];
   /** Límites de PADI de quien baja sin certificación. */
   inmersion?: { edad: number; metros: number };
   /** Las preguntas frecuentes que le tocan, para su página. */
@@ -66,6 +69,7 @@ export const experiencias: Experiencia[] = [
     lugar: dato('bahia-magdalena', 'confirmado'),
     encuentro: dato(null, 'pendiente'),
     duracion: dato(null, 'pendiente'),
+    salida: 'sardine-run',
     preguntas: ['ballenas', 'incluye', 'pago', 'seguro'],
   },
   {

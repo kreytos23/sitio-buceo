@@ -17,6 +17,7 @@ export const en: Textos = {
     mas: 'More information',
     fuente: 'Source',
     profundimetro: 'Depth and sections',
+    cerrarAviso: 'Close notice',
   },
   /** Nombres cortos del profundímetro. */
   menu: {
@@ -50,6 +51,7 @@ export const en: Textos = {
   campanas: {
     'ballenas-zihuatanejo': {
       ficha: 'Whales: {rango}',
+      aviso: 'Whale season until {fin}',
       titulo: 'Come see whales in Zihuatanejo',
       texto:
         'Every winter, humpback whales arrive off the coast of Guerrero. Go out to look for them with PADI instructor David Hernández.',
@@ -107,6 +109,7 @@ export const en: Textos = {
     detalles: 'Before you book',
     otras: 'Other activities',
     temporada: 'Season: {rango}',
+    salida: 'Next trip: {cuando}',
     encuentro: 'Meeting point: Zihuatanejo main pier',
     grupo: 'At most 4 people per group',
     incluye: 'Includes gear, boat, nature park fees, photos and videos, lunch and drinks on board.',
@@ -183,6 +186,58 @@ export const en: Textos = {
         nombre: 'Mexican Caribbean',
         hacia: 'to the Mexican Caribbean',
         texto: 'Dive the cenotes with David as your guide.',
+      },
+    },
+  },
+  salidas: {
+    titulo: 'Upcoming trips',
+    lista: {
+      'ballenas-baja': {
+        nombre: 'Blue and gray whales',
+        lugar: 'Loreto and Magdalena Bay',
+        mensaje:
+          "Hi David, I saw your website and I'm interested in the whale expedition in Baja California Sur. What dates and prices do you have?",
+      },
+      'dia-de-la-buza': {
+        nombre: "PADI Women's Dive Day",
+        lugar: 'Zihuatanejo',
+        mensaje:
+          "Hi David, I saw your website and I'm interested in PADI Women's Dive Day. How can I take part?",
+      },
+      cenotes: {
+        nombre: 'Cenote diving',
+        lugar: 'Mexican Caribbean',
+        mensaje:
+          "Hi David, I saw your website and I'm interested in the cenote trip. What dates and prices do you have?",
+      },
+      'sardine-run': {
+        nombre: 'Sardine run',
+        lugar: 'Magdalena Bay',
+        mensaje:
+          "Hi David, I saw your website and I'm interested in the sardine run expedition in Magdalena Bay. What dates and prices do you have?",
+      },
+    },
+  },
+  expedicion: {
+    volver: 'All destinations',
+    fecha: 'Date: {cuando}',
+    itinerario: 'Itinerary',
+    relleno:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.',
+    ejemplo: 'Sample text: David will share the itinerary.',
+    pendientes: 'exact days, duration, lodging and meeting point',
+    lista: {
+      'ballenas-baja': {
+        titulo: 'Whale expedition in Baja California Sur',
+        entrada: 'Head out by boat to look for blue whales in Loreto and gray whales in Magdalena Bay.',
+        detalle:
+          'The expedition visits two coasts: Loreto, on the Gulf of California, and Magdalena Bay, on the Pacific. The search is done from the boat, so you do not need to know how to dive.',
+      },
+      'sardine-run': {
+        titulo: 'Sardine run expedition',
+        entrada: 'Head out to open water in Magdalena Bay, where the schools attract dolphins and sea lions.',
+        detalle:
+          'The expedition looks for the schools of sardines and the animals that feed on them. They are wild animals, so every trip is different.',
       },
     },
   },
@@ -513,6 +568,7 @@ export const en: Textos = {
         parrafos: [
           'Instagram receives data about your visit only if you play one of its videos.',
           'This site uses no cookies of its own and no analytics.',
+          'If you close the season notice, your browser remembers it so that it does not appear again. That record is not sent to anyone.',
         ],
       },
       cambios: {

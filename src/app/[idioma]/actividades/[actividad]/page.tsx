@@ -7,7 +7,7 @@ import { esIdioma } from '@/dominio/idioma';
 import { hoyEnMexico } from '@/dominio/temporadas';
 import { enlaceWhatsApp } from '@/dominio/whatsapp';
 import { Profundimetro } from '@/movimiento/Profundimetro';
-import { Detalles, Entrada, OtrasActividades } from '@/secciones/Actividad';
+import { Detalles, Entrada, Otras, tarjetaActividad } from '@/secciones/Actividad';
 import { Cursos } from '@/secciones/Cursos';
 import { Encabezado } from '@/secciones/Encabezado';
 import { Tramo } from '@/secciones/Estrato';
@@ -50,7 +50,14 @@ export default async function Actividad({ params }: Props) {
     <>
       <Encabezado t={t} idioma={idioma} ruta={ruta} />
       <main id="contenido">
-        <Entrada experiencia={experiencia} t={t} idioma={idioma} />
+        <Entrada
+          titulo={t.actividad.lista[experiencia.id].titulo}
+          entrada={t.actividad.lista[experiencia.id].entrada}
+          mensaje={t.experiencias.lista[experiencia.id].mensaje}
+          foto={experiencia.foto}
+          volver={{ href: `/${idioma}#experiencias`, texto: t.actividad.volver }}
+          t={t}
+        />
         <Tramo desde="experiencias" hasta="galeria" />
         <Detalles experiencia={experiencia} t={t} idioma={idioma} hoy={hoy} />
         {conCursos && (
@@ -66,7 +73,14 @@ export default async function Actividad({ params }: Props) {
           </>
         )}
         <Tramo desde={conPreguntas ? 'preguntas' : fondo} hasta="contacto" />
-        <OtrasActividades actual={experiencia.id} t={t} idioma={idioma} />
+        <Otras
+          tarjetas={experiencias
+            .filter((e) => e.id !== experiencia.id)
+            .map((e) => tarjetaActividad(e, t, idioma))}
+          ruta={ruta}
+          t={t}
+          idioma={idioma}
+        />
       </main>
       <Profundimetro
         etiqueta={t.comun.profundimetro}

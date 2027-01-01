@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { marca, temporadas } from '@/contenido';
-import { textos } from '@/contenido/textos';
+import { experiencias, marca, temporadas } from '@/contenido';
+import { rutaActividad } from '@/contenido/experiencias';
+import { textos, type Textos } from '@/contenido/textos';
 import { esIdioma } from '@/dominio/idioma';
-import { elegirCampana, hoyEnMexico } from '@/dominio/temporadas';
+import { elegirCampana, formatearDia, hoyEnMexico } from '@/dominio/temporadas';
 import { enlaceWhatsApp } from '@/dominio/whatsapp';
 import { Profundimetro } from '@/movimiento/Profundimetro';
+import { AvisoTemporada } from '@/secciones/AvisoTemporada';
 import { Club } from '@/secciones/Club';
 import { Contacto } from '@/secciones/Contacto';
 import { Cursos } from '@/secciones/Cursos';
@@ -43,11 +45,15 @@ export default async function Pagina({ params }: { params: Promise<{ idioma: str
   const t = textos[idioma];
   const hoy = process.env.SITIO_FECHA_PRUEBA || hoyEnMexico(new Date());
 
+  const campana = elegirCampana(temporadas, hoy);
+  const abierta = campana.tipo === 'activa' ? campana.temporada : undefined;
+  const deTemporada = abierta && experiencias.find((e) => e.temporada === abierta.id);
+
   return (
     <>
       <Encabezado t={t} idioma={idioma} />
       <main id="contenido">
-        <Portada t={t} idioma={idioma} campana={elegirCampana(temporadas, hoy)} />
+        <Portada t={t} idioma={idioma} campana={campana} />
         <LineaDeAgua t={t} />
         <Experiencias t={t} idioma={idioma} />
         <Tramo desde="experiencias" hasta="galeria" />
@@ -71,6 +77,17 @@ export default async function Pagina({ params }: { params: Promise<{ idioma: str
         <Tramo desde="preguntas" hasta="contacto" />
         <Contacto t={t} idioma={idioma} />
       </main>
+      {abierta && deTemporada && (
+        <AvisoTemporada
+          temporada={`${abierta.id} ${abierta.fin}`}
+          texto={t.campanas[abierta.id as keyof Textos['campanas']].aviso.replace(
+            '{fin}',
+            formatearDia(abierta.fin, idioma),
+          )}
+          href={`/${idioma}${rutaActividad(deTemporada.id)}`}
+          cerrar={t.comun.cerrarAviso}
+        />
+      )}
       <Profundimetro
         etiqueta={t.comun.profundimetro}
         idioma={idioma}

@@ -6,7 +6,7 @@ const idiomas = [
 ] as const;
 
 for (const [idioma, region, alt] of idiomas) {
-  for (const ruta of ['', '/privacidad', '/noticias', '/actividades/ballenas']) {
+  for (const ruta of ['', '/privacidad', '/noticias', '/actividades/ballenas', '/expediciones/sardine-run']) {
     test(`/${idioma}${ruta} dice cuál es su dirección, sus idiomas y cómo se ve al compartirla`, async ({
       page,
       baseURL,
